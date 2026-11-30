@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moatazbadawy.github.io/sitemap.xml

@@ -1,20 +1,313 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Moataz Badawy - Android Engineer Portfolio. Showcasing impactful mobile applications built with modern Android technologies and clean architecture." />
-    <meta name="keywords" content="Android Developer, Kotlin, Mobile Apps, Jetpack Compose, Clean Architecture, MVVM" />
-    <title>Moataz Badawy - Android Engineer</title>
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moataz Badawy — Android Engineer</title>
+<meta name="description" content="Android Engineer in Cairo building with Kotlin and Jetpack Compose. Works on a 1M+ user app at Takleema; creator of Sunset Hadith and Radio Quran (135K+ downloads on Google Play).">
+<script>
+  /* Runs before the stylesheet: html.js switches on the JS-only UI (menu button, rendered lists) and a saved
+     theme applies without a flash. If site/js/main.js never runs (blocked or failed), the load handler drops
+     html.js so the page falls back to its no-JS layout instead of leaving a dead menu button. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="site/css/main.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="site/img/apple-touch-icon.png">
+<link rel="manifest" href="site/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/">
+<meta property="og:title" content="Moataz Badawy — Android Engineer">
+<meta property="og:description" content="Android Engineer in Cairo building with Kotlin and Jetpack Compose. Works on a 1M+ user app at Takleema; creator of Sunset Hadith and Radio Quran (135K+ downloads on Google Play).">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo: name, portrait and three highlights (1M+ users, 135K+ downloads, 4.8★ rating) on a paper-coloured card.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moataz Badawy — Android Engineer">
+<meta name="twitter:description" content="Android Engineer in Cairo building with Kotlin and Jetpack Compose. Works on a 1M+ user app at Takleema; creator of Sunset Hadith and Radio Quran (135K+ downloads on Google Play).">
+<meta name="twitter:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta name="twitter:image:alt" content="Moataz Badawy, Android Engineer in Cairo: name, portrait and three highlights (1M+ users, 135K+ downloads, 4.8★ rating) on a paper-coloured card.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Moataz Badawy",
+  "jobTitle": "Android Engineer",
+  "worksFor": { "@type": "Organization", "name": "Takleema" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+  "url": "https://moatazbadawy.github.io/",
+  "image": "https://moatazbadawy.github.io/site/img/moataz-640.jpg",
+  "sameAs": [
+    "https://github.com/MoatazBadawy",
+    "https://www.linkedin.com/in/moataz-badawy/",
+    "https://stackoverflow.com/users/moataz"
+  ],
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Cairo University" },
+    { "@type": "CollegeOrUniversity", "name": "Benha University" }
+  ],
+  "knowsAbout": ["Kotlin", "Android", "Jetpack Compose", "Kotlin Multiplatform", "Clean Architecture"]
+}
+</script>
+<script defer src="site/data/github.js"></script>
+<script defer src="site/data/articles.js"></script>
+<script defer src="site/js/main.js"></script>
+<script defer src="site/js/sections.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Icon sprite: Lucide-style strokes; the GitHub and LinkedIn marks are filled -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="#top" aria-label="Moataz Badawy, back to top">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="#about">About</a></li>
+        <li><a class="site-nav__link" href="#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <h1 class="hero__title" id="hero-title">Moataz Badawy</h1>
+        <p class="hero__role">Android Engineer · Cairo, Egypt</p>
+        <p class="hero__pitch">I build Android apps people use every day — at Takleema, and my own apps on Google&nbsp;Play.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://drive.google.com/file/d/1BKniH9ShG79CAn-ifU96zFUHSBogm7f8/view?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download résumé<span class="sr-only"> (opens in new tab)</span></a>
+          <a class="btn btn--secondary" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (opens in new tab)</span></a>
+          <a class="btn btn--secondary" href="https://www.linkedin.com/in/moataz-badawy/" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </div>
+      <picture class="hero__photo">
+        <source type="image/webp" srcset="site/img/moataz-320.webp 320w, site/img/moataz-640.webp 640w" sizes="(min-width: 64em) 22rem, (min-width: 48em) 26vw, 7rem">
+        <img src="site/img/moataz-640.jpg" srcset="site/img/moataz-320.jpg 320w, site/img/moataz-640.jpg 640w" sizes="(min-width: 64em) 22rem, (min-width: 48em) 26vw, 7rem" width="640" height="640" alt="Portrait of Moataz Badawy" fetchpriority="high">
+      </picture>
+      <ul class="stats" aria-label="Highlights">
+        <li class="stat"><span class="stat__value">1M+</span> <span class="stat__label">users on the Takleema app I work on</span></li>
+        <li class="stat"><span class="stat__value">135K+</span> <span class="stat__label">downloads of my apps on Google Play</span></li>
+        <li class="stat"><span class="stat__value">4.8<span class="star" aria-hidden="true">★</span></span> <span class="stat__label">rating on both of my apps</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container section__inner">
+      <header class="section__head">
+        <h2 class="section__title" id="about-title">About</h2>
+      </header>
+      <div class="section__body">
+        <p class="about__lead">I care most about the parts of an app users never see&nbsp;— architecture, state, sync and tests&nbsp;— because they decide whether the parts users do see feel fast and&nbsp;dependable.</p>
+        <h3 class="sub-title">Toolbox</h3>
+        <ul class="inline-list">
+          <li>Kotlin</li> <li>Java</li> <li>Jetpack Compose</li> <li>Coroutines &amp; Flow</li> <li>Clean Architecture</li> <li>MVVM &amp; MVI</li> <li>Modularization</li> <li>Room</li> <li>Retrofit &amp; OkHttp</li> <li>Dagger-Hilt &amp; Koin</li> <li>Media3 / ExoPlayer</li> <li>Kotlin Multiplatform</li> <li>Ktor</li> <li>JUnit5</li> <li>CI/CD</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container section__inner">
+      <header class="section__head">
+        <h2 class="section__title" id="experience-title">Experience</h2>
+      </header>
+      <div class="section__body">
+        <ol class="jobs">
+          <li class="job">
+            <div class="job__head">
+              <h3 class="job__role">Junior Android Developer</h3>
+              <p class="job__dates"><time datetime="2025-11">Nov 2025</time> – Present</p>
+            </div>
+            <p class="job__org"><a href="https://www.linkedin.com/company/%D8%AA%D9%83%D9%84%D9%8A%D9%85%D8%A7-taklema/" target="_blank" rel="noopener noreferrer">Takleema<span class="sr-only"> (opens in new tab)</span></a> · Remote</p>
+            <ul class="job__points">
+              <li>Collaborating on the Ameen Ring, a Bluetooth wearable whose health, sleep, step and tasbeeh data flows into the Android app.</li>
+              <li>Fixed a production sync defect behind 108M API requests with persistent caching, failure-aware retries and strict request limits.</li>
+              <li>Helped move the app from a monolith to feature modules, and built a reactive layout system with Jetpack Compose and MVI.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <div class="job__head">
+              <h3 class="job__role">Android Developer Intern</h3>
+              <p class="job__dates"><time datetime="2022-05">May 2022</time> – <time datetime="2023-01">Jan 2023</time></p>
+            </div>
+            <p class="job__org"><a href="https://www.linkedin.com/company/thechance101/" target="_blank" rel="noopener noreferrer">The Chance<span class="sr-only"> (opens in new tab)</span></a> · Remote</p>
+            <ul class="job__points">
+              <li>Led a team of 9 junior developers building a “Who Wants to Be a Millionaire” quiz game.</li>
+              <li>Built a TMDb movies app and a social app with real-time chat in teams of 11 and 8, using Clean Architecture, MVVM and unit tests.</li>
+            </ul>
+          </li>
+        </ol>
+        <dl class="facts">
+          <div class="facts__row">
+            <dt>Education</dt>
+            <dd>Postgraduate Diploma in Computer Science, Cairo University, <span class="nowrap">2025–2026</span><br>Bachelor's in Business &amp; Management, Benha University, <span class="nowrap">2019–2023</span></dd>
+          </div>
+          <div class="facts__row">
+            <dt>Training</dt>
+            <dd>Associate Android Kotlin Developer Program, Andela × Google Developers, <span class="nowrap">2021–2022 · <a class="link" href="https://drive.google.com/file/d/10X0tT3CKD0Otui8b_w97Gotcaaaf76F9/view" target="_blank" rel="noopener noreferrer">Certificate<span class="sr-only"> (opens in new tab)</span></a></span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="apps-title">
+    <div class="container section__inner">
+      <header class="section__head">
+        <h2 class="section__title" id="apps-title">Apps</h2>
+        <p class="section__intro">Two apps I designed, built and still maintain, published on Google Play under my Algazale developer account.</p>
+      </header>
+      <div class="section__body">
+        <ul class="apps">
+          <li class="app">
+            <div class="app__head">
+              <span class="app__icon" aria-hidden="true">SH<img src="https://play-lh.googleusercontent.com/rKjBx_pDbvYv51Fny5IhAfXCWPmZ13IWZScUSIG5yd1ZTdxeS8y4JOZRPs4ZIn9IjTSvh3JJjxRY6XMXn8WW=s128-rw" alt="" data-initials="SH" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+              <div>
+                <h3 class="app__name">Sunset Hadith</h3>
+                <p class="app__alt"><span lang="ar" dir="rtl">حديث الغروب: سيرة النبي ﷺ</span></p>
+              </div>
+            </div>
+            <p class="app__pitch">Learn the Prophet's biography through articles, curated videos and books.</p>
+            <ul class="app__stats">
+              <li><strong>120K+</strong> downloads</li>
+              <li><strong>4.8<span class="star" aria-hidden="true">★</span></strong> from 1K+ reviews</li>
+            </ul>
+            <p class="app__note">Among the top lifestyle apps in Egypt, Feb 2024</p>
+            <a class="arrow-link app__link" href="https://play.google.com/store/apps/details?id=com.moataz.afternoonhadeeth" target="_blank" rel="noopener noreferrer">View on Google Play<span class="sr-only">: Sunset Hadith (opens in new tab)</span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+          </li>
+          <li class="app">
+            <div class="app__head">
+              <span class="app__icon" aria-hidden="true">RQ<img src="https://play-lh.googleusercontent.com/jBsOTI8JHAvY-p6ZQEAYYopxWBb57BMz_7bgvJG3T2sTnyrDTEprHW-5r9FoLAqaXLX7sZV6c-cU4zm7-Ue8jcY=s128-rw" alt="" data-initials="RQ" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+              <div>
+                <h3 class="app__name">Radio Quran</h3>
+                <p class="app__alt"><span lang="ar" dir="rtl">المصحف الإذاعي</span></p>
+              </div>
+            </div>
+            <p class="app__pitch">Live Quran radio, renowned reciters and Quran videos in one app.</p>
+            <ul class="app__stats">
+              <li><strong>15K+</strong> downloads</li>
+              <li><strong>4.8<span class="star" aria-hidden="true">★</span></strong> from 120+ reviews</li>
+            </ul>
+            <a class="arrow-link app__link" href="https://play.google.com/store/apps/details?id=com.algazale.radioquran" target="_blank" rel="noopener noreferrer">View on Google Play<span class="sr-only">: Radio Quran (opens in new tab)</span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- #repo-featured and #contrib-list are rendered by site/js/sections.js; the [data-gh] numbers refresh live -->
+  <section class="section" id="open-source" aria-labelledby="oss-title">
+    <div class="container section__inner">
+      <header class="section__head">
+        <h2 class="section__title" id="oss-title">Open source</h2>
+        <p class="section__intro">Side projects where I try new architecture ideas, Kotlin Multiplatform and the occasional backend.</p>
+      </header>
+      <div class="section__body">
+        <div class="sub-head">
+          <h3 class="sub-title">Projects</h3>
+          <p class="gh-stats" id="gh-stats"><a class="arrow-link" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer"><span><span data-gh="repos">71</span> repositories · <span data-gh="followers">130</span> followers · <span data-gh="stars">86</span> stars<span class="sr-only"> on GitHub (opens in new tab)</span></span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></p>
+        </div>
+        <ul class="projects" id="repo-featured" aria-busy="true">
+          <li class="nojs"><a class="link" href="https://github.com/MoatazBadawy?tab=repositories" target="_blank" rel="noopener noreferrer">See my repositories on GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+        <h3 class="sub-title">Contributions</h3>
+        <p class="sub-intro">19 merged pull requests across 6 public repositories — from team projects during my internship to a 650-star Compose Multiplatform sample.</p>
+        <ul class="contribs" id="contrib-list" aria-busy="true">
+          <li class="nojs"><a class="link" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer">See my work on GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+        <p class="note">Most of my day-to-day work at Takleema happens in private repositories, so it isn't listed here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- #reading-list is rendered by site/js/sections.js from site/data/articles.js -->
+  <section class="section" id="reading" aria-labelledby="reading-title">
+    <div class="container section__inner">
+      <header class="section__head">
+        <h2 class="section__title" id="reading-title">Reading list</h2>
+        <p class="section__intro">20 articles on Android, Kotlin and the craft of software that changed how I build. My four favourites are marked <span class="star" aria-hidden="true">★</span><span class="sr-only">with a star</span>.</p>
+      </header>
+      <div class="section__body">
+        <div class="reading" id="reading-list" aria-busy="true">
+          <p class="nojs">The reading list needs JavaScript to load.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact theme-dark" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 class="contact__title" id="contact-title">Let's build something people use every day</h2>
+      <p class="contact__text">I'm happy to talk about Android roles, app ideas or anything Kotlin. The fastest way to reach me is LinkedIn or email.</p>
+      <div class="contact__actions">
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/moataz-badawy/" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+        <a class="btn btn--secondary" data-user="moataz.egy101" data-domain="gmail.com" aria-disabled="true"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span data-email-label>Email (enable JavaScript)</span></a>
+        <a class="btn btn--secondary" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (opens in new tab)</span></a>
+        <a class="btn btn--secondary" href="https://drive.google.com/file/d/1BKniH9ShG79CAn-ifU96zFUHSBogm7f8/view?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-file"/></svg>Résumé<span class="sr-only"> (opens in new tab)</span></a>
+      </div>
+      <p class="contact__note">Also on <a href="https://stackoverflow.com/users/moataz" target="_blank" rel="noopener noreferrer">Stack Overflow<span class="sr-only"> (opens in new tab)</span></a>, where my posts have reached over a quarter of a million people.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
 </html>
