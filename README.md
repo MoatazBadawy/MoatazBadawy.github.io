@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages publishes the `m
 | Path | What it holds |
 | --- | --- |
 | `index.html` | The page: hero, about, experience, apps, writing, open source, contact |
-| `articles/` | My own articles: `articles/index.html` lists them in two categories, and each article has its own folder with one `index.html` |
+| `articles/` | My own articles: `articles/index.html` lists them in two parts, and each article has its own folder with one `index.html` |
 | `404.html` | Page shown for missing URLs |
 | `site/css/main.css` | Design system and all component styles (light and dark themes) |
 | `site/css/article.css` | Styles of the pages under `articles/`, on top of `main.css` |
@@ -22,7 +22,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages publishes the `m
 
 ## Editing
 
-- **Articles:** edit `articles/<name>/index.html`. The drawings are inline SVG in the site's own colours, so they follow the light and dark themes. A title, an order or a reading time also shows in `articles/index.html`, in the Writing section of `index.html` and in the list beside each article of the same category. A new page also goes in `sitemap.xml`.
+- **Articles:** edit `articles/<name>/index.html`. The drawings are inline SVG in the site's own colours, so they follow the light and dark themes. A title, an order or a reading time also shows in `articles/index.html`, in the Writing section of `index.html` and in the list beside every article. A new page also goes in `sitemap.xml`.
 - **Repositories:** edit `site/data/github.js`. Star and follower counts update live in the browser, so only descriptions and the list itself need hand edits. The number of merged pull requests is written in `index.html`.
 - **Text, experience and apps:** edit `index.html` directly.
 
