@@ -72,6 +72,7 @@
   .pager__link--next { grid-column: 2; text-align: right; }
 }
 .series__title { font-size: var(--fs-base); font-weight: 650; letter-spacing: -0.01em; }
+.series__title:not(:first-child) { margin-top: var(--space-8); }
 .series__list { display: grid; gap: var(--space-2); margin-top: var(--space-3); color: var(--color-on-surface-variant); font-size: var(--fs-sm); line-height: 1.4; }
 .series__link { text-decoration: none; }
 .series__link:hover { color: var(--color-primary); text-decoration: underline; }
@@ -80,6 +81,10 @@
 /* 8. The page that lists them all */
 .writing { display: grid; gap: var(--space-10); }
 .writing__intro { max-width: 46ch; margin-top: var(--space-6); font-size: var(--fs-lg); line-height: 1.45; letter-spacing: -0.01em; }
+.category + .category { margin-top: var(--space-8); }
+.category__title { font-size: var(--fs-xl); letter-spacing: -0.025em; }
+.category__intro { margin-top: var(--space-2); color: var(--color-on-surface-variant); }
+.category .posts { margin-top: var(--space-6); }
 
 @media print {
   .series, .pager { display: none; }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payments, one question at a time — Moataz Badawy</title>
-<meta name="description" content="Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.">
+<title>Writing — Moataz Badawy</title>
+<meta name="description" content="Short articles about what happens after you tap “Pay”. They all follow Sara and her coffee, and each one answers one question.">
 <script>
   /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
   (function () {
@@ -35,8 +35,8 @@
 <meta property="og:site_name" content="Moataz Badawy">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://moatazbadawy.github.io/articles/">
-<meta property="og:title" content="Payments, one question at a time">
-<meta property="og:description" content="Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.">
+<meta property="og:title" content="Writing">
+<meta property="og:description" content="Short articles about what happens after you tap “Pay”. They all follow Sara and her coffee, and each one answers one question.">
 <meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,9 +45,9 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CreativeWorkSeries",
-  "name": "Payments, one question at a time",
-  "description": "Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.",
+  "@type": "CollectionPage",
+  "name": "Writing",
+  "description": "Short articles about what happens after you tap “Pay”. They all follow Sara and her coffee, and each one answers one question.",
   "url": "https://moatazbadawy.github.io/articles/",
   "inLanguage": "en",
   "author": {
@@ -57,40 +57,62 @@
   },
   "hasPart": [
     {
-      "@type": "BlogPosting",
-      "headline": "Never charge twice",
-      "position": 1,
-      "url": "https://moatazbadawy.github.io/articles/never-charge-twice/"
+      "@type": "CreativeWorkSeries",
+      "name": "Payments, one question at a time",
+      "description": "Six articles that follow one bag of coffee, from the first tap to the door.",
+      "url": "https://moatazbadawy.github.io/articles/#one-question-at-a-time",
+      "hasPart": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Never charge twice",
+          "position": 1,
+          "url": "https://moatazbadawy.github.io/articles/never-charge-twice/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "When things break halfway",
+          "position": 2,
+          "url": "https://moatazbadawy.github.io/articles/when-things-break-halfway/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Keys and card data",
+          "position": 3,
+          "url": "https://moatazbadawy.github.io/articles/keys-and-card-data/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Subscriptions",
+          "position": 4,
+          "url": "https://moatazbadawy.github.io/articles/subscriptions/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Order tracking",
+          "position": 5,
+          "url": "https://moatazbadawy.github.io/articles/order-tracking/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "The big picture",
+          "position": 6,
+          "url": "https://moatazbadawy.github.io/articles/the-big-picture/"
+        }
+      ]
     },
     {
-      "@type": "BlogPosting",
-      "headline": "When things break halfway",
-      "position": 2,
-      "url": "https://moatazbadawy.github.io/articles/when-things-break-halfway/"
-    },
-    {
-      "@type": "BlogPosting",
-      "headline": "Keys and card data",
-      "position": 3,
-      "url": "https://moatazbadawy.github.io/articles/keys-and-card-data/"
-    },
-    {
-      "@type": "BlogPosting",
-      "headline": "Subscriptions",
-      "position": 4,
-      "url": "https://moatazbadawy.github.io/articles/subscriptions/"
-    },
-    {
-      "@type": "BlogPosting",
-      "headline": "Order tracking",
-      "position": 5,
-      "url": "https://moatazbadawy.github.io/articles/order-tracking/"
-    },
-    {
-      "@type": "BlogPosting",
-      "headline": "The big picture",
-      "position": 6,
-      "url": "https://moatazbadawy.github.io/articles/the-big-picture/"
+      "@type": "CreativeWorkSeries",
+      "name": "Payments in real life",
+      "description": "Same Sara and same coffee, but the easy part is over.",
+      "url": "https://moatazbadawy.github.io/articles/#real-life",
+      "hasPart": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Giving the money back",
+          "position": 1,
+          "url": "https://moatazbadawy.github.io/articles/giving-the-money-back/"
+        }
+      ]
     }
   ]
 }
@@ -134,47 +156,63 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="article" aria-labelledby="series-name">
+<div class="article">
 <div class="container writing">
 <header class="article__head">
-<p class="article__part">Writing</p>
-<h1 class="article__title" id="series-name">Payments, one question at a time</h1>
-<p class="writing__intro">Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.</p>
+<h1 class="article__title">Writing</h1>
+<p class="writing__intro">Short articles about what happens after you tap “Pay”. They all follow Sara and her coffee, and each one answers one question.</p>
 </header>
+
+<section class="category" id="one-question-at-a-time" aria-labelledby="one-question-title">
+<h2 class="category__title" id="one-question-title">Payments, one question at a time</h2>
+<p class="category__intro">Six articles that follow one bag of coffee, from the first tap to the door.</p>
 <ol class="posts">
   <li class="post">
-    <h2 class="post__title"><a class="post__link" href="never-charge-twice/">Never charge twice</a></h2>
+    <h3 class="post__title"><a class="post__link" href="never-charge-twice/">Never charge twice</a></h3>
     <p class="post__question">Sara taps “Pay” two times. How do we take her money once?</p>
     <p class="post__time">8 min</p>
   </li>
   <li class="post">
-    <h2 class="post__title"><a class="post__link" href="when-things-break-halfway/">When things break halfway</a></h2>
+    <h3 class="post__title"><a class="post__link" href="when-things-break-halfway/">When things break halfway</a></h3>
     <p class="post__question">Her phone dies in the middle of the payment. Who finishes it?</p>
     <p class="post__time">9 min</p>
   </li>
   <li class="post">
-    <h2 class="post__title"><a class="post__link" href="keys-and-card-data/">Keys and card data</a></h2>
+    <h3 class="post__title"><a class="post__link" href="keys-and-card-data/">Keys and card data</a></h3>
     <p class="post__question">Where does her card number go, and who’s allowed to see it?</p>
     <p class="post__time">9 min</p>
   </li>
   <li class="post">
-    <h2 class="post__title"><a class="post__link" href="subscriptions/">Subscriptions</a></h2>
+    <h3 class="post__title"><a class="post__link" href="subscriptions/">Subscriptions</a></h3>
     <p class="post__question">How do we take her money every month, when she’s asleep?</p>
     <p class="post__time">9 min</p>
   </li>
   <li class="post">
-    <h2 class="post__title"><a class="post__link" href="order-tracking/">Order tracking</a></h2>
+    <h3 class="post__title"><a class="post__link" href="order-tracking/">Order tracking</a></h3>
     <p class="post__question">The money is taken. So where’s my coffee?</p>
     <p class="post__time">7 min</p>
   </li>
   <li class="post">
-    <h2 class="post__title"><a class="post__link" href="the-big-picture/">The big picture</a></h2>
+    <h3 class="post__title"><a class="post__link" href="the-big-picture/">The big picture</a></h3>
     <p class="post__question">How do all the pieces fit together, and how do we know that it works?</p>
     <p class="post__time">5 min</p>
   </li>
 </ol>
-</div>
 </section>
+
+<section class="category" id="real-life" aria-labelledby="real-life-title">
+<h2 class="category__title" id="real-life-title">Payments in real life</h2>
+<p class="category__intro">Same Sara and same coffee, but the easy part is over.</p>
+<ol class="posts">
+  <li class="post">
+    <h3 class="post__title"><a class="post__link" href="giving-the-money-back/">Giving the money back</a></h3>
+    <p class="post__question">One of her bags arrived open. How do we give her money back, and only once?</p>
+    <p class="post__time">9 min</p>
+  </li>
+</ol>
+</section>
+</div>
+</div>
 </main>
 
 <footer class="site-footer theme-dark">
