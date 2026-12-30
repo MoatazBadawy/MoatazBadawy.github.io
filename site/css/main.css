@@ -321,9 +321,11 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 
 /* 10. Experience */
 .jobs { display: grid; gap: var(--space-10); }
-.job__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--space-6); }
+.job__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--space-3); }
 .job__role { font-size: var(--fs-md); font-weight: 650; letter-spacing: -0.015em; }
-.job__dates, .job__place { color: var(--color-on-surface-subtle); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.job__dates, .job__type { font-size: var(--fs-sm); white-space: nowrap; }
+.job__dates { font-weight: 600; font-variant-numeric: tabular-nums; }
+.job__type { color: var(--color-on-surface-subtle); }
 .job__org { margin-top: var(--space-1); color: var(--color-on-surface-variant); }
 .job__org a { color: var(--color-on-surface); font-weight: 600; text-decoration-color: var(--color-outline); }
 .job__org a:hover { color: var(--color-primary); text-decoration-color: currentColor; }
