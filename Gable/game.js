@@ -59,7 +59,7 @@ export const pictures = [
 ];
 export const texts = {
   en: {
-    name: 'Gable',
+    name: 'Gable City',
     forYou: 'For you',
     leftOn: 'Somebody left this light on for you.',
     broken: 'Part of this link is missing. Ask your friend to send it once more.',
@@ -70,7 +70,7 @@ export const texts = {
     wishes: ['Good night!', 'I’m thinking of you.', 'I miss you.', 'I love you.', 'Thank you!', 'Well done!', 'Happy birthday!', 'Get well soon!', 'Good luck!', 'I’m proud of you.', 'I’m sorry.', 'See you soon!', 'Welcome home!', 'Come over for tea!', 'Ramadan Kareem!', 'Eid Mubarak!', 'Happy New Year!', 'Good morning!', 'Happy Hijri New Year!'],
   },
   ar: {
-    name: 'شبابيك',
+    name: 'مدينة الشبابيك',
     forYou: 'لك',
     leftOn: 'هذا النور تركه لك من يفكر فيك.',
     broken: 'هذا الرابط ناقص. اطلب من صديقك أن يرسله مرة أخرى.',
@@ -81,7 +81,7 @@ export const texts = {
     wishes: ['ليلة سعيدة!', 'أنت على بالي.', 'اشتقت إليك.', 'أحبك.', 'شكرًا لك!', 'أحسنت!', 'عيد ميلاد سعيد!', 'سلامتك!', 'بالتوفيق!', 'أفتخر بك.', 'أعتذر منك.', 'إلى لقاء قريب!', 'الحمد لله على السلامة!', 'الشاي جاهز، في انتظارك!', 'رمضان كريم!', 'عيد مبارك!', 'سنة جديدة سعيدة!', 'صباح الخير!', 'عام هجري مبارك!'],
   },
   de: {
-    name: 'Gable',
+    name: 'Gable City',
     forYou: 'Für dich',
     leftOn: 'Dieses Licht hat jemand für dich angelassen.',
     broken: 'Von diesem Link fehlt ein Stück. Lass ihn dir noch einmal schicken.',
@@ -92,7 +92,7 @@ export const texts = {
     wishes: ['Gute Nacht!', 'Ich denke an dich.', 'Du fehlst mir.', 'Ich hab dich lieb.', 'Danke!', 'Gut gemacht!', 'Alles Gute zum Geburtstag!', 'Gute Besserung!', 'Viel Glück!', 'Ich bin stolz auf dich.', 'Es tut mir leid.', 'Bis bald!', 'Willkommen zu Hause!', 'Komm auf einen Tee vorbei!', 'Gesegneten Ramadan!', 'Eid Mubarak!', 'Frohes neues Jahr!', 'Guten Morgen!', 'Ein gutes neues Hidschra-Jahr!'],
   },
   fr: {
-    name: 'Gable',
+    name: 'Gable City',
     forYou: 'Pour toi',
     leftOn: 'Quelqu’un a laissé cette lumière pour toi.',
     broken: 'Il manque une partie de ce lien. Demandez qu’on vous le renvoie.',
@@ -103,7 +103,7 @@ export const texts = {
     wishes: ['Bonne nuit\u00A0!', 'Je pense à toi.', 'Tu me manques.', 'Je t’aime.', 'Merci\u00A0!', 'Bravo\u00A0!', 'Joyeux anniversaire\u00A0!', 'Bon rétablissement\u00A0!', 'Bonne chance\u00A0!', 'Tu fais ma fierté.', 'Pardon.', 'À bientôt\u00A0!', 'Te voilà de retour à la maison\u00A0!', 'Le thé est prêt, viens\u00A0!', 'Ramadan Moubarak\u00A0!', 'Aïd Moubarak\u00A0!', 'Bonne année\u00A0!', 'Bonjour\u00A0!', 'Bonne année hégirienne\u00A0!'],
   },
   hi: {
-    name: 'झरोखा',
+    name: 'झरोखों का शहर',
     forYou: 'आपके लिए',
     leftOn: 'यह रोशनी किसी ने आपके लिए छोड़ी है।',
     broken: 'इस लिंक का कुछ हिस्सा छूट गया है। इसे एक बार फिर भेजने को कहें।',
@@ -114,7 +114,7 @@ export const texts = {
     wishes: ['शुभ रात्रि!', 'आप मेरे ख़यालों में हैं।', 'आपकी याद आती है।', 'आपसे बहुत प्यार है।', 'शुक्रिया!', 'शाबाश!', 'जन्मदिन मुबारक!', 'जल्दी ठीक हो जाइए!', 'ऑल द बेस्ट!', 'आप पर नाज़ है।', 'मुझे माफ़ कर दीजिए।', 'जल्दी मिलते हैं!', 'घर लौटने पर स्वागत है!', 'चाय पर आइए!', 'रमज़ान मुबारक!', 'ईद मुबारक!', 'नया साल मुबारक!', 'सुप्रभात!', 'हिजरी नया साल मुबारक!'],
   },
   nl: {
-    name: 'Gable',
+    name: 'Gable City',
     forYou: 'Voor jou',
     leftOn: 'Dit lichtje heeft iemand voor jou aangelaten.',
     broken: 'Er ontbreekt een stukje van deze link. Vraag of je hem nog een keer kunt krijgen.',
@@ -125,7 +125,7 @@ export const texts = {
     wishes: ['Welterusten!', 'Ik denk aan je.', 'Ik mis je.', 'Ik hou van je.', 'Dank je wel!', 'Goed gedaan!', 'Gefeliciteerd met je verjaardag!', 'Beterschap!', 'Veel succes!', 'Ik ben trots op je.', 'Het spijt me.', 'Tot gauw!', 'Welkom thuis!', 'Kom je thee drinken?', 'Ramadan mubarak!', 'Eid mubarak!', 'Gelukkig nieuwjaar!', 'Goedemorgen!', 'Gelukkig islamitisch nieuwjaar!'],
   },
   pl: {
-    name: 'Gable',
+    name: 'Gable City',
     forYou: 'Dla ciebie',
     leftOn: 'Ktoś zostawił to światło dla ciebie.',
     broken: 'W tym linku czegoś brakuje. Poproś, żeby ktoś wysłał ci go jeszcze raz.',
@@ -136,7 +136,7 @@ export const texts = {
     wishes: ['Dobranoc!', 'Myślę o tobie.', 'Tęsknię za tobą.', 'Kocham cię.', 'Dziękuję!', 'Brawo!', 'Wszystkiego najlepszego w dniu urodzin!', 'Wracaj do zdrowia!', 'Powodzenia!', 'Rozpiera mnie duma z ciebie!', 'Przepraszam.', 'Do zobaczenia wkrótce!', 'Witaj w domu!', 'Wpadnij na herbatę!', 'Ramadan Mubarak!', 'Eid Mubarak!', 'Szczęśliwego Nowego Roku!', 'Dzień dobry!', 'Szczęśliwego nowego roku hidżry!'],
   },
   tr: {
-    name: 'Gable',
+    name: 'Gable City',
     forYou: 'Senin için',
     leftOn: 'Bu ışığı biri senin için açık bıraktı.',
     broken: 'Bu bağlantının bir kısmı eksik. Arkadaşınızdan bir daha göndermesini isteyin.',
@@ -147,7 +147,7 @@ export const texts = {
     wishes: ['İyi geceler!', 'Aklımdasın.', 'Seni özledim.', 'Seni seviyorum.', 'Teşekkür ederim!', 'Tebrikler!', 'İyi ki doğdun!', 'Geçmiş olsun!', 'Bol şans!', 'Seninle gurur duyuyorum.', 'Özür dilerim.', 'Yakında görüşürüz!', 'Evine hoş geldin!', 'Çay hazır, bekliyorum!', 'Hayırlı Ramazanlar!', 'Bayramın mübarek olsun!', 'Yeni yılın kutlu olsun!', 'Günaydın!', 'Hicri yeni yılın kutlu olsun!'],
   },
   ur: {
-    name: 'جھروکا',
+    name: 'جھروکوں کا شہر',
     forYou: 'آپ کے لیے',
     leftOn: 'یہ روشنی کسی نے آپ کے لیے چھوڑی ہے۔',
     broken: 'اس لنک کا کچھ حصہ رہ گیا ہے۔ اسے ایک بار پھر بھیجنے کو کہیں۔',

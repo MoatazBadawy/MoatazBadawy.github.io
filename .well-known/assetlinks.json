@@ -3,6 +3,16 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
+      "package_name": "com.algazale.gablecity",
+      "sha256_cert_fingerprints": [
+        "97:80:3B:1F:B9:19:91:C6:30:B6:0E:F1:DF:3D:3D:7E:93:8F:95:B6:3C:D7:23:F2:38:2E:B2:59:ED:56:6A:F0"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
       "package_name": "com.moataz.gable",
       "sha256_cert_fingerprints": [
         "97:80:3B:1F:B9:19:91:C6:30:B6:0E:F1:DF:3D:3D:7E:93:8F:95:B6:3C:D7:23:F2:38:2E:B2:59:ED:56:6A:F0"

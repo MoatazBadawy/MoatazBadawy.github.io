@@ -5,7 +5,7 @@ import { pageTexts } from './texts.js';
 
 /** What the game opens. See the manifest of the Android app. */
 const PAGE = 'moatazbadawy.github.io/Gable/';
-const GAME = 'com.moataz.gable';
+const GAME = 'com.algazale.gablecity';
 
 /** Behind the code, when a phone has looked for the game and found none. */
 const NO_GAME = '!';
