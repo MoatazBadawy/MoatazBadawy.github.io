@@ -21,7 +21,7 @@ window.PORTFOLIO.github = {
       "forks": 2,
       "updated": "2025-02-22",
       "title": "Kotrin",
-      "description": "A wallpaper app for Android and iOS from one Kotlin Multiplatform codebase: Compose Multiplatform UI, Ktor networking, Koin DI and Room. Selected among the top apps of the Kotlin Multiplatform Contest for students and recent graduates (KotlinConf 2025).",
+      "description": "A wallpaper app for Android and iOS from one Kotlin Multiplatform codebase. Selected among the top apps of the KotlinConf 2025 student contest.",
       "tags": [
         "Kotlin Multiplatform",
         "Compose Multiplatform",
@@ -39,7 +39,7 @@ window.PORTFOLIO.github = {
       "forks": 4,
       "updated": "2024-05-30",
       "title": "Mawaqeet",
-      "description": "A to-do and habits companion built with Jetpack Compose, Clean Architecture, MVVM and feature modules, powered by Room, Coroutines, Flow and Dagger-Hilt.",
+      "description": "A to-do and habits companion, built with Jetpack Compose and Clean Architecture in feature modules.",
       "tags": [
         "Jetpack Compose",
         "Clean Architecture",
@@ -57,7 +57,7 @@ window.PORTFOLIO.github = {
       "forks": 0,
       "updated": "2022-09-24",
       "title": "Who Wants to Be a Millionaire",
-      "description": "A quiz game modelled on the TV show. I led the team that built it during The Chance internship, using Retrofit, RxJava, MVVM, Navigation and DataBinding.",
+      "description": "A quiz game modelled on the TV show. I led the team that built it during The Chance internship.",
       "tags": [
         "Kotlin",
         "RxJava",

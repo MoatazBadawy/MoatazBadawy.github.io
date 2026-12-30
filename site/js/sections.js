@@ -1,8 +1,8 @@
 /* Moataz Badawy portfolio · site/js/sections.js
    Renders the data-driven parts from window.PORTFOLIO (site/data/github.js):
-     [data-gh] profile numbers · #repo-featured (projects) · #contrib-list
+     [data-gh] profile numbers · #repo-featured (projects)
    Each part renders on its own: a missing container is skipped, missing data leaves a short note.
-   Fields the simplified design doesn't show (badges, topics, forks, `more`, PR titles, summaries) stay in the data.
+   Fields the simplified design doesn't show (badges, topics, forks, `more`, `contributions`) stay in the data.
    Afterwards the GitHub numbers refresh live from the REST API (6 h localStorage cache). Add ?nolive to the page
    URL to skip the cache and the network and see the snapshot only. #gh-stats[data-source] says which is shown. */
 (function () {
@@ -29,9 +29,6 @@
     });
   }
 
-  // Escaped name with soft wrap points after "_" and between camelCase words ("TeamsTask|Project").
-  function breakable(name) { return esc(name).replace(/_/g, '_<wbr>').replace(/([a-z])([A-Z])/g, '$1<wbr>$2'); }
-
   // Only https: URLs become links.
   function safeUrl(url) { return typeof url === 'string' && /^https:\/\/\S+$/i.test(url) ? url : ''; }
 
@@ -48,8 +45,6 @@
     if (typeof n !== 'number' || !isFinite(n)) return '—';
     return n >= 1000 ? Math.round(n / 100) / 10 + 'k' : String(n);
   }
-
-  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
 
   // "★ 27", read as "27 stars". Elements carrying data-stat="stars" are rewritten by the live refresh.
   function stars(n) {
@@ -99,19 +94,6 @@
       '<div class="project__head"><h4 class="project__name">' + link(r.url, '', esc(r.title || name)) + '</h4>' +
       '<span class="project__stars" data-stat="stars">' + stars(r.stars) + '</span></div>' +
       (r.description ? '<p class="project__desc">' + esc(r.description) + '</p>' : '') + '</li>';
-  }
-
-  /* ---------- #contrib-list: one row per repository, linking to its merged PRs ---------- */
-
-  function contribution(c, user) {
-    var repo = String(c.repo || ''), slash = repo.indexOf('/');
-    var count = Array.isArray(c.prs) ? c.prs.length : 0;
-    var base = safeUrl(c.url).replace(/\/+$/, '');
-    var prs = base ? base + '/pulls?q=' + encodeURIComponent('is:pr is:merged author:' + user) : '';
-    return '<li>' + link(prs, 'contrib',
-      '<span class="contrib__repo">' + (slash > 0 ? '<span class="contrib__owner">' + esc(repo.slice(0, slash + 1)) + '</span>' : '') +
-      '<span class="contrib__name">' + breakable(repo.slice(slash + 1)) + '</span></span><span class="sr-only">, </span>' +
-      '<span class="contrib__count">' + plural(count, 'merged PR') + '</span>') + '</li>';
   }
 
   /* ---------- Live GitHub refresh (progressive enhancement) ---------- */
@@ -191,13 +173,9 @@
 
   function init() {
     var gh = DATA.github || null;
-    var user = (gh && gh.username) || 'MoatazBadawy';
     if (gh && gh.stats) setNumbers({ repos: gh.stats.publicRepos, followers: gh.stats.followers, stars: gh.stats.totalStars });
     section('repo-featured', gh && gh.featured, 'the projects', true, function (el, list) {
       el.innerHTML = list.slice(0, FEATURED).map(project).join('');
-    });
-    section('contrib-list', gh && gh.contributions, 'the contributions', true, function (el, list) {
-      el.innerHTML = list.map(function (c) { return contribution(c, user); }).join('');
     });
 
     try { if (gh) refreshGitHub(); } catch (e) { /* the snapshot stays */ }

@@ -306,7 +306,6 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .section__body { min-width: 0; }
 .sub-title { font-size: var(--fs-base); font-weight: 650; letter-spacing: -0.01em; }
 .section__body > .sub-title:not(:first-child) { margin-top: var(--space-12); }
-.sub-intro { max-width: 60ch; margin-top: var(--space-1); color: var(--color-on-surface-variant); font-size: var(--fs-sm); }
 .note { margin-top: var(--space-5); }
 @media (min-width: 64em) {
   .section__inner { grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-16); align-items: start; }
@@ -318,6 +317,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .inline-list { max-width: 62ch; margin-top: var(--space-2); color: var(--color-on-surface-variant); }
 .inline-list li { display: inline; white-space: nowrap; }
 .inline-list li:not(:last-child)::after { content: "\00a0·"; content: "\00a0·" / ""; color: var(--color-outline); }
+.inline-list li.inline-list__end::after { content: "\A"; white-space: pre; }   /* the next items start a new line */
 
 /* 10. Experience */
 .jobs { display: grid; gap: var(--space-10); }
@@ -332,7 +332,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .job__points { display: grid; gap: var(--space-2); max-width: 64ch; margin-top: var(--space-4); color: var(--color-on-surface-variant); }
 .job__points li { position: relative; padding-left: 1.25rem; }
 .job__points li::before { content: ""; position: absolute; top: 0.8em; left: 0; width: 0.5rem; height: 1px; background: var(--color-outline); }
-.facts { display: grid; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-6); border-top: var(--hairline); color: var(--color-on-surface-variant); font-size: var(--fs-sm); }
+.facts { display: grid; gap: var(--space-6); color: var(--color-on-surface-variant); }
 .facts__row { display: grid; gap: var(--space-1); }
 .facts dt { color: var(--color-on-surface); font-weight: 600; }
 @media (min-width: 48em) { .facts__row { grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-6); } }
@@ -363,12 +363,12 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .app__link { align-self: flex-start; margin-top: auto; }
 @media (min-width: 48em) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* 12. Open source: projects and contributions as hairline lists */
+/* 12. Open source: projects as a hairline list */
 .sub-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-6); }
 .gh-stats { font-size: var(--fs-sm); }
 .gh-stats .arrow-link { color: var(--color-on-surface-variant); font-weight: 500; }
 .gh-stats .arrow-link:hover { color: var(--color-primary); }
-.projects, .contribs { margin-top: var(--space-3); border-top: var(--hairline); }
+.projects { margin-top: var(--space-3); border-top: var(--hairline); }
 .project { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-bottom: var(--hairline); }
 .project__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
 .project__name { font-size: var(--fs-md); font-weight: 650; letter-spacing: -0.015em; }
@@ -376,17 +376,6 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .project__name a:hover { color: var(--color-primary); text-decoration: underline; }
 .project__stars { flex: none; color: var(--color-on-surface-subtle); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .project__desc { max-width: 64ch; color: var(--color-on-surface-variant); }
-.contribs { margin-top: var(--space-4); }
-.contrib {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--space-6);
-  padding-block: var(--space-3); border-bottom: var(--hairline); text-decoration: none;
-}
-.contrib__repo { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-/* The repository name moves to the next line whole instead of breaking mid-word after "owner/" */
-.contrib__name { display: inline-block; max-width: 100%; }
-.contrib__owner { color: var(--color-on-surface-subtle); font-weight: 400; }
-.contrib__count { color: var(--color-on-surface-variant); font-size: var(--fs-sm); white-space: nowrap; }
-.contrib:hover .contrib__repo, .contrib:hover .contrib__name { color: var(--color-primary); text-decoration: underline; }
 
 /* 13. Writing: my own articles, one hairline row each (also on /articles/) */
 .posts { counter-reset: post; margin-top: var(--space-3); border-top: var(--hairline); }
