@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages publishes the `m
 
 | Path | What it holds |
 | --- | --- |
-| `index.html` | The page: hero, about, experience, apps, writing, open source, education and training, contact |
+| `index.html` | The page: hero, about, experience, apps, writing, open source, contact |
 | `articles/` | My own articles: `articles/index.html` lists the series, and each article has its own folder with one `index.html` |
 | `404.html` | Page shown for missing URLs |
 | `site/css/main.css` | Design system and all component styles (light and dark themes) |
