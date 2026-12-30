@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold now, charge later — Moataz Badawy</title>
+<meta name="description" content="How to ask a bank to hold money before you know the price, how to take only what the coffee costs, and what to do before the hold is gone.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/hold-now-charge-later/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/hold-now-charge-later/">
+<meta property="og:title" content="Hold now, charge later">
+<meta property="og:description" content="How to ask a bank to hold money before you know the price, how to take only what the coffee costs, and what to do before the hold is gone.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Hold now, charge later",
+  "description": "How to ask a bank to hold money before you know the price, how to take only what the coffee costs, and what to do before the hold is gone.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/hold-now-charge-later/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments in real life",
+    "url": "https://moatazbadawy.github.io/articles/#real-life"
+  },
+  "position": 3
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../#real-life">Payments in real life</a></p>
+<h1 class="article__title">Hold now, charge later</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 6 min read</p>
+</header>
+
+<div class="prose">
+<p>Have you ever booked a table? You call the café, you say “seven o’clock, for two”, and they put a little sign on it. You didn’t eat anything, and you didn’t pay anything. But nobody else can sit there. And if you never come, they won’t keep it empty all night. At some point, someone takes the sign away.</p>
+<p>Today we do the same thing with Sara’s money.</p>
+<p>There are new beans in the shop, from a small farm, and we sell them by weight. A kilo is $36, and Sara wants about half a kilo, so it should be around $18. But Adam fills the bag by hand, and he never gets exactly 500 grams. It’s 512, or 488. So when Sara taps “Pay”, nobody knows the price yet. What do we do with her card?</p>
+<p>If you’re new here, Sara buys coffee in our app, and a payment company takes the money for us. There’s Kotlin and a little SQL, and if you skip them you’ll still get the idea.</p>
+
+<h2 id="why-not-just-take-18">Why not just take $18?</h2>
+<p>Let’s try the easy ways first.</p>
+<p>We take $18 now. Then the bag is 512 grams, and that’s $18.43. Do we ask her for 43 more cents? That’s a second payment, and Stripe <a class="link" href="https://docs.stripe.com/currencies#minimum-charge-amount-by-currency" target="_blank" rel="noopener noreferrer">doesn’t even take one that small<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>Okay, so we take $20, and we give back what’s left. That works. But now every order ends with <a class="link" href="../giving-the-money-back/">a refund</a>, and Sara waits days for her own $1.57.</p>
+<p>Or we don’t take anything, and we ask for the money when we know the price. But what if there’s nothing on her card by then? The bag is already full.</p>
+<p>We need the little sign. Something that says “this money is for us, and we’ll tell you soon how much of it we need”.</p>
+
+<h2 id="the-sign-on-the-table">The sign on the table</h2>
+<p>Banks have exactly that. The real name is an authorization, but I’ll call it a hold. We ask Sara’s bank to hold $20, and it says yes or no right away, like with any other payment. After a yes, the $20 is still hers, but she can’t spend it on something else.</p>
+<p>Then Adam weighs the bag, and we take $18.43. And the other $1.57? We don’t have to do anything. The bank <a class="link" href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method#capture-funds" target="_blank" rel="noopener noreferrer">lets it go by itself<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 234" role="img" aria-label="We hold a little more, and we take what the coffee costs" font-size="13">
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">We hold a little more, and we take what the coffee costs</text>
+<text x="24" y="70" fill="var(--color-on-surface-variant)">When Sara taps “Pay”</text>
+<rect x="24" y="82" width="712" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="109" font-weight="600" fill="var(--color-on-surface)">$20.00 is on hold</text>
+<text x="720" y="109" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">still hers, but she can’t spend it</text>
+<text x="24" y="156" fill="var(--color-on-surface-variant)">When the bag is on the scale</text>
+<rect x="24" y="168" width="652" height="44" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="40" y="195" font-weight="600" fill="var(--color-on-surface)">We take $18.43</text>
+<rect x="680" y="168" width="56" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4"/>
+<text x="708" y="195" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">$1.57</text>
+<text x="736" y="156" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">goes back by itself</text>
+</svg>
+</div>
+<figcaption class="figure__caption">$20 on hold, for a bag of 512 grams</figcaption>
+</figure>
+<p>If you ever stayed in a hotel, they probably did this with your card at the door.</p>
+<p>Why $20, and not $18? Because we can always take less than we held, but usually not more. So we hold a little extra. Only a little, though. If we hold $50, Sara opens her bank’s app and sees $50 missing, and she didn’t order $50 of coffee.</p>
+
+<h2 id="lets-write-it">Let’s write it</h2>
+<p>The order gets one more step. After <code>started</code> it’s <code>held</code>, and only after that it’s <code>paid</code>:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">ALTER</span> <span class="hl-k">TABLE</span> orders <span class="hl-k">ADD</span> <span class="hl-k">COLUMN</span> held_cents integer;
+<span class="hl-k">ALTER</span> <span class="hl-k">TABLE</span> orders <span class="hl-k">ADD</span> <span class="hl-k">COLUMN</span> held_until timestamptz;</code></pre>
+<p>When Sara taps “Pay”, we put the sign on the table. And when the bag is on the scale, we take what it costs:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">suspend</span> <span class="hl-k">fun</span> hold(order: Order, token: String) {
+    paymentCompany.hold(<span class="hl-s">"order-${order.id}-hold"</span>, token, cents = 2000)
+    checkHold(order.id)
+}
+
+<span class="hl-c">// Adam puts the bag on the scale and writes the grams.</span>
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> weighed(order: Order, grams: Int) {
+    <span class="hl-k">val</span> price = (grams * order.centsPerKilo + 500) / 1000 <span class="hl-c">// half a cent goes up</span>
+    <span class="hl-k">if</span> (price &gt; order.heldCents) <span class="hl-k">throw</span> TooHeavy()
+    paymentCompany.take(<span class="hl-s">"order-${order.id}-hold"</span>, price)
+    checkHold(order.id)
+}</code></pre>
+<p>What do we do with <code>TooHeavy</code>? We could ask Sara for a second payment. But this is coffee, so there’s an easier way: take out a few beans :)</p>
+<p>And why isn’t <code>take</code> enough? Why do we ask again with <code>checkHold</code>? Because the answer can get lost, like it always can. Then Adam presses the button again, and the payment company says no, because a hold can <a class="link" href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method#capture-funds" target="_blank" rel="noopener noreferrer">usually be taken only once<span class="sr-only"> (opens in new tab)</span></a>. That “no” doesn’t mean that something went wrong. So we don’t read anything into it, and we go and look.</p>
+
+<h2 id="the-sign-doesnt-stay-forever">The sign doesn’t stay forever</h2>
+<p>The café won’t keep your table until next week, and the bank won’t either. For a card on the internet it’s <a class="link" href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method#authorization-validity-windows" target="_blank" rel="noopener noreferrer">usually 7 days<span class="sr-only"> (opens in new tab)</span></a>, and sometimes less. After that the hold is gone, and nobody tells us before. The bag is packed, the box is closed, and there’s no money for it.</p>
+<p>So when the bank says yes, it also says until when. With Stripe it’s a field called <code>capture_before</code>. Save it, and don’t count the days yourself. Then every morning, look at who’s running out of time:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">SELECT</span> id, held_until <span class="hl-k">FROM</span> orders
+<span class="hl-k">WHERE</span> status = <span class="hl-s">'held'</span> <span class="hl-k">AND</span> held_until &lt; now() + interval <span class="hl-s">'1 day'</span>
+<span class="hl-k">ORDER</span> <span class="hl-k">BY</span> held_until;</code></pre>
+<p>Somebody in the shop reads this list with the first coffee of the day. Weigh the bag now, or let the money go.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 226" role="img" aria-label="The sign stays for about a week" font-size="13">
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">The sign stays for about a week</text>
+<path d="M104 88H656" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="104" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Monday</text>
+<circle cx="104" cy="88" r="4" fill="var(--color-on-surface)"/>
+<rect x="24" y="104" width="160" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="38" y="129" font-weight="600" fill="var(--color-on-surface)">We hold $20</text>
+<text x="38" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">the sign is on the table</text>
+<text x="288" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Tuesday</text>
+<circle cx="288" cy="88" r="4" fill="var(--color-primary)"/>
+<rect x="208" y="104" width="160" height="64" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="222" y="129" font-weight="600" fill="var(--color-on-surface)">We weigh the bag</text>
+<text x="222" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">and we take $18.43</text>
+<text x="472" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Sunday</text>
+<circle cx="472" cy="88" r="4" fill="var(--color-on-surface)"/>
+<rect x="392" y="104" width="160" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="406" y="129" font-weight="600" fill="var(--color-on-surface)">The list warns us</text>
+<text x="406" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">one more day</text>
+<text x="656" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Next Monday</text>
+<circle cx="656" cy="88" r="4" fill="var(--color-error)"/>
+<rect x="576" y="104" width="160" height="64" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="590" y="129" font-weight="600" fill="var(--color-on-surface)">The hold is gone</text>
+<text x="590" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">and nobody paid</text>
+<text x="380" y="200" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">No beans? We can let it go on any day before that.</text>
+</svg>
+</div>
+<figcaption class="figure__caption">One week in the life of a hold</figcaption>
+</figure>
+
+<h2 id="no-beans-take-the-sign-away">No beans? Take the sign away</h2>
+<p>Sometimes the farm has nothing left. We could do nothing, and in a week the hold will be gone by itself. But for Sara, that’s a week with $20 that she can’t use, and she didn’t even get a coffee.</p>
+<p>If you know that you’re not coming to the café, you call them. So we call the bank, and we let the money go. It <a class="link" href="https://docs.stripe.com/refunds#cancel-payment" target="_blank" rel="noopener noreferrer">doesn’t cost anything<span class="sr-only"> (opens in new tab)</span></a>:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">suspend</span> <span class="hl-k">fun</span> letGo(order: Order) {
+    paymentCompany.letGo(<span class="hl-s">"order-${order.id}-hold"</span>) <span class="hl-c">// they say no if we already took it</span>
+    checkHold(order.id)
+}
+
+<span class="hl-c">// Every road ends here. We don't guess, we ask.</span>
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> checkHold(orderId: Long) {
+    <span class="hl-k">val</span> hold = paymentCompany.findHold(<span class="hl-s">"order-$orderId-hold"</span>) ?: <span class="hl-k">return</span>
+    <span class="hl-k">when</span> (hold.state) {
+        HELD -&gt; orders.markHeld(orderId, hold.cents, hold.until)
+        TAKEN -&gt; orders.markPaid(orderId, hold.takenCents)
+        GONE -&gt; orders.markCancelled(orderId)
+    }
+}</code></pre>
+<p>Now imagine that Lina presses “no beans” at the same moment that Adam weighs the last bag. One of them gets to the payment company first, and the other one hears no. We don’t have to know who it was. Both of them end up in <code>checkHold</code>, and it saves what really happened.</p>
+<p>There’s one small thing in <code>markHeld</code>. It changes the order only if it’s still <code>started</code>. If an old answer comes in late, it can’t pull a paid order back. We had the same rule for <a class="link" href="../order-tracking/">the board on the wall</a>.</p>
+
+<h2 id="what-does-sara-see">What does Sara see?</h2>
+<p>This is the part that’s easy to forget. We told Sara that her coffee is about $18. Then she opens her bank’s app, and it says $20. Some banks <a class="link" href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method#capture-funds" target="_blank" rel="noopener noreferrer">don’t say clearly<span class="sr-only"> (opens in new tab)</span></a> that it’s only a hold, so she thinks that we took too much.</p>
+<p>So tell her before her bank does:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">The order is</th><th scope="col">What Sara sees</th></tr></thead>
+<tbody>
+<tr><td><code>started</code></td><td>“It’s about $18. We’ll hold $20, and you’ll pay only for what’s in the bag.”</td></tr>
+<tr><td><code>held</code></td><td>“We’re holding $20. We didn’t take anything yet.”</td></tr>
+<tr><td><code>paid</code></td><td>“Your bag is 512 grams, so you paid $18.43. Your bank lets the other $1.57 go.”</td></tr>
+<tr><td><code>cancelled</code></td><td>“We’re out of these beans, sorry. You didn’t pay anything. Your bank may need a few days to show it.”</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="when-is-it-the-wrong-tool">When is it the wrong tool?</h2>
+<p>It depends on when we know the price:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">We know the price</th><th scope="col">What we do</th></tr></thead>
+<tbody>
+<tr><td>Now</td><td>We take the money now</td></tr>
+<tr><td>In a day or two</td><td>We hold now, and take it later</td></tr>
+<tr><td>Next month</td><td>We keep her card, like we did with <a class="link" href="../subscriptions/">the subscription</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Some shops do it for every order, even when they know the price. They hold the money when you order, and they take it when the box leaves. Then if they’re out of beans, nobody has to give anything back. It’s a nice idea, but now every order has a clock on it, and someone has to read that list every morning.</p>
+<p>And not every way to pay can do it. Cards can. Some bank transfers <a class="link" href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method#auth-capture-limitations" target="_blank" rel="noopener noreferrer">can’t<span class="sr-only"> (opens in new tab)</span></a>.</p>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<ul>
+<li>Take the money, lose the answer, and press the button again. Sara pays once.</li>
+<li>Weigh a bag that costs more than we held. Our own code should stop you, and not the bank.</li>
+<li>Let the money go and take it at the same moment, a thousand times, from a script. The order is paid or cancelled, and it always says the same as the payment company.</li>
+<li>Hold the money, and then do nothing. Does someone in the shop hear about it before the last day? You don’t have to wait a week for this one, just change <code>held_until</code> in the table.</li>
+<li>Take $18.43 with a test card, and look at the payment company’s page. Is the $1.57 free?</li>
+</ul>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, what do we do with her card when we don’t know the price? We ask her bank to hold a little more than we need. Then we weigh the bag, and we take only what it costs.</p>
+<p>If you forget everything else, remember the little sign. It keeps your table for a while, but it isn’t dinner. And if you’re not coming, call them.</p>
+<p>So the bag is packed, we took the money, and everybody’s happy. Forty days later, a letter comes from Sara’s bank. She says that she never paid us. What now? That’s what <a class="link" href="../that-wasnt-me/">the next article</a> is about, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me, and I’ll be happy to fix it. Thanks for reading, and I hope they kept your table :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method" target="_blank" rel="noopener noreferrer">Holding money on a card<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/payments/extended-authorization" target="_blank" rel="noopener noreferrer">holding it for up to 30 days<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/currencies#minimum-charge-amount-by-currency" target="_blank" rel="noopener noreferrer">the smallest payment that they take<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../counting-the-cents/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Counting the cents</span></a>
+<a class="pager__link pager__link--next" href="../that-wasnt-me/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">“That wasn’t me”</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-label="All the articles">
+<p class="series__title">Payments, one question at a time</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+<p class="series__title">Payments in real life</p>
+<ol class="series__list">
+<li><a class="series__link" href="../giving-the-money-back/">Giving the money back</a></li>
+<li><a class="series__link" href="../counting-the-cents/">Counting the cents</a></li>
+<li><a class="series__link" href="../hold-now-charge-later/" aria-current="page">Hold now, charge later</a></li>
+<li><a class="series__link" href="../that-wasnt-me/">“That wasn’t me”</a></li>
+<li><a class="series__link" href="../someone-is-trying-cards/">Someone is trying cards</a></li>
+<li><a class="series__link" href="../testing-a-payment/">Testing a payment</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

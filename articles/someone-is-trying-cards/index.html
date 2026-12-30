@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Someone is trying cards — Moataz Badawy</title>
+<meta name="description" content="Somebody is trying stolen cards in our shop. How to count the “no”, how to hear the alarm, and how to do it without closing the door for real people.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/someone-is-trying-cards/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/someone-is-trying-cards/">
+<meta property="og:title" content="Someone is trying cards">
+<meta property="og:description" content="Somebody is trying stolen cards in our shop. How to count the “no”, how to hear the alarm, and how to do it without closing the door for real people.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Someone is trying cards",
+  "description": "Somebody is trying stolen cards in our shop. How to count the “no”, how to hear the alarm, and how to do it without closing the door for real people.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/someone-is-trying-cards/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments in real life",
+    "url": "https://moatazbadawy.github.io/articles/#real-life"
+  },
+  "position": 5
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../#real-life">Payments in real life</a></p>
+<h1 class="article__title">Someone is trying cards</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 6 min read</p>
+</header>
+
+<div class="prose">
+<p>Imagine that you wake up, you look at your phone, and there are 500 new orders. For one minute, you’re rich. You’re already choosing the color of the new car.</p>
+<p>Then you look again. All of them came in the same minute. Everyone ordered the same thing, one sticker for 50 cents. The names are like “asdf” and “qwer”. And next to 480 of them it says “the bank said no”.</p>
+<p>Our stickers are nice, but not that nice. So here’s today’s question: what’s going on?</p>
+<p>If you’re new here, we have a small coffee app, Sara buys her coffee in it, and a payment company takes the money for us. There’s SQL and a little Kotlin, and if you skip them you’ll still get the idea.</p>
+
+<h2 id="the-man-with-500-keys">The man with 500 keys</h2>
+<p>Think about a thief who finds a bag with 500 keys. He doesn’t know which doors they open, and most of them don’t open anything anymore. So he needs a door to try them on. A quiet one, in a street where nobody looks. He doesn’t even want to come in. He only wants to hear the click.</p>
+<p>That door is our shop. He bought a list of stolen card numbers, and many of them are already dead. So he tries every one of them on the cheapest thing that we have. No, no, no, yes. He doesn’t care about the sticker, he came for the “yes”. Tomorrow he’ll buy a laptop with that card, somewhere else.</p>
+<p>This has a name too. It’s called <a class="link" href="https://docs.stripe.com/disputes/prevention/card-testing" target="_blank" rel="noopener noreferrer">card testing<span class="sr-only"> (opens in new tab)</span></a>.</p>
+
+<h2 id="but-we-sold-20-stickers">But we sold 20 stickers!</h2>
+<p>We did, and it’s the worst sale of the year.</p>
+<p>Twenty people will open their bank’s app and say <a class="link" href="../that-wasnt-me/">“that wasn’t me”</a>. That’s twenty disputes with twenty fees, for 50 cents each.</p>
+<p>And the banks saw a shop where 480 cards got a “no” in one minute. That’s not a shop that they want to trust. So for a while, they <a class="link" href="https://docs.stripe.com/disputes/prevention/card-testing#consequences" target="_blank" rel="noopener noreferrer">say no more often<span class="sr-only"> (opens in new tab)</span></a>, and then Sara comes with her good card, and she gets a “no” too.</p>
+
+<h2 id="he-doesnt-have-our-app">He doesn’t have our app</h2>
+<p>So where do we stop him? The first idea is the app. After three bad cards, hide the button.</p>
+<p>But he isn’t holding a phone. He wrote a small program, and it talks to our server the same way that our app does. He never sees the button.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 268" role="img" aria-label="He never sees our button" font-size="13">
+<defs><marker id="a111" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/></marker></defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">He never sees our button</text>
+<rect x="24" y="56" width="152" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="38" y="81" font-weight="600" fill="var(--color-on-surface)">Sara</text>
+<text x="38" y="100" font-size="11.5" fill="var(--color-on-surface-variant)">taps “Pay”</text>
+<rect x="208" y="56" width="152" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="222" y="81" font-weight="600" fill="var(--color-on-surface)">Our app</text>
+<text x="222" y="100" font-size="11.5" fill="var(--color-on-surface-variant)">has the button</text>
+<rect x="392" y="56" width="152" height="64" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="406" y="81" font-weight="600" fill="var(--color-on-surface)">Our server</text>
+<text x="406" y="100" font-size="11.5" fill="var(--color-on-surface-variant)">can count</text>
+<rect x="584" y="56" width="152" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="598" y="81" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+<text x="598" y="100" font-size="11.5" fill="var(--color-on-surface-variant)">asks the bank</text>
+<path d="M176 88H208" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a111)"/>
+<path d="M360 88H392" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a111)"/>
+<path d="M544 88H584" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a111)"/>
+<rect x="24" y="184" width="220" height="64" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="38" y="209" font-weight="600" fill="var(--color-on-surface)">The man with 500 keys</text>
+<text x="38" y="228" font-size="11.5" fill="var(--color-on-surface-variant)">wrote his own program</text>
+<path d="M244 206H468V120" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a111)"/>
+<path d="M244 232H660V120" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a111)"/>
+<text x="262" y="198" font-size="11.5" fill="var(--color-on-surface-variant)">straight to our server</text>
+<text x="646" y="224" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">with the key from our app</text>
+</svg>
+</div>
+<figcaption class="figure__caption">Sara’s way, and his</figcaption>
+</figure>
+<p>And there’s a second door. In <a class="link" href="../keys-and-card-data/">Keys and card data</a> we said that the publishable key is in our app, so anyone can take it out. He can take it too, and <a class="link" href="https://docs.stripe.com/disputes/prevention/card-testing#prevent-card-testing" target="_blank" rel="noopener noreferrer">try his cards with it<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>So a payment should always start on our server, with the secret key. And only for a real order, from someone who signed in. That won’t stop him, but now he has to go through our door, and at our door we can count.</p>
+
+<h2 id="count-the-no">Count the “no”</h2>
+<p>What’s the difference between him and Sara? Sara gets a “no” too. She types a wrong number, or there’s no money on this card, so she takes the other one. That happens to all of us, two or three times. He gets 480.</p>
+<p>So we don’t count the payments. We count how many times the bank said no:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> tries (
+    who   text        <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>, <span class="hl-c">-- 'account 42' or 'address 203.0.113.7'</span>
+    hour  timestamptz <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    times integer     <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    <span class="hl-k">PRIMARY</span> <span class="hl-k">KEY</span> (who, hour)
+);
+
+<span class="hl-k">INSERT</span> <span class="hl-k">INTO</span> tries (who, hour, times)
+<span class="hl-k">VALUES</span> (<span class="hl-s">'account 42'</span>, date_trunc(<span class="hl-s">'hour'</span>, now()), 1)
+<span class="hl-k">ON</span> <span class="hl-k">CONFLICT</span> (who, hour) <span class="hl-k">DO</span> <span class="hl-k">UPDATE</span> <span class="hl-k">SET</span> times = tries.times + 1
+<span class="hl-k">RETURNING</span> times;</code></pre>
+<p>And before we ask the payment company, we look at the number:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">suspend</span> <span class="hl-k">fun</span> pay(order: Order, token: String, from: Request): Answer {
+    <span class="hl-k">val</span> who = listOf(<span class="hl-s">"account ${order.customerId}"</span>, <span class="hl-s">"address ${from.address}"</span>)
+    <span class="hl-c">// We count first and ask later, or 500 cards at the same moment all see a zero.</span>
+    <span class="hl-k">val</span> (account, address) = who.map { tries.add(it) }
+
+    <span class="hl-k">val</span> answer = <span class="hl-k">when</span> {
+        account &gt; 5 -&gt; WAIT
+        (address &gt; 30 || alarm.isOn()) &amp;&amp; !puzzle.isSolvedBy(from) -&gt; SOLVE_A_PUZZLE
+        takeMoney(order, token) -&gt; PAID
+        <span class="hl-k">else</span> -&gt; TRY_ANOTHER_CARD
+    }
+    <span class="hl-c">// Only a "no" from the bank stays on the list.</span>
+    <span class="hl-k">if</span> (answer != TRY_ANOTHER_CARD) who.forEach { tries.takeBack(it) }
+    <span class="hl-k">return</span> answer
+}</code></pre>
+<p>Look at the comment about 500 cards, because it’s easy to get this wrong. If we ask first and count later, he sends all of them in the same second. Every one of them looks at the list, and nobody said no yet. So we write it down before, like <a class="link" href="../when-things-break-halfway/">the name on the cup</a>, and if the bank says yes, we cross it out again.</p>
+<p>And why is it 5 for an account, but 30 for an address? Because an address isn’t a person. At a university, or on a phone’s internet, a lot of people <a class="link" href="https://www.rfc-editor.org/rfc/rfc6269#section-13.1" target="_blank" rel="noopener noreferrer">can have the same one<span class="sr-only"> (opens in new tab)</span></a>. If we close the door after five, we close it for everyone in Sara’s café. So for an address we don’t say no. We only show a small puzzle, one of those “click on the traffic lights” ones. Sara needs ten seconds for it. For his program it’s slow and expensive, and that’s all we want.</p>
+
+<h2 id="the-smoke-alarm">The smoke alarm</h2>
+<p>But he knows all of this. So he makes a thousand accounts, he rents a thousand addresses, and he tries one card from each. Now nobody has more than one “no”, and our list is quiet.</p>
+<p>So we need one more counter, for the whole shop together. On a normal day, maybe 5 payments of 100 get a “no”. Now it’s 96. You don’t have to know who’s smoking to hear the alarm.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 192" role="img" aria-label="You don’t have to know who’s smoking" font-size="13">
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">You don’t have to know who’s smoking</text>
+<text x="24" y="87" font-weight="600" fill="var(--color-on-surface)">A normal day</text>
+<rect x="140" y="60" width="564" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="708" y="60" width="28" height="44" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="423" y="87" text-anchor="middle" fill="var(--color-on-surface-variant)">95 said yes</text>
+<text x="721" y="87" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">5</text>
+<text x="24" y="149" font-weight="600" fill="var(--color-on-surface)">That night</text>
+<rect x="140" y="122" width="22" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="166" y="122" width="570" height="44" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="152" y="149" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">4</text>
+<text x="450" y="149" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">96 said no</text>
+</svg>
+</div>
+<figcaption class="figure__caption">100 payments on a normal day, and 100 on that night</figcaption>
+</figure>
+<pre class="code" tabindex="0"><code><span class="hl-c">// After every payment, with the last ten minutes of the whole shop.</span>
+<span class="hl-k">fun</span> isSmoke(yes: Int, no: Int): Boolean = yes + no &gt;= 50 &amp;&amp; no &gt; yes</code></pre>
+<p>It waits for 50 payments, because at 4 a.m. two people with a wrong number shouldn’t wake anyone up.</p>
+<p>And when it rings, two things happen. Everyone gets the puzzle for an hour, and that’s the <code>alarm.isOn()</code> in the code above. And a person in the shop gets a message. Is it annoying for Sara? A little. But she can still buy her coffee, and he can’t try his cards. He gets fifty tries, or maybe a hundred if he’s really fast. That’s a lot better than 500, and soon he looks for another street.</p>
+
+<h2 id="dont-help-him">Don’t help him</h2>
+<p>A few small things that make our door boring:</p>
+<ul>
+<li>Don’t say why. If we tell him “this card is stolen”, he crosses it out and says thanks. So he gets the same words as Sara: “Your bank said no. Please try another card.” Stripe <a class="link" href="https://docs.stripe.com/declines/codes#card-decline-codes" target="_blank" rel="noopener noreferrer">asks us to do that<span class="sr-only"> (opens in new tab)</span></a> too.</li>
+<li>Look at the cheap things. A sticker for 50 cents is perfect for him. And so is a page that only saves a card, because the owner of the card doesn’t see anything.</li>
+<li>On Android, our server can ask Google if a request really came from <a class="link" href="https://developer.android.com/google/play/integrity/overview" target="_blank" rel="noopener noreferrer">our app, on a real phone<span class="sr-only"> (opens in new tab)</span></a>.</li>
+<li>Use the payment company’s own form if you can. They see thousands of shops, and maybe they already know this man.</li>
+</ul>
+
+<h2 id="the-morning-after">The morning after</h2>
+<p>Twenty cards worked, and they belong to twenty real people who don’t know it yet. Don’t wait until they call their banks. Find them, and give everything back today:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">SELECT</span> id, customer_id <span class="hl-k">FROM</span> orders
+<span class="hl-k">WHERE</span> status = <span class="hl-s">'paid'</span> <span class="hl-k">AND</span> total_cents = 50 <span class="hl-k">AND</span> id <span class="hl-k">BETWEEN</span> 2001 <span class="hl-k">AND</span> 2500;</code></pre>
+<p>Read this list with your own eyes before you press anything. Maybe one of them really wanted a sticker :) For the rest, it’s a normal refund, and each one <a class="link" href="../giving-the-money-back/">has its name</a>, like <code>order-2017-all</code>. If you press twice, they still get their money once.</p>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<p>Please do this at home, on your own server and with a pretend payment company. Never on someone else’s shop. And not on Stripe’s test keys either, because <a class="link" href="https://docs.stripe.com/rate-limits#load-testing" target="_blank" rel="noopener noreferrer">they aren’t made for it<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<ul>
+<li>Write his program. 500 cards from one account, one after the other. How many got to the payment company?</li>
+<li>Now send all 500 at the same moment.</li>
+<li>A thousand accounts, a thousand addresses, one card each. Does the alarm ring? Once, or 500 times?</li>
+<li>While it rings, be Sara. Can you still buy a coffee?</li>
+<li>Put forty people in one café, on the same Wi-Fi, and let everyone pay with a good card. Nobody should see the puzzle.</li>
+<li>Two bad cards at 4 a.m. It should be quiet.</li>
+<li>Restart the server in the middle. Does it still remember who got a “no”?</li>
+</ul>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, what’s going on? A man with a bag of keys is trying them on our door. We can’t keep him out of the street. But we can be a slow, boring door, and he doesn’t have time for that.</p>
+<p>If you forget everything else, remember to count the “no”. Two or three is Sara. Five hundred is a man with a bag.</p>
+<p>Did you notice how many things we tried to break in these articles? Two taps, a dead battery, a thief at night. And we never really paid. How does that work? That’s what <a class="link" href="../testing-a-payment/">the next article</a> is about, inshallah, and it’s the last one.</p>
+<p>If you found a mistake, or you know a better way, please tell me, and I’ll be happy to fix it. Thanks for reading, and sorry about the car :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/disputes/prevention/card-testing" target="_blank" rel="noopener noreferrer">Card testing<span class="sr-only"> (opens in new tab)</span></a>, and <a class="link" href="https://docs.stripe.com/declines/codes" target="_blank" rel="noopener noreferrer">what each “no” means<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>OWASP: <a class="link" href="https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-001_Carding.html" target="_blank" rel="noopener noreferrer">Carding<span class="sr-only"> (opens in new tab)</span></a>, what the people who protect websites call it</li>
+<li>Android: <a class="link" href="https://developer.android.com/google/play/integrity/overview" target="_blank" rel="noopener noreferrer">Play Integrity<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>RFC 6269: <a class="link" href="https://www.rfc-editor.org/rfc/rfc6269#section-13.1" target="_blank" rel="noopener noreferrer">What happens when many people have the same address<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../that-wasnt-me/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">“That wasn’t me”</span></a>
+<a class="pager__link pager__link--next" href="../testing-a-payment/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">Testing a payment</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-label="All the articles">
+<p class="series__title">Payments, one question at a time</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+<p class="series__title">Payments in real life</p>
+<ol class="series__list">
+<li><a class="series__link" href="../giving-the-money-back/">Giving the money back</a></li>
+<li><a class="series__link" href="../counting-the-cents/">Counting the cents</a></li>
+<li><a class="series__link" href="../hold-now-charge-later/">Hold now, charge later</a></li>
+<li><a class="series__link" href="../that-wasnt-me/">“That wasn’t me”</a></li>
+<li><a class="series__link" href="../someone-is-trying-cards/" aria-current="page">Someone is trying cards</a></li>
+<li><a class="series__link" href="../testing-a-payment/">Testing a payment</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

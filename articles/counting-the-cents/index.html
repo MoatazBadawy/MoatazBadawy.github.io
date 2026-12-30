@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting the cents — Moataz Badawy</title>
+<meta name="description" content="Why 19.99 loses a cent, what 1800 means in yen, and who gets the last cent: how to write prices, tax and coupons in code so that everything adds up.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/counting-the-cents/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/counting-the-cents/">
+<meta property="og:title" content="Counting the cents">
+<meta property="og:description" content="Why 19.99 loses a cent, what 1800 means in yen, and who gets the last cent: how to write prices, tax and coupons in code so that everything adds up.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Counting the cents",
+  "description": "Why 19.99 loses a cent, what 1800 means in yen, and who gets the last cent: how to write prices, tax and coupons in code so that everything adds up.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/counting-the-cents/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments in real life",
+    "url": "https://moatazbadawy.github.io/articles/#real-life"
+  },
+  "position": 2
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../#real-life">Payments in real life</a></p>
+<h1 class="article__title">Counting the cents</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 6 min read</p>
+</header>
+
+<div class="prose">
+<p>Have you ever split a bill with two friends? It’s $10, so everyone puts $3.33 on the table, and then somebody counts it. $9.99. Where’s the last cent? Nobody cares, someone throws in a coin, and you all go home.</p>
+<p>But a computer can’t throw in a coin. It has to give that cent to someone, and at the end of the month everything has to add up.</p>
+<p>Until now, Sara only bought simple things. One bag, $18, done. But now there’s tax on her coffee, and her friend Yuki in Tokyo wants to pay in yen. So here’s today’s question: how do we write money in code?</p>
+<p>If you’re new here, Sara buys coffee in our app, and a payment company takes the money for us. That’s all you need to know. There’s Kotlin and a little SQL, and if you skip them you’ll still get the idea.</p>
+
+<h2 id="why-not-just-write-1999">Why not just write 19.99?</h2>
+<p>Because of this:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">val</span> price = 19.99
+<span class="hl-k">val</span> cents = (price * 100).toInt()
+println(cents) <span class="hl-c">// 1998</span></code></pre>
+<p>Try it. The bag costs $19.99, and we just asked for $19.98.</p>
+<p>What happened? We write numbers with tens, and a computer writes them with twos, and some numbers don’t fit. You know this from school: try to write one third as 0.333, and you’ll never finish. For a computer, 19.99 is like that. So it keeps <a class="link" href="https://docs.python.org/3/tutorial/floatingpoint.html" target="_blank" rel="noopener noreferrer">the closest number that it can write<span class="sr-only"> (opens in new tab)</span></a>, and this one is a tiny bit smaller. Then <code>toInt()</code> throws away everything after the dot, and our cent goes with it.</p>
+<p>And 19.99 isn’t special. Do this with every price from one cent to $100, and 573 of them come out wrong.</p>
+<p>So we don’t write $19.99. We count the cents, and we have 1999 of them. Cents are whole numbers, and a computer doesn’t lose whole numbers. That’s why the price of Sara’s bag was always <code>1800</code> in these articles. Payment companies do the same. If you want $10 from Stripe, <a class="link" href="https://docs.stripe.com/currencies#minor-units" target="_blank" rel="noopener noreferrer">you write 1000<span class="sr-only"> (opens in new tab)</span></a>.</p>
+
+<h2 id="1800-what">1800 what?</h2>
+<p>Now Yuki opens our app in Tokyo. The same bag costs ¥2,700 there. We learned our lesson, so we count the cents: 2,700 × 100 is 270000. And Yuki’s bank asks her if she really wants to pay ¥270,000 for a bag of coffee.</p>
+<p>Yen doesn’t have cents. One yen is already the smallest coin, so ¥2,700 is just <code>2700</code>. And in Kuwait it goes the other way. One dinar is 1,000 fils, so there are three digits after the dot.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 240" role="img" aria-label="The same number, three different prices" font-size="13">
+<defs><marker id="a81" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/></marker></defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">The same number, three different prices</text>
+<rect x="24" y="108" width="150" height="60" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="38" y="133" font-weight="600" fill="var(--color-on-surface)">1800</text>
+<text x="38" y="152" font-size="11.5" fill="var(--color-on-surface-variant)">in the order</text>
+<path d="M174 138H237V80H300" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a81)"/>
+<path d="M174 138H300" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a81)"/>
+<path d="M174 138H237V196H300" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a81)"/>
+<rect x="300" y="56" width="436" height="48" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="316" y="85" font-weight="600" fill="var(--color-on-surface)">USD</text>
+<text x="364" y="85" fill="var(--color-on-surface-variant)">one dollar is 100 cents</text>
+<text x="720" y="85" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$18.00</text>
+<rect x="300" y="114" width="436" height="48" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="316" y="143" font-weight="600" fill="var(--color-on-surface)">JPY</text>
+<text x="364" y="143" fill="var(--color-on-surface-variant)">one yen is one yen</text>
+<text x="720" y="143" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">¥1,800</text>
+<rect x="300" y="172" width="436" height="48" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="316" y="201" font-weight="600" fill="var(--color-on-surface)">KWD</text>
+<text x="364" y="201" fill="var(--color-on-surface-variant)">one dinar is 1,000 fils</text>
+<text x="720" y="201" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">1.800 dinars</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What 1800 means depends on who says it</figcaption>
+</figure>
+<p>So <code>1800</code> alone doesn’t mean anything. Money is always two things, how much and of what, and we keep them together:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// The amount is in the smallest coin: cents, yen or fils.</span>
+<span class="hl-k">data</span> <span class="hl-k">class</span> Money(<span class="hl-k">val</span> amount: Long, <span class="hl-k">val</span> currency: String) {
+    <span class="hl-k">operator</span> <span class="hl-k">fun</span> plus(other: Money): Money {
+        require(currency == other.currency) { <span class="hl-s">"I can't add ${other.currency} to $currency"</span> }
+        <span class="hl-k">return</span> Money(amount + other.amount, currency)
+    }
+}</code></pre>
+<p>If someone adds yen to dollars by mistake, the code stops right there. Without that line we’d get a nice big number, and nobody would notice until the end of the month.</p>
+<p>The orders need it too:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">ALTER</span> <span class="hl-k">TABLE</span> orders <span class="hl-k">ADD</span> <span class="hl-k">COLUMN</span> currency text <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">DEFAULT</span> <span class="hl-s">'USD'</span>;</code></pre>
+<p>Do we have to remember who has cents and who doesn’t? No, and please don’t write that list yourself. Java has it, and <code>Currency.getInstance("JPY").defaultFractionDigits</code> is 0. But look at your payment company’s list too, because the two don’t always agree. Java says that the króna in Iceland has nothing after the dot, and Stripe <a class="link" href="https://docs.stripe.com/currencies#special-cases" target="_blank" rel="noopener noreferrer">still wants two zeros<span class="sr-only"> (opens in new tab)</span></a>, so 5 krónur is <code>500</code>.</p>
+
+<h2 id="how-do-we-show-it">How do we show it?</h2>
+<p>Sara doesn’t want to see 1805. So let’s write the dollars, a dot, and the cents:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">val</span> cents = 1805
+println(<span class="hl-s">"$"</span> + cents / 100 + <span class="hl-s">"."</span> + cents % 100) <span class="hl-c">// $18.5</span></code></pre>
+<p>Did you see it? $18.05 became $18.5. And Yuki’s price has no dot, in Germany the dot is a comma, and in Cairo even the digits look different. That’s too much for us, and Java already knows all of it:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">fun</span> Money.text(locale: Locale): String {
+    <span class="hl-k">val</span> money = Currency.getInstance(currency)
+    <span class="hl-k">val</span> format = NumberFormat.getCurrencyInstance(locale)
+    format.currency = money
+    format.minimumFractionDigits = money.defaultFractionDigits
+    format.maximumFractionDigits = money.defaultFractionDigits
+    <span class="hl-k">return</span> format.format(BigDecimal.valueOf(amount, money.defaultFractionDigits))
+}</code></pre>
+<p>The two lines with <code>FractionDigits</code> look like too much, but when you change the currency, <a class="link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/DecimalFormat.html#setCurrency(java.util.Currency)" target="_blank" rel="noopener noreferrer">the digits don’t change with it<span class="sr-only"> (opens in new tab)</span></a>. Without them, a phone in New York shows Yuki’s coffee as ¥2,700.00.</p>
+<p>And this text is only for eyes. We never read the price back from it, and we never send it to the server.</p>
+
+<h2 id="and-the-tax">And the tax?</h2>
+<p>Let’s say that the tax is 8.25%. For one bag that’s 148.5 cents. And we’re back at the table with our friends, because there’s no half cent. Is it 148 or 149?</p>
+<p>It’s one cent, so who cares? But the app, the server and the receipt all have to say the same thing. If the app says $19.49 and the bank says $19.48, Sara will write to us, and she’ll be right.</p>
+<p>So only one of them counts the tax, and that’s the server. The app shows what it gets:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// 8.25% is 825, and half a cent goes up.</span>
+<span class="hl-k">fun</span> tax(cents: Long, rate: Long): Long = (cents * rate + 5_000) / 10_000</code></pre>
+<p>There’s no dot anywhere in it. We multiply first, and we cut only once, at the very end.</p>
+<p>Now Sara takes three bags. Do we count the tax for every bag, or for all of them together?</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">How we count</th><th scope="col">Tax</th></tr></thead>
+<tbody>
+<tr><td>Every bag alone, 149 three times</td><td>$4.47</td></tr>
+<tr><td>All three together, 8.25% of $54</td><td>$4.46</td></tr>
+</tbody>
+</table>
+</div>
+<p>One cent again! And both are right. Stripe <a class="link" href="https://docs.stripe.com/billing/taxes/tax-rates#rounding" target="_blank" rel="noopener noreferrer">lets you choose<span class="sr-only"> (opens in new tab)</span></a> for this reason. So ask the person who does your taxes, choose one, and use it everywhere.</p>
+<p>And when you have the number, save it with the order. Don’t count it again next month. The tax can change by then, and Sara’s receipt can’t.</p>
+
+<h2 id="who-gets-the-last-cent">Who gets the last cent?</h2>
+<p>Where do we meet that bill in a coffee shop? Let’s say that Sara has a coupon, $10 off, and she takes three bags. A week later, she brings one back. How much of the coupon was on that bag?</p>
+<p>If we say $3.33 for each one, we’re at $9.99, like at the table. So we give everyone the same, and then we give away the cents that are left, one by one:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// 1000 for three is 334, 333 and 333.</span>
+<span class="hl-k">fun</span> split(cents: Long, parts: Int): List&lt;Long&gt; {
+    <span class="hl-k">val</span> each = cents / parts
+    <span class="hl-k">val</span> left = cents % parts
+    <span class="hl-k">return</span> List(parts) { <span class="hl-k">if</span> (it &lt; left) each + 1 <span class="hl-k">else</span> each }
+}</code></pre>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 236" role="img" aria-label="Somebody takes the last cent" font-size="13">
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Somebody takes the last cent</text>
+<text x="24" y="70" fill="var(--color-on-surface-variant)">Cut it in three</text>
+<rect x="24" y="82" width="134" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>,<text x="38" y="109" font-size="11.5" fill="var(--color-on-surface-variant)">Bag 1</text>,<text x="144" y="109" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$3.33</text>
+<rect x="172" y="82" width="134" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>,<text x="186" y="109" font-size="11.5" fill="var(--color-on-surface-variant)">Bag 2</text>,<text x="292" y="109" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$3.33</text>
+<rect x="320" y="82" width="134" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>,<text x="334" y="109" font-size="11.5" fill="var(--color-on-surface-variant)">Bag 3</text>,<text x="440" y="109" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$3.33</text>
+<text x="480" y="109" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">=</text>
+<rect x="502" y="82" width="234" height="44" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="518" y="109" font-weight="600" fill="var(--color-on-surface)">$9.99</text>
+<text x="722" y="109" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">where’s the last cent?</text>
+<text x="24" y="156" fill="var(--color-on-surface-variant)">Then give away what’s left</text>
+<rect x="24" y="168" width="134" height="44" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>,<text x="38" y="195" font-size="11.5" fill="var(--color-on-surface-variant)">Bag 1</text>,<text x="144" y="195" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$3.34</text>
+<rect x="172" y="168" width="134" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>,<text x="186" y="195" font-size="11.5" fill="var(--color-on-surface-variant)">Bag 2</text>,<text x="292" y="195" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$3.33</text>
+<rect x="320" y="168" width="134" height="44" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>,<text x="334" y="195" font-size="11.5" fill="var(--color-on-surface-variant)">Bag 3</text>,<text x="440" y="195" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$3.33</text>
+<text x="480" y="195" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">=</text>
+<rect x="502" y="168" width="234" height="44" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="518" y="195" font-weight="600" fill="var(--color-on-surface)">$10.00</text>
+<text x="722" y="195" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">everything adds up</text>
+</svg>
+</div>
+<figcaption class="figure__caption">A $10 coupon on three bags, in two ways</figcaption>
+</figure>
+<p>Which bag gets the extra cent? It really doesn’t matter. But write it down: $3.34 for bag 1, $3.33 for bag 2 and $3.33 for bag 3. Then when a bag comes back, we know how much <a class="link" href="../giving-the-money-back/">to give back</a>. And if all three come back, one by one, Sara gets what she paid, to the cent.</p>
+
+<h2 id="when-do-yen-become-dollars">When do yen become dollars?</h2>
+<p>Not in our code.</p>
+<p>Our bank account is in dollars, so somebody has to change Yuki’s yen. That’s the payment company’s job, and the rate changes all the time. If we do it too, we’ll get a different number, and then we’ll lose a day looking for a mistake that isn’t there.</p>
+<p>But two things are ours. The first one is the price. Don’t multiply $18 by today’s rate, or Yuki will see ¥2,691 today and ¥2,703 tomorrow. Someone in the shop chooses a nice price, and we save it:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> prices (
+    bag      text    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    currency text    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    amount   integer <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>, <span class="hl-c">-- in the smallest coin</span>
+    <span class="hl-k">PRIMARY</span> <span class="hl-k">KEY</span> (bag, currency)
+);</code></pre>
+<p>The second one is what she paid. If Yuki’s bag arrives open, she gets ¥2,700 back. Not $18, and not $18 in today’s yen. The order says 2700 and JPY, so that’s what goes back.</p>
+<p>And when we <a class="link" href="../the-big-picture/">count the drawer</a> at night, we count the yen with the yen, and the dollars with the dollars. If you ever see one total for both, someone added coffee to bicycles.</p>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<ul>
+<li>Sell something for $19.99, and look at the payment company’s page. It should say 1999.</li>
+<li>Sell something that ends with five cents. Does the app say $18.05?</li>
+<li>Pay in yen with a test card. Is it ¥2,700, or ¥270,000?</li>
+<li>Take one bag, and then three. The tax should be the same in the app, in the email and on the payment company’s page.</li>
+<li>Split $10 for three, and add it up again. Then do it a few thousand times with random numbers.</li>
+<li>Change the phone to Arabic, and order again. If the server gets the price in Arabic digits, someone is using the text that was only for eyes.</li>
+</ul>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, how do we write money in code? As a whole number, with its currency next to it.</p>
+<p>If you forget everything else, remember the last cent. Someone always has to take it. So decide who, do it in one place, and write it down.</p>
+<p>But we always knew the price here. Some coffee is sold by weight, and nobody knows what it costs before it’s on the scale. What do we do with Sara’s card then? That’s what <a class="link" href="../hold-now-charge-later/">the next article</a> is about, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me, and I’ll be happy to fix it. Thanks for reading, and next time, be the one who throws in the coin :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/currencies#minor-units" target="_blank" rel="noopener noreferrer">Amounts and currencies<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/currencies#special-cases" target="_blank" rel="noopener noreferrer">the special ones<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/billing/taxes/tax-rates#rounding" target="_blank" rel="noopener noreferrer">rounding the tax<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Python: <a class="link" href="https://docs.python.org/3/tutorial/floatingpoint.html" target="_blank" rel="noopener noreferrer">Why 0.1 isn’t really 0.1<span class="sr-only"> (opens in new tab)</span></a>. It’s the same in Kotlin</li>
+<li>PostgreSQL: <a class="link" href="https://www.postgresql.org/docs/current/datatype-numeric.html" target="_blank" rel="noopener noreferrer">Numbers<span class="sr-only"> (opens in new tab)</span></a>, and which of them are safe for money</li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../giving-the-money-back/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Giving the money back</span></a>
+<a class="pager__link pager__link--next" href="../hold-now-charge-later/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">Hold now, charge later</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-label="All the articles">
+<p class="series__title">Payments, one question at a time</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+<p class="series__title">Payments in real life</p>
+<ol class="series__list">
+<li><a class="series__link" href="../giving-the-money-back/">Giving the money back</a></li>
+<li><a class="series__link" href="../counting-the-cents/" aria-current="page">Counting the cents</a></li>
+<li><a class="series__link" href="../hold-now-charge-later/">Hold now, charge later</a></li>
+<li><a class="series__link" href="../that-wasnt-me/">“That wasn’t me”</a></li>
+<li><a class="series__link" href="../someone-is-trying-cards/">Someone is trying cards</a></li>
+<li><a class="series__link" href="../testing-a-payment/">Testing a payment</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

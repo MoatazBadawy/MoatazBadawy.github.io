@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“That wasn’t me” — Moataz Badawy</title>
+<meta name="description" content="What happens when a customer tells the bank “that wasn’t me”: the money leaves first, and the answer is something that you saved on a normal day.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/that-wasnt-me/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/that-wasnt-me/">
+<meta property="og:title" content="“That wasn’t me”">
+<meta property="og:description" content="What happens when a customer tells the bank “that wasn’t me”: the money leaves first, and the answer is something that you saved on a normal day.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "“That wasn’t me”",
+  "description": "What happens when a customer tells the bank “that wasn’t me”: the money leaves first, and the answer is something that you saved on a normal day.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/that-wasnt-me/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments in real life",
+    "url": "https://moatazbadawy.github.io/articles/#real-life"
+  },
+  "position": 4
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../#real-life">Payments in real life</a></p>
+<h1 class="article__title">“That wasn’t me”</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 6 min read</p>
+</header>
+
+<div class="prose">
+<p>Have you ever found a payment in your bank’s app that you don’t remember? There’s a strange name, $18, a few weeks ago. You ask your brother, he doesn’t know either, and then you call the bank and say: that wasn’t me.</p>
+<p>And be honest, how many times was it you? :)</p>
+<p>Today it’s Sara. She sees “BLUE DOOR TRADING, $18.00”, and she doesn’t know anyone with a blue door. It’s us. That’s the name on our papers, and nobody told her. So she calls her bank, and her bank believes her.</p>
+<p>But she did order that coffee. So here’s today’s question: who has to prove it?</p>
+<p>If you’re new here, Sara buys coffee in our app, and a payment company takes the money for us. The code is SQL with a little Kotlin, and if you skip it you’ll still get the idea.</p>
+
+<h2 id="first-the-money-leaves">First, the money leaves</h2>
+<p>In a movie, the judge listens to both sides, and then he decides. Here it’s the other way around. The bank takes the $18 back first, we pay <a class="link" href="https://docs.stripe.com/disputes/how-disputes-work#dispute-fees" target="_blank" rel="noopener noreferrer">a fee<span class="sr-only"> (opens in new tab)</span></a> on top of it, and then they ask us if we want to say something.</p>
+<p>This is called a dispute, or a chargeback. And look at how slow it is:</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 196" role="img" aria-label="The money leaves first, and the questions come later" font-size="13">
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">The money leaves first, and the questions come later</text>
+<path d="M104 88H656" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="104" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">March 3</text>
+<circle cx="104" cy="88" r="4" fill="var(--color-on-surface)"/>
+<rect x="24" y="104" width="160" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="38" y="129" font-weight="600" fill="var(--color-on-surface)">Sara pays $18</text>
+<text x="38" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">and she gets her coffee</text>
+<text x="288" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">April 12</text>
+<circle cx="288" cy="88" r="4" fill="var(--color-error)"/>
+<rect x="208" y="104" width="160" height="64" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="222" y="129" font-weight="600" fill="var(--color-on-surface)">She calls her bank</text>
+<text x="222" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">$18 and a fee leave us</text>
+<text x="472" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">before April 26</text>
+<circle cx="472" cy="88" r="4" fill="var(--color-primary)"/>
+<rect x="392" y="104" width="160" height="64" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="406" y="129" font-weight="600" fill="var(--color-on-surface)">We answer</text>
+<text x="406" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">one time only</text>
+<text x="656" y="72" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">June or July</text>
+<circle cx="656" cy="88" r="4" fill="var(--color-on-surface)"/>
+<rect x="576" y="104" width="160" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="590" y="129" font-weight="600" fill="var(--color-on-surface)">The bank decides</text>
+<text x="590" y="148" font-size="11.5" fill="var(--color-on-surface-variant)">we win, or we lose</text>
+</svg>
+</div>
+<figcaption class="figure__caption">Order 1042, from the coffee to the bank’s answer</figcaption>
+</figure>
+<p>Sara usually has <a class="link" href="https://docs.stripe.com/disputes/how-disputes-work#timing" target="_blank" rel="noopener noreferrer">120 days<span class="sr-only"> (opens in new tab)</span></a> to call her bank. When she does, we have one to three weeks to answer. We can send our answer <a class="link" href="https://docs.stripe.com/disputes/responding#respond-dashboard" target="_blank" rel="noopener noreferrer">only once<span class="sr-only"> (opens in new tab)</span></a>, so there’s no “oh, and one more thing”. And if we say nothing, we lose.</p>
+
+<h2 id="so-who-has-to-prove-it">So who has to prove it?</h2>
+<p>We do. We have to show that Sara really bought this coffee, and that she got it.</p>
+<p>It’s order 1042, by the way. Do you remember it? The two taps, the battery, the bank’s page. That was forty days ago, and we packed a thousand boxes since then. Adam doesn’t remember this one, and nobody can blame him.</p>
+<p>When a box comes to your door and you’re not home, the driver takes a photo of it. Nobody looks at that photo. It’s one of a hundred that he took that day. Until someone says “it never came”, and then it’s the only thing that matters. And you can’t take it forty days later.</p>
+<p>And that’s the whole secret of disputes. The answer is something that you saved on a normal day.</p>
+
+<h2 id="what-did-we-save">What did we save?</h2>
+<p>More than you think. From <a class="link" href="../order-tracking/">the board on the wall</a> we have a row for every step, with its time. And we have <a class="link" href="../giving-the-money-back/">the second receipt</a> for everything that we gave back. A few things are missing, so let’s add them today:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">ALTER</span> <span class="hl-k">TABLE</span> order_steps <span class="hl-k">ADD</span> <span class="hl-k">COLUMN</span> photo text; <span class="hl-c">-- the one at the door</span>
+
+<span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> messages (
+    order_id bigint      <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">REFERENCES</span> orders (id),
+    sent_at  timestamptz <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">DEFAULT</span> now(),
+    words    text        <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-c">-- what Sara wrote to us</span>
+);
+
+<span class="hl-c">-- Our refunds have no date! The old ones stay empty, because we don't know.</span>
+<span class="hl-k">ALTER</span> <span class="hl-k">TABLE</span> refunds <span class="hl-k">ADD</span> <span class="hl-k">COLUMN</span> given_at timestamptz;
+<span class="hl-k">ALTER</span> <span class="hl-k">TABLE</span> refunds <span class="hl-k">ALTER</span> <span class="hl-k">COLUMN</span> given_at <span class="hl-k">SET</span> <span class="hl-k">DEFAULT</span> now();</code></pre>
+<p>Now the whole story of an order is one question to the database:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">SELECT</span> happened_at, what <span class="hl-k">FROM</span> (
+    <span class="hl-k">SELECT</span> happened_at, coalesce(step || <span class="hl-s">', '</span> || photo, step) <span class="hl-k">AS</span> what
+    <span class="hl-k">FROM</span> order_steps <span class="hl-k">WHERE</span> order_id = 1042
+    <span class="hl-k">UNION</span> <span class="hl-k">ALL</span>
+    <span class="hl-k">SELECT</span> sent_at, <span class="hl-s">'Sara wrote: '</span> || words
+    <span class="hl-k">FROM</span> messages <span class="hl-k">WHERE</span> order_id = 1042
+    <span class="hl-k">UNION</span> <span class="hl-k">ALL</span>
+    <span class="hl-k">SELECT</span> given_at, <span class="hl-s">'gave back '</span> || cents || <span class="hl-s">' cents, '</span> || reason
+    <span class="hl-k">FROM</span> refunds <span class="hl-k">WHERE</span> order_id = 1042
+) <span class="hl-k">AS</span> story
+<span class="hl-k">ORDER</span> <span class="hl-k">BY</span> happened_at;</code></pre>
+<p>And this is what comes out:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">When</th><th scope="col">What happened</th></tr></thead>
+<tbody>
+<tr><td>March 3, 10:02</td><td><code>PAID</code></td></tr>
+<tr><td>March 3, 16:40</td><td><code>PACKED</code></td></tr>
+<tr><td>March 4, 09:15</td><td><code>ON_ITS_WAY</code></td></tr>
+<tr><td>March 5, 14:05</td><td><code>DELIVERED, door-1042.jpg</code></td></tr>
+<tr><td>March 6, 08:30</td><td><code>Sara wrote: the best coffee I ever had!</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>I think we’ll be fine :)</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 268" role="img" aria-label="We write the answer on normal days" font-size="13">
+<defs><marker id="a102" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/></marker></defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">We write the answer on normal days</text>
+<rect x="24" y="56" width="300" height="40" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="81" font-weight="600" fill="var(--color-on-surface)">The steps, with their times</text>
+<path d="M324 76H397V151" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="24" y="106" width="300" height="40" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="131" font-weight="600" fill="var(--color-on-surface)">The photo at the door</text>
+<path d="M324 126H397V151" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="24" y="156" width="300" height="40" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="181" font-weight="600" fill="var(--color-on-surface)">What Sara wrote to us</text>
+<path d="M324 176H397V151" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="24" y="206" width="300" height="40" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="231" font-weight="600" fill="var(--color-on-surface)">The second receipt</text>
+<path d="M324 226H397V151" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M397 151H470" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a102)"/>
+<rect x="470" y="118" width="266" height="66" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="484" y="143" font-weight="600" fill="var(--color-on-surface)">The story of order 1042</text>
+<text x="484" y="162" font-size="11.5" fill="var(--color-on-surface-variant)">one question to the database</text>
+<text x="603" y="104" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">forty days later</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What we save, and where it ends up</figcaption>
+</figure>
+
+<h2 id="what-do-we-send">What do we send?</h2>
+<p>Not everything. Somebody at the bank reads this, and they only want the answer to one question. So it depends on what Sara said:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Sara says</th><th scope="col">We show</th></tr></thead>
+<tbody>
+<tr><td>“That wasn’t me”</td><td>Her bank’s page said yes, and her older orders went to the same address</td></tr>
+<tr><td>“It never came”</td><td>The steps with their times, and the photo</td></tr>
+<tr><td>“They took it twice”</td><td>Two orders with <a class="link" href="../never-charge-twice/">two names</a>, and two boxes</td></tr>
+<tr><td>“They didn’t give my money back”</td><td>The second receipt</td></tr>
+<tr><td>“I stopped my subscription”</td><td>The day that she stopped, and the last bag before it</td></tr>
+</tbody>
+</table>
+</div>
+<p>Stripe has <a class="link" href="https://docs.stripe.com/disputes/categories" target="_blank" rel="noopener noreferrer">a page<span class="sr-only"> (opens in new tab)</span></a> with every reason, and what helps with each one.</p>
+<p>And what if she’s right? Maybe someone stole her card, or the box really got lost. Then don’t fight. Say yes, let her keep her money, and say sorry. Even when we’re right, an $18 coffee isn’t always worth an hour of work. Stripe says it too: <a class="link" href="https://docs.stripe.com/disputes/responding#use-workflows-accept-disputes-under-amount" target="_blank" rel="noopener noreferrer">some disputes cost more than what they’re about<span class="sr-only"> (opens in new tab)</span></a>.</p>
+
+<h2 id="the-annoying-page-helps-us">The annoying page helps us</h2>
+<p>Remember the page where Sara’s bank asks “is this really you?” Her phone died on it in <a class="link" href="../when-things-break-halfway/">When things break halfway</a>. It’s one more step, and some people give up there. But if Sara said yes on that page, and later she says “that wasn’t me”, then <a class="link" href="https://docs.stripe.com/payments/3d-secure/authentication-flow#disputed-payments" target="_blank" rel="noopener noreferrer">her bank usually pays<span class="sr-only"> (opens in new tab)</span></a>, and not us.</p>
+<p>Usually, not always. And only for this one sentence. If she says that the box never came, the page doesn’t help us at all.</p>
+
+<h2 id="what-does-our-code-do">What does our code do?</h2>
+<p>The webhook tells us that something happened. Like always, we only take it as “look”, and we ask the payment company what it is:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> disputes (
+    name      text        <span class="hl-k">PRIMARY</span> <span class="hl-k">KEY</span>, <span class="hl-c">-- the payment company gives it one</span>
+    order_id  bigint      <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">REFERENCES</span> orders (id),
+    cents     integer     <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    reason    text        <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    answer_by timestamptz <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    status    text        <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-c">-- 'open', 'answered', 'won' or 'lost'</span>
+);</code></pre>
+<pre class="code" tabindex="0"><code><span class="hl-c">// The webhook only says "look at this dispute".</span>
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> onDispute(name: String) {
+    <span class="hl-k">val</span> dispute = paymentCompany.findDispute(name) ?: <span class="hl-k">return</span>
+    disputes.save(dispute) <span class="hl-c">// the same name again only changes the status</span>
+    <span class="hl-k">if</span> (dispute.status != OPEN) <span class="hl-k">return</span>
+    jobs.add(dispute.orderId, <span class="hl-s">"stop the box, if it's still here"</span>)
+    jobs.add(dispute.orderId, <span class="hl-s">"answer $name before ${dispute.answerBy}"</span>)
+}</code></pre>
+<p>The first job is for the dispute that comes early. Sometimes the box is still in the shop, and there’s no reason to send coffee to someone who just took the money back.</p>
+<p>The second one is for a person, and the date in it is the most important part.</p>
+<p>And there’s one more thing, and it’s easy to forget. Lina reads Sara’s angry message, she feels bad, and she taps “Give $18 back”. But the bank already did that! Now Sara gets it twice. So <a class="link" href="../giving-the-money-back/">our limit</a> needs one more line:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">UPDATE</span> orders
+<span class="hl-k">SET</span> returned_cents = returned_cents + 1800
+<span class="hl-k">WHERE</span> id = 1042 <span class="hl-k">AND</span> status = <span class="hl-s">'paid'</span>
+  <span class="hl-k">AND</span> returned_cents + 1800 &lt;= total_cents
+  <span class="hl-k">AND</span> <span class="hl-k">NOT</span> <span class="hl-k">EXISTS</span> (
+      <span class="hl-k">SELECT</span> 1 <span class="hl-k">FROM</span> disputes <span class="hl-k">WHERE</span> order_id = 1042 <span class="hl-k">AND</span> status &lt;&gt; <span class="hl-s">'won'</span>
+  );</code></pre>
+<p>While it’s open, the money isn’t with us. If we lose, Sara has it. Only when we win, it’s ours again, and we can give it back.</p>
+
+<h2 id="the-best-one-never-comes">The best one never comes</h2>
+<p>Sara didn’t want to hurt us. She just doesn’t know who Blue Door Trading is. So most of the work is on the other side, before anyone calls a bank:</p>
+<ul>
+<li>Use a name that she knows. The payment company lets us choose <a class="link" href="https://docs.stripe.com/get-started/account/statement-descriptors" target="_blank" rel="noopener noreferrer">the words on her bank’s list<span class="sr-only"> (opens in new tab)</span></a>, 22 letters or less. <code>COFFEE APP 1042</code> is much better than our papers.</li>
+<li>Send her a receipt by email, with the same name on it.</li>
+<li>Answer her messages. If she can’t find us, she’ll find her bank.</li>
+<li>Tell her before every bag of <a class="link" href="../subscriptions/">the subscription</a>. Nobody likes a surprise from March in June.</li>
+</ul>
+<p>And count them. If more than 7 or 8 orders in a thousand end like this, the card companies <a class="link" href="https://docs.stripe.com/disputes/measuring#excessive-dispute-activity" target="_blank" rel="noopener noreferrer">start to look at us<span class="sr-only"> (opens in new tab)</span></a>, and it can cost a lot more than coffee.</p>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<ul>
+<li>Pay with <code>4000 0000 0000 0259</code>. It’s <a class="link" href="https://docs.stripe.com/testing#disputes" target="_blank" rel="noopener noreferrer">a test card<span class="sr-only"> (opens in new tab)</span></a> that says “that wasn’t me” right after the payment. And <code>4000 0000 0000 2685</code> says “it never came”.</li>
+<li>Send the same webhook three times. One dispute, and one message to the shop.</li>
+<li>Stop the server right after it saved the dispute. When the webhook comes again, the shop should still hear about it.</li>
+<li>Try to give the money back while the dispute is open. The database should say no.</li>
+<li>Take a real order from three months ago, run the big query, and give the answer to a friend. Can they tell you what happened? If not, something is missing, and it’s better to know today.</li>
+<li>Count <a class="link" href="../the-big-picture/">the drawer</a> that night. The −1800 should be on both lists.</li>
+</ul>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, who has to prove it? We do. We sent the bank five lines and a photo. It was Sara’s own door, with her own cat next to the box, and then she remembered.</p>
+<p>If you forget everything else, remember the photo at the door. Nobody needs it on a normal day, and nobody can take it later.</p>
+<p>This time it really was Sara. But sometimes it’s a stolen card, and the thief doesn’t even want coffee. He comes at night, and he pays 500 times. That’s what <a class="link" href="../someone-is-trying-cards/">the next article</a> is about, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me, and I’ll be happy to fix it. Thanks for reading, and go look at your bank’s app. It was probably you :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/disputes/how-disputes-work" target="_blank" rel="noopener noreferrer">How disputes work<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/disputes/categories" target="_blank" rel="noopener noreferrer">every reason and what helps<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/disputes/responding" target="_blank" rel="noopener noreferrer">how to answer<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/testing#disputes" target="_blank" rel="noopener noreferrer">test cards for disputes<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../hold-now-charge-later/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Hold now, charge later</span></a>
+<a class="pager__link pager__link--next" href="../someone-is-trying-cards/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">Someone is trying cards</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-label="All the articles">
+<p class="series__title">Payments, one question at a time</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+<p class="series__title">Payments in real life</p>
+<ol class="series__list">
+<li><a class="series__link" href="../giving-the-money-back/">Giving the money back</a></li>
+<li><a class="series__link" href="../counting-the-cents/">Counting the cents</a></li>
+<li><a class="series__link" href="../hold-now-charge-later/">Hold now, charge later</a></li>
+<li><a class="series__link" href="../that-wasnt-me/" aria-current="page">“That wasn’t me”</a></li>
+<li><a class="series__link" href="../someone-is-trying-cards/">Someone is trying cards</a></li>
+<li><a class="series__link" href="../testing-a-payment/">Testing a payment</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

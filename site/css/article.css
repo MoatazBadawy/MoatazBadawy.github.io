@@ -51,6 +51,8 @@
 .prose th { padding: 0 var(--space-6) var(--space-2) 0; color: var(--color-on-surface-subtle); font-size: var(--fs-sm); font-weight: 600; text-align: left; vertical-align: bottom; }
 .prose td { padding: var(--space-3) var(--space-6) var(--space-3) 0; border-top: var(--hairline); vertical-align: top; }
 .prose th:last-child, .prose td:last-child { padding-right: 0; }
+.prose td:first-child code { overflow-wrap: normal; }
+@media (min-width: 48em) { .prose th:first-child, .prose td:first-child code { white-space: nowrap; } }
 
 /* 6. Drawings: inline SVG in the page's own colours. Wider than the text where there is room;
    on a phone they keep a readable size and scroll sideways inside the box. */

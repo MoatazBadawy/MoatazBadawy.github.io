@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing a payment — Moataz Badawy</title>
+<meta name="description" content="Test cards for the bank, a small pretend payment company for lost answers and dead batteries, and a test that stops the server at every possible moment.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/testing-a-payment/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/testing-a-payment/">
+<meta property="og:title" content="Testing a payment">
+<meta property="og:description" content="Test cards for the bank, a small pretend payment company for lost answers and dead batteries, and a test that stops the server at every possible moment.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Testing a payment",
+  "description": "Test cards for the bank, a small pretend payment company for lost answers and dead batteries, and a test that stops the server at every possible moment.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/testing-a-payment/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments in real life",
+    "url": "https://moatazbadawy.github.io/articles/#real-life"
+  },
+  "position": 6
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../#real-life">Payments in real life</a></p>
+<h1 class="article__title">Testing a payment</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 6 min read</p>
+</header>
+
+<div class="prose">
+<p>Before a new café opens, the owner invites friends for one evening. The kitchen is real, the coffee is real, and the waiter is really nervous. Only the bill isn’t. And everything goes wrong. Someone gets two soups, someone gets none, and the card machine doesn’t work. They laugh, and they write it all down, because next week it’s strangers who pay.</p>
+<p>In these articles I asked you to break a lot of things. Tap “Pay” ten times, kill the app in the middle, wait for January 31. You can’t do that with your own money, and you can’t wait for January 31 either. So here’s the last question: how do we try all of this without paying?</p>
+<p>If you’re new here, Sara buys coffee in our app, and a payment company takes the money for us. The code is Kotlin, and if you skip it you’ll still get the idea.</p>
+
+<h2 id="toy-money">Toy money</h2>
+<p>The payment company gives us two pairs of keys. One is for real life, and one is for tests. With the test keys everything looks the same, the same questions and the same answers, but no money moves.</p>
+<p>It also gives us cards that don’t belong to anyone, and every card plays its own story:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">The card</th><th scope="col">Its story</th><th scope="col">Where we needed it</th></tr></thead>
+<tbody>
+<tr><td><code>4242 4242 4242 4242</code></td><td>Yes, always</td><td>Everywhere</td></tr>
+<tr><td><code>4000 0027 6000 3184</code></td><td>The bank wants to see her first</td><td><a class="link" href="../when-things-break-halfway/">When things break halfway</a></td></tr>
+<tr><td><code>4000 0000 0000 0341</code></td><td>You can save it, but you can’t pay with it</td><td><a class="link" href="../subscriptions/">Subscriptions</a></td></tr>
+<tr><td><code>4000 0000 0000 5126</code></td><td>The refund works, and then it comes back</td><td><a class="link" href="../giving-the-money-back/">Giving the money back</a></td></tr>
+<tr><td><code>4000 0000 0000 0259</code></td><td>“That wasn’t me”</td><td><a class="link" href="../that-wasnt-me/">“That wasn’t me”</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>These are Stripe’s cards, and <a class="link" href="https://docs.stripe.com/testing" target="_blank" rel="noopener noreferrer">there are many more<span class="sr-only"> (opens in new tab)</span></a>. Your company has its own list.</p>
+<p>And please don’t test with your own card, not even for one dollar. Stripe <a class="link" href="https://docs.stripe.com/testing" target="_blank" rel="noopener noreferrer">doesn’t allow it<span class="sr-only"> (opens in new tab)</span></a>, and with toy money there’s no reason to.</p>
+
+<h2 id="what-toy-money-cant-do">What toy money can’t do</h2>
+<p>These cards are good actors, but they can only play the bank. You pay, and a clear answer comes back. And most of our problems didn’t come from the bank. The answer got lost in a tunnel. The battery died. Two people pressed the same button at the same moment. There’s no card number for that.</p>
+<p>So we need our own actor.</p>
+
+<h2 id="a-pretend-payment-company">A pretend payment company</h2>
+<p>Our shop doesn’t have to know who it’s talking to. It knows a few questions that it can ask, and that’s it. Behind them there can be the real company, or a small one that we wrote ourselves:</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 212" role="img" aria-label="Our shop can’t see who’s behind the door" font-size="13">
+<defs><marker id="a121" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/></marker></defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Our shop can’t see who’s behind the door</text>
+<rect x="24" y="92" width="180" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="38" y="117" font-weight="600" fill="var(--color-on-surface)">Our shop</text>
+<text x="38" y="136" font-size="11.5" fill="var(--color-on-surface-variant)">only knows the questions</text>
+<path d="M204 124H264" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a121)"/>
+<rect x="264" y="92" width="172" height="64" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="278" y="117" font-weight="600" fill="var(--color-on-surface)">PaymentCompany</text>
+<text x="278" y="136" font-size="11.5" fill="var(--color-on-surface-variant)">the door</text>
+<path d="M436 124H480V84H524" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a121)"/>
+<path d="M436 124H480V164H524" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#a121)"/>
+<rect x="524" y="52" width="212" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="538" y="77" font-weight="600" fill="var(--color-on-surface)">The real one</text>
+<text x="538" y="96" font-size="11.5" fill="var(--color-on-surface-variant)">takes real money</text>
+<rect x="524" y="132" width="212" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="538" y="157" font-weight="600" fill="var(--color-on-surface)">The pretend one</text>
+<text x="538" y="176" font-size="11.5" fill="var(--color-on-surface-variant)">loses answers when we ask</text>
+</svg>
+</div>
+<figcaption class="figure__caption">The same questions, and two companies</figcaption>
+</figure>
+<pre class="code" tabindex="0"><code><span class="hl-k">interface</span> PaymentCompany {
+    <span class="hl-k">suspend</span> <span class="hl-k">fun</span> charge(name: String, token: String, cents: Int)
+    <span class="hl-k">suspend</span> <span class="hl-k">fun</span> paid(name: String): List&lt;Int&gt; <span class="hl-c">// every payment with this name</span>
+}
+
+<span class="hl-c">// It never takes real money, and it can be really annoying.</span>
+<span class="hl-k">class</span> PretendCompany : PaymentCompany {
+    <span class="hl-k">val</span> payments = mutableMapOf&lt;String, Int&gt;()
+    <span class="hl-k">var</span> loseNextAnswer = <span class="hl-k">false</span>
+
+    <span class="hl-k">override</span> <span class="hl-k">suspend</span> <span class="hl-k">fun</span> charge(name: String, token: String, cents: Int) {
+        payments.putIfAbsent(name, cents) <span class="hl-c">// the same name pays once, like in the real one</span>
+        <span class="hl-k">if</span> (loseNextAnswer) {
+            loseNextAnswer = <span class="hl-k">false</span>
+            <span class="hl-k">throw</span> IOException(<span class="hl-s">"Sara is in a tunnel"</span>)
+        }
+    }
+
+    <span class="hl-k">override</span> <span class="hl-k">suspend</span> <span class="hl-k">fun</span> paid(name: String) = listOfNotNull(payments[name])
+}</code></pre>
+<p>That’s all of it. And now we can write down the story from <a class="link" href="../never-charge-twice/">Never charge twice</a>, and play it a hundred times a day:</p>
+<pre class="code" tabindex="0"><code>@Test
+<span class="hl-k">fun</span> `ten taps in a tunnel are one payment`() = runTest {
+    <span class="hl-k">val</span> company = PretendCompany()
+    <span class="hl-k">val</span> shop = Shop(company)
+    company.loseNextAnswer = <span class="hl-k">true</span>
+
+    repeat(10) { runCatching { shop.takeMoney(order1042, <span class="hl-s">"tok_91"</span>) } }
+
+    assertEquals(mapOf(<span class="hl-s">"order-1042-try-1"</span> to 1800), company.payments)
+}</code></pre>
+<p>It takes less than a second, and nobody had to sit in a train. All the code in these articles was tried like this, with a pretend company that loses answers, says no, and forgets names after a day.</p>
+<p>But how do we know that our actor plays it right? Maybe the real company does something else when it hears the same name twice. So we ask both of them the same questions:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">abstract</span> <span class="hl-k">class</span> PaymentCompanyTest(<span class="hl-k">private</span> <span class="hl-k">val</span> company: PaymentCompany) {
+    @Test
+    <span class="hl-k">fun</span> `the same name can come twice`() = runTest {
+        <span class="hl-k">val</span> name = <span class="hl-s">"test-${UUID.randomUUID()}"</span>
+        repeat(2) { company.charge(name, <span class="hl-s">"tok_visa"</span>, cents = 1800) }
+        assertEquals(listOf(1800), company.paid(name))
+    }
+    <span class="hl-c">// and every other thing that our shop believes about them</span>
+}
+
+<span class="hl-k">class</span> PretendCompanyTest : PaymentCompanyTest(PretendCompany())
+<span class="hl-k">class</span> RealCompanyTest : PaymentCompanyTest(RealCompany(testKey))</code></pre>
+<p>The pretend one runs every time, and the real one runs once a night, with the test keys. If they ever give two different answers, you want to hear it from a test, and not from Sara.</p>
+
+<h2 id="stop-it-everywhere">Stop it everywhere</h2>
+<p>In <a class="link" href="../when-things-break-halfway/">When things break halfway</a> the server stopped in the middle. But which middle? Before the money, or after it? Before we told the shop about the beans? There are so many moments, and we’ll always forget one.</p>
+<p>So don’t choose. Let the test stop it at every one of them:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// The power goes out at one exact moment.</span>
+<span class="hl-k">class</span> Power(<span class="hl-k">private</span> <span class="hl-k">val</span> stopAt: Int) {
+    <span class="hl-k">private</span> <span class="hl-k">var</span> moment = 0
+    <span class="hl-k">fun</span> step() {
+        <span class="hl-k">if</span> (++moment == stopAt) <span class="hl-k">throw</span> PowerCut()
+    }
+}
+
+@Test
+<span class="hl-k">fun</span> `it can stop at any moment`() = runTest {
+    <span class="hl-k">for</span> (stopAt <span class="hl-k">in</span> 1..20) {
+        <span class="hl-k">val</span> world = World(Power(stopAt))
+        runCatching { world.shop.finish(order1042) } <span class="hl-c">// it dies somewhere in the middle</span>
+
+        world.restart()
+        world.shop.finish(order1042) <span class="hl-c">// and someone else finishes it</span>
+
+        assertEquals(<span class="hl-s">"stopped at $stopAt"</span>, listOf(1800), world.payments)
+        assertEquals(<span class="hl-s">"stopped at $stopAt"</span>, listOf(<span class="hl-s">"order 1042"</span>), world.packedBags)
+    }
+}</code></pre>
+<p>The <code>World</code> is everything around our shop: the table with the orders, the list of jobs, and the pretend company. Each of them calls <code>power.step()</code> before it does something, and once more after it. So in the first round the power goes out before we even start, in the second one right after the first line, and so on until nothing is left to stop.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 254" role="img" aria-label="Stop it anywhere, and it always ends the same way" font-size="13">
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Stop it anywhere, and it always ends the same way</text>
+<text x="150" y="66" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Save the order</text>
+<text x="272" y="66" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Take the money</text>
+<text x="394" y="66" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Write “paid”</text>
+<text x="516" y="66" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">Pack the bag</text>
+<text x="666" y="66" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">After the restart</text>
+<text x="24" y="99" font-weight="600" fill="var(--color-on-surface)">Round 1</text>
+<path d="M144 88L156 100M156 88L144 100" fill="none" stroke="var(--color-error)" stroke-width="2.5"/>
+<circle cx="272" cy="94" r="5.5" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<circle cx="394" cy="94" r="5.5" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<circle cx="516" cy="94" r="5.5" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="596" y="78" width="140" height="32" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="666" y="98" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">1 payment, 1 bag</text>
+<text x="24" y="141" font-weight="600" fill="var(--color-on-surface)">Round 2</text>
+<circle cx="150" cy="136" r="6" fill="var(--color-on-surface)"/>
+<path d="M266 130L278 142M278 130L266 142" fill="none" stroke="var(--color-error)" stroke-width="2.5"/>
+<circle cx="394" cy="136" r="5.5" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<circle cx="516" cy="136" r="5.5" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="596" y="120" width="140" height="32" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="666" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">1 payment, 1 bag</text>
+<text x="24" y="183" font-weight="600" fill="var(--color-on-surface)">Round 3</text>
+<circle cx="150" cy="178" r="6" fill="var(--color-on-surface)"/>
+<circle cx="272" cy="178" r="6" fill="var(--color-on-surface)"/>
+<path d="M388 172L400 184M400 172L388 184" fill="none" stroke="var(--color-error)" stroke-width="2.5"/>
+<circle cx="516" cy="178" r="5.5" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="596" y="162" width="140" height="32" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="666" y="182" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">1 payment, 1 bag</text>
+<text x="24" y="225" font-weight="600" fill="var(--color-on-surface)">Round 4</text>
+<circle cx="150" cy="220" r="6" fill="var(--color-on-surface)"/>
+<circle cx="272" cy="220" r="6" fill="var(--color-on-surface)"/>
+<circle cx="394" cy="220" r="6" fill="var(--color-on-surface)"/>
+<path d="M510 214L522 226M522 214L510 226" fill="none" stroke="var(--color-error)" stroke-width="2.5"/>
+<rect x="596" y="204" width="140" height="32" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="666" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">1 payment, 1 bag</text>
+</svg>
+</div>
+<figcaption class="figure__caption">In every round the power goes out once, and then someone else finishes</figcaption>
+</figure>
+<p>Now break the shop on purpose. Make a new name for every try, the one thing that we promised to never do. The test sees it right away, and it even tells you where:</p>
+<pre class="code" tabindex="0"><code>stopped at 4 expected:&lt;[1800]&gt; but was:&lt;[1800, 1800]&gt;</code></pre>
+<p>At the fourth moment, Sara pays twice. I don’t know how long I’d need to find that by hand.</p>
+
+<h2 id="dont-wait-for-next-month">Don’t wait for next month</h2>
+<p>Sara gets a bag every month, and she started on January 31. Is there a bag in February? We could wait and see. Or our shop never asks the computer what day it is. It gets the day from outside, and in the test, we decide what day it is:</p>
+<pre class="code" tabindex="0"><code>@Test
+<span class="hl-k">fun</span> `a year of coffee in one second`() = runTest {
+    <span class="hl-k">var</span> today = LocalDate.of(2027, 1, 31)
+    <span class="hl-k">val</span> company = PretendCompany()
+    <span class="hl-k">val</span> shop = Shop(company, today = { today })
+    shop.subscribe(sara)
+
+    repeat(365) {
+        shop.everyMorning()
+        today = today.plusDays(1)
+    }
+    assertEquals(12, company.payments.size)
+}</code></pre>
+<p>It’s the same for everything that waits: the 30 minutes before we give up on an order, the 7 days of <a class="link" href="../hold-now-charge-later/">a hold</a>, the month that a refund needs to come back. If a test has to wait, nobody will run it.</p>
+<p>And if the payment company takes care of the months for you, ask them for a clock too. Stripe <a class="link" href="https://docs.stripe.com/billing/testing/test-clocks" target="_blank" rel="noopener noreferrer">has one<span class="sr-only"> (opens in new tab)</span></a>.</p>
+
+<h2 id="the-evening-with-friends">The evening with friends</h2>
+<p>Tests are fast, but they never held a phone in their hand. So before we open, we take one evening, a real phone and the test keys, and we invite people who didn’t write the code. They’ll do things that you never thought about.</p>
+<p>Give them a list, and let them go crazy:</p>
+<ul>
+<li>Pay, and turn on airplane mode in the same second.</li>
+<li>Kill the app while the bank’s page is open.</li>
+<li>Go back, change the cart, and pay again.</li>
+<li>Use a phone in Arabic, one with a tiny screen, and one from 2018.</li>
+<li>Pay with every card from the table up there.</li>
+</ul>
+<p>And while they play, your computer should hear the webhooks too. Stripe has <a class="link" href="https://docs.stripe.com/webhooks#test-webhook" target="_blank" rel="noopener noreferrer">a small program for that<span class="sr-only"> (opens in new tab)</span></a>, and it sends them right to your desk:</p>
+<pre class="code" tabindex="0"><code>stripe listen --forward-to localhost:4242/webhook</code></pre>
+
+<h2 id="before-the-door-opens">Before the door opens</h2>
+<p>There’s one mistake that no friend will find, because on that evening everything works. We open the real shop with the toy keys. Then Sara’s real card <a class="link" href="https://docs.stripe.com/keys#test-live-modes" target="_blank" rel="noopener noreferrer">gets a “no”<span class="sr-only"> (opens in new tab)</span></a>, and anyone who knows <code>4242 4242 4242 4242</code> drinks for free.</p>
+<p>So the server checks it before it says hello to anyone:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">val</span> key = System.getenv(<span class="hl-s">"PAYMENT_SECRET_KEY"</span>) ?: error(<span class="hl-s">"I can't start without the key"</span>)
+<span class="hl-k">val</span> isRealShop = System.getenv(<span class="hl-s">"SHOP"</span>) == <span class="hl-s">"real"</span>
+check(key.startsWith(<span class="hl-s">"sk_live_"</span>) == isRealShop) { <span class="hl-s">"This key is for the other shop"</span> }</code></pre>
+<p>It helps in the other direction too. If the real key ever gets into your tests, they stop before they take money from someone.</p>
+<p>Then we open. Let the first customer be someone from the team who really wants coffee. It’s not a test, it’s a real bag with a real card. But watch it all the way: the email, the bank’s app, the box, and <a class="link" href="../the-big-picture/">the drawer</a> that night.</p>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, how do we try all of this without paying? Toy money plays the bank, a small pretend company plays everything else, and our friends do the rest.</p>
+<p>If you forget everything else, remember that evening. Let everything go wrong while nobody is really paying.</p>
+<p>And that was the last question. One of Sara’s bags came open, and she got her $18 back, once. Yuki paid in yen. We held money for coffee that wasn’t on the scale yet. Sara’s bank wrote to us, and it was her after all. A man came at night with 500 keys. And in the end, everybody paid once, and everybody got their coffee.</p>
+<p>If you found a mistake in any of the articles, or you know a better way, please tell me, and I’ll be happy to fix it. Thanks for reading all of this. And if you ever open that café, invite me on the evening with friends. I’ll be the annoying one :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/testing" target="_blank" rel="noopener noreferrer">Test cards<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/billing/testing/test-clocks" target="_blank" rel="noopener noreferrer">test clocks<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/webhooks#test-webhook" target="_blank" rel="noopener noreferrer">webhooks on your own computer<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Kotlin: <a class="link" href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/" target="_blank" rel="noopener noreferrer">runTest<span class="sr-only"> (opens in new tab)</span></a>, and how it skips the waiting</li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../someone-is-trying-cards/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Someone is trying cards</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-label="All the articles">
+<p class="series__title">Payments, one question at a time</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+<p class="series__title">Payments in real life</p>
+<ol class="series__list">
+<li><a class="series__link" href="../giving-the-money-back/">Giving the money back</a></li>
+<li><a class="series__link" href="../counting-the-cents/">Counting the cents</a></li>
+<li><a class="series__link" href="../hold-now-charge-later/">Hold now, charge later</a></li>
+<li><a class="series__link" href="../that-wasnt-me/">“That wasn’t me”</a></li>
+<li><a class="series__link" href="../someone-is-trying-cards/">Someone is trying cards</a></li>
+<li><a class="series__link" href="../testing-a-payment/" aria-current="page">Testing a payment</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>
