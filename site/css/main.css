@@ -386,17 +386,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .contrib__count { color: var(--color-on-surface-variant); font-size: var(--fs-sm); white-space: nowrap; }
 .contrib:hover .contrib__repo, .contrib:hover .contrib__name { color: var(--color-primary); text-decoration: underline; }
 
-/* 13. Reading list: two short lists grouped by track */
-.reading { display: grid; gap: var(--space-10); }
-.reading__title { padding-bottom: var(--space-3); border-bottom: var(--hairline); font-size: var(--fs-base); font-weight: 650; letter-spacing: -0.01em; }
-.reads { display: grid; gap: var(--space-4); padding-top: var(--space-4); }
-.read__link { display: block; font-weight: 550; line-height: 1.4; text-decoration: none; }
-.read__title { display: block; text-wrap: balance; }
-.read__link:hover { color: var(--color-primary); text-decoration: underline; }
-.read__meta { margin-top: 0.125rem; color: var(--color-on-surface-subtle); font-size: var(--fs-sm); }
-@media (min-width: 48em) { .reading { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-10); } }
-
-/* 14. Writing: my own articles, one hairline row each (also on /articles/) */
+/* 13. Writing: my own articles, one hairline row each (also on /articles/) */
 .posts { counter-reset: post; margin-top: var(--space-3); border-top: var(--hairline); }
 .post {
   counter-increment: post; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline;
@@ -410,7 +400,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .post__question { grid-column: 2 / -1; margin-top: var(--space-1); color: var(--color-on-surface-variant); }
 .post__time { grid-area: 1 / 3; color: var(--color-on-surface-subtle); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* 15. Contact band and footer (both carry .theme-dark in the markup) */
+/* 14. Contact band and footer (both carry .theme-dark in the markup) */
 .contact, .site-footer { background: var(--color-surface); color: var(--color-on-surface-variant); }
 .contact { padding-block: var(--space-section); }
 .contact__title { max-width: 20ch; color: var(--color-on-surface); font-size: var(--fs-2xl); line-height: 1.02; letter-spacing: -0.035em; }
@@ -425,7 +415,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .site-footer { border-top: var(--hairline); font-size: var(--fs-sm); }
 .site-footer .container { padding-block: var(--space-6); }
 
-/* 16. Motion and print */
+/* 15. Motion and print */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

@@ -71,7 +71,6 @@
 }
 </script>
 <script defer src="site/data/github.js"></script>
-<script defer src="site/data/articles.js"></script>
 <script defer src="site/js/main.js"></script>
 <script defer src="site/js/sections.js"></script>
 </head>
@@ -101,9 +100,8 @@
         <li><a class="site-nav__link" href="#about">About</a></li>
         <li><a class="site-nav__link" href="#experience">Experience</a></li>
         <li><a class="site-nav__link" href="#apps">Apps</a></li>
-        <li><a class="site-nav__link" href="#open-source">Open source</a></li>
         <li><a class="site-nav__link" href="#writing">Writing</a></li>
-        <li><a class="site-nav__link" href="#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="#open-source">Open source</a></li>
         <li><a class="site-nav__link" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -249,31 +247,6 @@
     </div>
   </section>
 
-  <!-- #repo-featured and #contrib-list are rendered by site/js/sections.js; the [data-gh] numbers refresh live -->
-  <section class="section" id="open-source" aria-labelledby="oss-title">
-    <div class="container section__inner">
-      <header class="section__head">
-        <h2 class="section__title" id="oss-title">Open source</h2>
-        <p class="section__intro">Side projects where I try new architecture ideas, Kotlin Multiplatform and the occasional backend.</p>
-      </header>
-      <div class="section__body">
-        <div class="sub-head">
-          <h3 class="sub-title">Projects</h3>
-          <p class="gh-stats" id="gh-stats"><a class="arrow-link" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer"><span><span data-gh="repos">71</span> repositories · <span data-gh="followers">130</span> followers · <span data-gh="stars">86</span> stars<span class="sr-only"> on GitHub (opens in new tab)</span></span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></p>
-        </div>
-        <ul class="projects" id="repo-featured" aria-busy="true">
-          <li class="nojs"><a class="link" href="https://github.com/MoatazBadawy?tab=repositories" target="_blank" rel="noopener noreferrer">See my repositories on GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-        </ul>
-        <h3 class="sub-title">Contributions</h3>
-        <p class="sub-intro">19 merged pull requests across 6 public repositories — from team projects during my internship to a 650-star Compose Multiplatform sample.</p>
-        <ul class="contribs" id="contrib-list" aria-busy="true">
-          <li class="nojs"><a class="link" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer">See my work on GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-        </ul>
-        <p class="note">Most of my day-to-day work at Takleema happens in private repositories, so it isn't listed here.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- The same list is in articles/index.html -->
   <section class="section" id="writing" aria-labelledby="writing-title">
     <div class="container section__inner">
@@ -319,17 +292,27 @@
     </div>
   </section>
 
-  <!-- #reading-list is rendered by site/js/sections.js from site/data/articles.js -->
-  <section class="section" id="reading" aria-labelledby="reading-title">
+  <!-- #repo-featured and #contrib-list are rendered by site/js/sections.js; the [data-gh] numbers refresh live -->
+  <section class="section" id="open-source" aria-labelledby="oss-title">
     <div class="container section__inner">
       <header class="section__head">
-        <h2 class="section__title" id="reading-title">Reading list</h2>
-        <p class="section__intro">20 articles on Android, Kotlin and the craft of software that changed how I build. My four favourites are marked <span class="star" aria-hidden="true">★</span><span class="sr-only">with a star</span>.</p>
+        <h2 class="section__title" id="oss-title">Open source</h2>
+        <p class="section__intro">Side projects where I try new architecture ideas, Kotlin Multiplatform and the occasional backend.</p>
       </header>
       <div class="section__body">
-        <div class="reading" id="reading-list" aria-busy="true">
-          <p class="nojs">The reading list needs JavaScript to load.</p>
+        <div class="sub-head">
+          <h3 class="sub-title">Projects</h3>
+          <p class="gh-stats" id="gh-stats"><a class="arrow-link" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer"><span><span data-gh="repos">71</span> repositories · <span data-gh="followers">130</span> followers · <span data-gh="stars">86</span> stars<span class="sr-only"> on GitHub (opens in new tab)</span></span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></p>
         </div>
+        <ul class="projects" id="repo-featured" aria-busy="true">
+          <li class="nojs"><a class="link" href="https://github.com/MoatazBadawy?tab=repositories" target="_blank" rel="noopener noreferrer">See my repositories on GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+        <h3 class="sub-title">Contributions</h3>
+        <p class="sub-intro">19 merged pull requests across 6 public repositories — from team projects during my internship to a 650-star Compose Multiplatform sample.</p>
+        <ul class="contribs" id="contrib-list" aria-busy="true">
+          <li class="nojs"><a class="link" href="https://github.com/MoatazBadawy" target="_blank" rel="noopener noreferrer">See my work on GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+        <p class="note">Most of my day-to-day work at Takleema happens in private repositories, so it isn't listed here.</p>
       </div>
     </div>
   </section>

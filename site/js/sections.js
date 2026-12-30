@@ -1,6 +1,6 @@
 /* Moataz Badawy portfolio · site/js/sections.js
-   Renders the data-driven parts from window.PORTFOLIO (site/data/github.js, site/data/articles.js):
-     [data-gh] profile numbers · #repo-featured (projects) · #contrib-list · #reading-list
+   Renders the data-driven parts from window.PORTFOLIO (site/data/github.js):
+     [data-gh] profile numbers · #repo-featured (projects) · #contrib-list
    Each part renders on its own: a missing container is skipped, missing data leaves a short note.
    Fields the simplified design doesn't show (badges, topics, forks, `more`, PR titles, summaries) stay in the data.
    Afterwards the GitHub numbers refresh live from the REST API (6 h localStorage cache). Add ?nolive to the page
@@ -15,10 +15,7 @@
   var CACHE_TTL = 6 * 60 * 60 * 1000;   // 6 hours
   var API_TIMEOUT = 6000;               // ms, both requests together
   var FEATURED = 3;                     // projects shown from github.js `featured`, in data order
-  var TRACKS = [['android', 'Android & Kotlin'], ['engineering', 'Software engineering']];
   var NEW_TAB = '<span class="sr-only"> (opens in new tab)</span>';
-  // Visual "·" separator; the sr-only comma keeps screen readers from running two values together.
-  var SEP = '<span class="sr-only">, </span><span aria-hidden="true"> · </span>';
   var own = Object.prototype.hasOwnProperty;
 
   /* ---------- Helpers ---------- */
@@ -117,30 +114,6 @@
       '<span class="contrib__count">' + plural(count, 'merged PR') + '</span>') + '</li>';
   }
 
-  /* ---------- #reading-list: two lists grouped by `track` (articles keep their data order) ---------- */
-
-  function readItem(a) {
-    var meta = [a.source ? esc(a.source) : '', a.readMinutes ? esc(a.readMinutes) + ' min read' : ''].filter(Boolean).join(SEP);
-    // The visible title sits in its own block: the out-of-flow sr-only hint would otherwise stop Chrome balancing its lines.
-    var title = '<span class="read__title">' + esc(a.title) + (a.favorite ? '<span class="star" aria-hidden="true"> ★</span>' : '') + '</span>' +
-      (a.favorite ? '<span class="sr-only">, personal favourite</span>' : '');
-    return '<li class="read">' + link(a.url, 'read__link', title) + (meta ? '<p class="read__meta">' + meta + '</p>' : '') + '</li>';
-  }
-
-  function renderReading(el, articles) {
-    var groups = TRACKS.map(function (t) { return { key: t[0], label: t[1], items: [] }; });
-    var other = { label: 'More reading', items: [] };   // any article with an unknown track
-    articles.forEach(function (a) {
-      var group = groups.filter(function (g) { return g.key === a.track; })[0] || other;
-      group.items.push(a);
-    });
-    el.innerHTML = groups.concat(other).filter(function (g) { return g.items.length; }).map(function (g, i) {
-      var id = 'reading-group-' + (i + 1);
-      return '<div class="reading__group"><h3 class="reading__title" id="' + id + '">' + esc(g.label) + '</h3>' +
-        '<ul class="reads" aria-labelledby="' + id + '">' + g.items.map(readItem).join('') + '</ul></div>';
-    }).join('');
-  }
-
   /* ---------- Live GitHub refresh (progressive enhancement) ---------- */
 
   function readCache() {
@@ -226,7 +199,6 @@
     section('contrib-list', gh && gh.contributions, 'the contributions', true, function (el, list) {
       el.innerHTML = list.map(function (c) { return contribution(c, user); }).join('');
     });
-    section('reading-list', DATA.articles, 'the reading list', false, renderReading);
 
     try { if (gh) refreshGitHub(); } catch (e) { /* the snapshot stays */ }
   }
