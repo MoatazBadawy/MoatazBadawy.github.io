@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- The light of a friend, for everybody who doesn't have the game. What is in it stands behind the # of the link. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gable</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#140c22">
+<!-- It is evening here already. So no browser has to make it dark in its own way. -->
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gable">
+<meta property="og:title" content="A light for you ✨">
+<meta property="og:description" content="Somebody left it on in one of the cities of Gable.">
+<meta property="og:image" content="https://moatazbadawy.github.io/Gable/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="page.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<main>
+  <section class="sky">
+    <svg class="stars" aria-hidden="true"></svg>
+    <h1 id="title">Gable</h1>
+    <!-- The street is 600 wide and 600 high, and there is some room above it for its roofs. -->
+    <svg id="street" role="img" viewBox="0 -92 600 692" preserveAspectRatio="xMidYMax meet">
+      <!-- As far as one can see: in a low and wide window the houses are small, and there the city begins once more. -->
+      <path id="far"></path>
+      <use href="#far" x="-4200"></use>
+      <use href="#far" x="4200"></use>
+      <image id="houses" x="-20" y="-156" width="640" height="760"></image>
+      <g id="lights"></g>
+    </svg>
+  </section>
+  <section class="quay" aria-live="polite">
+    <p id="words" dir="auto"></p>
+    <p id="below"></p>
+  </section>
+  <section class="water" aria-live="polite">
+    <a id="open" hidden></a>
+    <p id="name" aria-hidden="true">Gable</p>
+  </section>
+</main>
+<noscript><p>Please switch on JavaScript to see this light.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,219 @@
+/* The page looks like a street in the game: the sky, the houses, the quay with the words on it, and the water. */
+
+/* The letters of the game. A browser only loads those of the language that it shows. */
+@font-face { font-family: Rokkitt; font-weight: 800; src: url(fonts/rokkitt_extrabold.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 500; src: url(fonts/figtree_medium.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 700; src: url(fonts/figtree_bold.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Tajawal; font-weight: 500; src: url(fonts/tajawal_medium.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Tajawal; font-weight: 800; src: url(fonts/tajawal_extrabold.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic"; font-weight: 500; src: url(fonts/noto_sans_arabic_medium.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic"; font-weight: 800; src: url(fonts/noto_sans_arabic_extrabold.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins_medium.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Poppins; font-weight: 800; src: url(fonts/poppins_extrabold.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Noto Serif SC"; font-weight: 800; src: url(fonts/noto_serif_sc_black.woff) format("woff"); font-display: swap; }
+
+:root {
+  --cream: #fff3dc;
+  --sun: #ffd596;
+  --bright: #fff4d2;
+  --blue: #1a34a6;
+  /* Those of the city come from page.js. Until then it is simply dark. */
+  --top: #140c22;
+  --low: #140c22;
+  --far: #140c22;
+  --quay: #100a1b;
+  --water: #0c0815;
+  --gleam: transparent;
+  /* A sign has a heavy font, and scripts fill their lines in their own ways, so its size depends on the language. */
+  --sign: Rokkitt, serif;
+  --text: Figtree, system-ui, sans-serif;
+  --big: 1;
+  --line: 1.2;
+}
+
+:lang(ar) { --sign: Tajawal, system-ui, sans-serif; --text: Tajawal, system-ui, sans-serif; --big: .86; }
+:lang(ur) { --sign: "Noto Sans Arabic", system-ui, sans-serif; --text: "Noto Sans Arabic", system-ui, sans-serif; --big: .8; }
+:lang(hi) { --sign: Poppins, system-ui, sans-serif; --text: Poppins, system-ui, sans-serif; --big: .8; --line: 1.45; }
+:lang(zh) { --sign: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", serif; --text: system-ui, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; --big: .82; }
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--water);
+  color: var(--cream);
+  font: 500 1rem/1.35 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* ---------- the sky and the street ---------- */
+
+.sky {
+  position: relative;
+  flex: 1 0 auto;
+  height: 0;
+  min-height: 11rem;
+  overflow: hidden;
+  background: var(--quay);
+}
+
+/*
+ * It is dark until the street is there. Then the evening comes with it. Its last few pixels are as dark as the city, or
+ * the glow of the horizon would shine through as a thin line above the quay.
+ */
+.sky::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(var(--top), var(--low) calc(100% - 4px), var(--far) calc(100% - 4px));
+}
+
+.sky::before, .stars, #street { opacity: 0; transition: opacity .7s; }
+
+.there::before, .there .stars, .there #street { opacity: 1; }
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  fill: var(--cream);
+}
+
+#title {
+  position: relative;
+  z-index: 1;
+  padding: max(.9rem, env(safe-area-inset-top)) 1rem 0;
+  font: 800 calc(1.55rem * var(--big))/1.2 var(--sign);
+  text-align: center;
+}
+
+/*
+ * It stands on the quay, as large as there is room for it. What is far away goes on to both sides of the page. Without
+ * the one pixel a line of sky could shine through below it.
+ */
+#street {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: min(100% - 1.5rem, 34rem);
+  height: calc(100% - 3.6rem);
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+#far { fill: var(--far); }
+
+/* One window after the other goes on, from the top to the bottom, and shines a little into the dark. */
+.light { opacity: 0; }
+
+.on .light { opacity: 1; transition: opacity .34s linear; }
+
+.glow { fill: var(--sun); opacity: .13; }
+
+.pane { fill: var(--bright); }
+
+.bar { fill: #2b1026; opacity: .1; }
+
+/* ---------- the quay and the water ---------- */
+
+.quay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 4.6rem;
+  padding: .55rem 1rem .6rem;
+  background: var(--quay);
+  text-align: center;
+}
+
+#words {
+  max-width: 27rem;
+  margin: 0 auto;
+  font: 800 calc(1.8rem * var(--big))/var(--line) var(--sign);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* What somebody has written themselves. The more it is, the smaller, so that the street keeps its room. */
+#words.own { font: 700 1.55rem/1.25 var(--text); }
+
+#words.own.long { font-size: 1.25rem; }
+
+#words.own.longest { font-size: 1.05rem; }
+
+/* What is wrong with a link is a sentence, and not a wish. */
+#words.why { font: 500 1.1rem/1.4 var(--text); }
+
+#below { text-wrap: balance; }
+
+#below:empty { display: none; }
+
+.water {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 5.5rem;
+  padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: var(--water);
+}
+
+/* Light on the canal. */
+.water::before, .water::after {
+  content: "";
+  position: absolute;
+  top: .75rem;
+  left: 9%;
+  width: 2.75rem;
+  height: 3px;
+  background: var(--gleam);
+  opacity: .3;
+}
+
+.water::after { top: auto; bottom: 1rem; left: auto; right: 8%; width: 4.5rem; opacity: .2; }
+
+#open {
+  max-width: 25rem;
+  text-wrap: balance;
+  position: relative;
+  padding: .6rem 1rem;
+  color: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+#open:focus-visible { outline: 3px solid var(--sun); border-radius: .5rem; }
+
+#name {
+  position: relative;
+  font: 800 calc(1.15rem * var(--big))/1.2 var(--sign);
+  opacity: .7;
+}
+
+noscript p { position: absolute; top: 40%; width: 100%; padding: 1rem; text-align: center; }
+
+/* In a wide window the houses leave some room for the sky and the city behind them. */
+@media (min-aspect-ratio: 1/1) {
+  #street { height: 74%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky::before, .stars, #street, .on .light { transition: none; }
+}

@@ -1,0 +1,2 @@
+# GitHub leaves out folders that begin with a dot. In this one Android looks up which game may open the links.
+include: [".well-known"]
