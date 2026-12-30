@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never charge twice — Moataz Badawy</title>
+<meta name="description" content="What happens when someone taps “Pay” twice, and how the app, the server and the payment company make sure that they pay only once.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/never-charge-twice/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/never-charge-twice/">
+<meta property="og:title" content="Never charge twice">
+<meta property="og:description" content="What happens when someone taps “Pay” twice, and how the app, the server and the payment company make sure that they pay only once.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Never charge twice",
+  "description": "What happens when someone taps “Pay” twice, and how the app, the server and the payment company make sure that they pay only once.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/never-charge-twice/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments, one question at a time",
+    "url": "https://moatazbadawy.github.io/articles/"
+  },
+  "position": 1
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../">Payments, one question at a time</a> · Part 1 of 6</p>
+<h1 class="article__title">Never charge twice</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 8 min read</p>
+</header>
+
+<div class="prose">
+<p>Has this ever happened to you? You tap “Pay”, the screen freezes, and nothing happens. Now you’re sitting there and thinking: did it work? Should I tap again? And if I do, will they take my money twice?</p>
+<p>I’m an Android developer, and lately I’ve been learning a lot about payments. This one looked easy to me at first. Just don’t charge people twice, right? Then I started asking “okay, but what if…”, and every answer opened another question. So let’s go through it together, one question at a time.</p>
+<p>First we’ll see how someone can pay twice for the same thing. Then we’ll fix it in three places: the app, the server, and the company that takes the money. At the end you’ll find a few ways to break it, so you can be sure that it works.</p>
+<p>You don’t need to know anything about payments. The code is Kotlin and a little SQL, and if you skip it you’ll still get the idea.</p>
+
+<h2 id="meet-sara">Meet Sara</h2>
+<p>Sara wants a bag of coffee beans for $18. She’s on the train, so she opens the app and taps “Pay”.</p>
+<p>Our server gets the order, and the payment company takes the $18. Everything is fine. The server sends back “order placed”, but now the train is in a tunnel, and the answer never reaches her phone.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 500" role="img" aria-label="One bag of coffee, paid for twice" font-size="13"><defs><marker id="d1a-twice-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="32" y="30" font-size="15" font-weight="600" fill="var(--color-on-surface)">One bag of coffee, paid for twice</text>
+<g><g><line x1="112" x2="112" y1="88" y2="452" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="32" y="52" width="160" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="112" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara’s phone</text>
+</g>
+<g><g><line x1="360" x2="360" y1="88" y2="452" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="280" y="52" width="160" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="360" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Our server</text>
+</g>
+<g><g><line x1="608" x2="608" y1="88" y2="452" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="528" y="52" width="160" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="608" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+</g>
+<path d="M116 128H356" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d1a-twice-arrow)"/>
+<text x="236" y="120" text-anchor="middle" fill="var(--color-on-surface)">Pay $18</text>
+<path d="M364 164H604" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d1a-twice-arrow)"/>
+<text x="484" y="156" text-anchor="middle" fill="var(--color-on-surface)">Charge $18</text>
+<rect x="622" y="152" width="92" height="24" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="668" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-on-surface)">$18 taken</text>
+<path d="M604 200H364" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#d1a-twice-arrow)"/>
+<text x="484" y="192" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">Done</text>
+<path d="M356 236H244" fill="none" stroke="var(--color-error)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M228 229l14 14M242 229l-14 14" fill="none" stroke="var(--color-error)" stroke-width="2.25"/>
+<text x="300" y="228" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">Order placed</text>
+<text x="214" y="240" text-anchor="end" font-size="12" font-weight="600" fill="var(--color-on-surface)">answer lost</text>
+<rect x="32" y="262" width="656" height="34" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="360" y="284" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara sees nothing, so she taps again</text>
+<path d="M116 332H356" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d1a-twice-arrow)"/>
+<text x="236" y="324" text-anchor="middle" fill="var(--color-on-surface)">Pay $18</text>
+<path d="M364 368H604" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d1a-twice-arrow)"/>
+<text x="484" y="360" text-anchor="middle" fill="var(--color-on-surface)">Charge $18</text>
+<rect x="622" y="356" width="92" height="24" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.25"/>
+<text x="668" y="372" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-on-surface)">$18 taken</text>
+<path d="M604 404H364" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#d1a-twice-arrow)"/>
+<text x="484" y="396" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">Done</text>
+<path d="M356 440H116" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#d1a-twice-arrow)"/>
+<text x="236" y="432" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">Order placed</text>
+<text x="608" y="476" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">$36 for one bag</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What happens when only the answer gets lost</figcaption>
+</figure>
+<p>What does Sara see? Nothing. So she taps again. I would do the same, and I think you would too. And the server? It gets a new request, so it does its job again. That’s $36 for one bag.</p>
+<p>So when there’s no answer, we can’t say that the payment failed. Maybe it worked. Maybe it didn’t. Maybe it’s still running. And when the internet comes back, we still don’t know. Stripe talks about this in <a class="link" href="https://docs.stripe.com/error-low-level" target="_blank" rel="noopener noreferrer">its guide to errors<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>By the way, it’s not always Sara. Sometimes the phone repeats the request, and nobody tapped anything. OkHttp can do that after some connection problems. You’ll find it in <a class="link" href="https://github.com/square/okhttp/blob/master/okhttp/src/commonJvmAndroid/kotlin/okhttp3/OkHttpClient.kt" target="_blank" rel="noopener noreferrer">its docs<span class="sr-only"> (opens in new tab)</span></a>, with a note to turn it off if a repeat can do damage.</p>
+
+<h2 id="cant-we-just">Can’t we just…</h2>
+<p>I’m sure you already have an idea. Let’s try the first three that come to mind.</p>
+<p>Can’t we just disable the button after the first tap? We should do that anyway, because some people tap really fast. But if there’s an error we have to enable it again, and that’s when Sara taps.</p>
+<p>What if we block a second order from the same person for one minute? Maybe she really wants two bags. And if she waits two minutes and then taps, she still pays twice.</p>
+<p>Okay, what if the app keeps trying until it works? Please don’t. That’s the same problem, and this time Sara doesn’t even have to tap.</p>
+<p>The real problem is that the server sees two requests, and it has no idea if they’re for the same bag or for two. So we have to tell it.</p>
+
+<h2 id="give-the-order-a-name">Give the order a name</h2>
+<p>You know how some cafés write your name on the cup? You can ask “is mine ready?” ten times, and nobody will make you ten coffees. They just look for your name.</p>
+<p>We can do the same thing here. Before the app sends the order, it makes a random key and puts it on the request. If Sara taps again, the app sends the same key again. Now it’s easy for the server. If it doesn’t know the key, this is a new order. If it does, it already did the work, so it just sends the same answer again.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 500" role="img" aria-label="The same two taps, paid for once" font-size="13"><defs><marker id="d1b-once-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="32" y="30" font-size="15" font-weight="600" fill="var(--color-on-surface)">The same two taps, paid for once</text>
+<g><g><line x1="112" x2="112" y1="88" y2="456" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="32" y="52" width="160" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="112" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara’s phone</text>
+</g>
+<g><g><line x1="360" x2="360" y1="88" y2="456" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="280" y="52" width="160" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="360" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Our server</text>
+</g>
+<g><g><line x1="608" x2="608" y1="88" y2="456" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="528" y="52" width="160" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="608" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+</g>
+<g><g><rect x="44" y="105" width="136" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="44" y="105" width="136" height="26" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.75"/>
+</g>
+<text x="112" y="122" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">makes key 7f3a</text>
+</g>
+<path d="M116 164H356" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d1b-once-arrow)"/>
+<text x="236" y="156" text-anchor="middle" fill="var(--color-on-surface)">Pay $18, key 7f3a</text>
+<path d="M364 196H604" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d1b-once-arrow)"/>
+<text x="484" y="188" text-anchor="middle" fill="var(--color-on-surface)">Charge $18</text>
+<rect x="622" y="184" width="92" height="24" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="668" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-on-surface)">$18 taken</text>
+<path d="M604 228H364" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#d1b-once-arrow)"/>
+<text x="484" y="220" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">Done</text>
+<path d="M356 260H244" fill="none" stroke="var(--color-error)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M228 253l14 14M242 253l-14 14" fill="none" stroke="var(--color-error)" stroke-width="2.25"/>
+<text x="300" y="252" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">Order placed</text>
+<text x="214" y="264" text-anchor="end" font-size="12" font-weight="600" fill="var(--color-on-surface)">answer lost</text>
+<rect x="32" y="286" width="656" height="34" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="360" y="308" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara sees nothing, so she taps again</text>
+<g><path d="M116 356H356" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d1b-once-arrow)"/>
+<text x="236" y="348" text-anchor="middle" fill="var(--color-on-surface)">Pay $18, key 7f3a</text>
+<g><rect x="260" y="377" width="200" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="260" y="377" width="200" height="26" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.75"/>
+</g>
+<text x="360" y="394" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">knows 7f3a: order 1042</text>
+<path d="M356 436H116" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#d1b-once-arrow)"/>
+<text x="236" y="428" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">Order placed</text>
+<rect x="538" y="378" width="140" height="24" fill="var(--color-surface)"/>
+<text x="608" y="394" text-anchor="middle" font-size="12" fill="var(--color-on-surface-variant)">nothing to charge</text>
+</g>
+<text x="608" y="480" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">$18 for one bag</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What changes when both taps carry the same key</figcaption>
+</figure>
+<p>There’s a big word for this, and you’ll see it a lot when you read about payments: idempotent. It only means that you can send the same request once or ten times, and the result is the same. In HTTP, <code>GET</code>, <code>PUT</code> and <code>DELETE</code> should already work like this. <code>POST</code> doesn’t, and <a class="link" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2" target="_blank" rel="noopener noreferrer">the standard<span class="sr-only"> (opens in new tab)</span></a> says that an app shouldn’t repeat it by itself, unless it knows that it’s safe. Now, with the key, we know.</p>
+<p>The key usually goes in a header called <code>Idempotency-Key</code>. That’s the name Stripe uses, and there’s <a class="link" href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener noreferrer">a standard for it<span class="sr-only"> (opens in new tab)</span></a> that is still being written.</p>
+<p>And what if two phones make the same key? In theory it can happen. But a random UUID has <a class="link" href="https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4" target="_blank" rel="noopener noreferrer">122 random bits<span class="sr-only"> (opens in new tab)</span></a>, so you’d need about 2.7 billion billion keys to get a 50% chance of one repeat. I think we’re safe :)</p>
+
+<h2 id="lets-start-with-the-app">Let’s start with the app</h2>
+<p>In this code, <code>Draft</code> is the order that Sara started, and <code>DraftStore</code> is where we save it on the phone.</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">data</span> <span class="hl-k">class</span> Draft(<span class="hl-k">val</span> key: String, <span class="hl-k">val</span> cart: Cart)
+
+<span class="hl-k">class</span> Checkout(
+    <span class="hl-k">private</span> <span class="hl-k">val</span> api: CoffeeApi,
+    <span class="hl-k">private</span> <span class="hl-k">val</span> drafts: DraftStore, <span class="hl-c">// saved on the phone, not only in memory</span>
+) {
+    <span class="hl-k">private</span> <span class="hl-k">val</span> paying = AtomicBoolean(<span class="hl-k">false</span>)
+
+    <span class="hl-k">suspend</span> <span class="hl-k">fun</span> pay(cart: Cart): PayResult {
+        <span class="hl-c">// A second tap while the first one runs does nothing.</span>
+        <span class="hl-k">if</span> (!paying.compareAndSet(<span class="hl-k">false</span>, <span class="hl-k">true</span>)) <span class="hl-k">return</span> PayResult.AlreadyPaying
+        <span class="hl-k">try</span> {
+            <span class="hl-c">// The same cart keeps its key. A different cart gets a new one.</span>
+            <span class="hl-k">val</span> draft = drafts.load()?.takeIf { it.cart == cart }
+                ?: Draft(key = UUID.randomUUID().toString(), cart = cart)
+            drafts.save(draft) <span class="hl-c">// before anything is sent</span>
+            <span class="hl-k">return</span> send(draft)
+        } <span class="hl-k">finally</span> {
+            paying.set(<span class="hl-k">false</span>)
+        }
+    }
+
+    <span class="hl-k">private</span> <span class="hl-k">suspend</span> <span class="hl-k">fun</span> send(draft: Draft): PayResult = <span class="hl-k">try</span> {
+        <span class="hl-k">val</span> order = api.placeOrder(draft.key, draft.cart)
+        drafts.clear()
+        PayResult.Paid(order)
+    } <span class="hl-k">catch</span> (lost: IOException) {
+        <span class="hl-c">// We don't know what happened. The key stays, so the next tap asks again.</span>
+        PayResult.StillChecking
+    }
+}</code></pre>
+<p>It’s not a lot of code, but there are three things that I’d look at twice.</p>
+<p>The first one is the order of the lines. We save the key first, and we send it after that. Android can close your app while it’s in the background, and <a class="link" href="https://developer.android.com/topic/libraries/architecture/saving-states" target="_blank" rel="noopener noreferrer">everything in memory goes with it<span class="sr-only"> (opens in new tab)</span></a>. If we lose the key, the next tap is a new order. And if the save itself fails, we stop there, because nothing was sent yet.</p>
+<p>The second one is the second tap. It does nothing, and that’s on purpose. You may want to put it in a queue, so it waits for the first one. Try it, and you’ll buy two bags. The first tap finishes and clears the draft. Then the second one finds nothing, makes a new key, and pays again.</p>
+<p>The third one isn’t in the code, because I wanted to keep it short. If the app opens and finds a saved key, it means that we never got an answer. So before anything else, ask the server: do you know this key? Do the same if Sara changes her cart after an error, because maybe she already paid for the first bag. Just be careful to ask, and not to send the order again. Nobody wants an app that buys coffee every time you open it.</p>
+
+<h2 id="now-the-server">Now the server</h2>
+<p>What would you write first here? I think most of us would look for the key, and if it’s not there, add the order.</p>
+<p>It looks right, and your tests will probably pass. But what if two requests come at the same moment? Both of them look, both find nothing, and both add an order. We’re back to $36.</p>
+<p>So let’s turn it around. We add the order first, and let the database refuse the second one:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> orders (
+    id          bigint <span class="hl-k">GENERATED</span> <span class="hl-k">ALWAYS</span> <span class="hl-k">AS</span> <span class="hl-k">IDENTITY</span> <span class="hl-k">PRIMARY</span> <span class="hl-k">KEY</span>,
+    customer_id bigint  <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    request_key text    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    cart        jsonb   <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    total_cents integer <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    status      text    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">DEFAULT</span> <span class="hl-s">'started'</span>,
+    <span class="hl-k">UNIQUE</span> (customer_id, request_key)
+);
+
+<span class="hl-k">INSERT</span> <span class="hl-k">INTO</span> orders (customer_id, request_key, cart, total_cents)
+<span class="hl-k">VALUES</span> (42, <span class="hl-s">'7f3a'</span>, <span class="hl-s">'{"beans": 1}'</span>, 1800)
+<span class="hl-k">ON</span> <span class="hl-k">CONFLICT</span> (customer_id, request_key) <span class="hl-k">DO</span> <span class="hl-k">NOTHING</span>;</code></pre>
+<p>This is PostgreSQL, and <a class="link" href="https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT" target="_blank" rel="noopener noreferrer"><code>DO NOTHING</code><span class="sr-only"> (opens in new tab)</span></a> is as simple as it sounds. If the key is already there, don’t add anything, and don’t complain. So if a row was added, this is the first time we see the order, and we take the payment. If nothing was added, we already have it, so we find it and send its answer.</p>
+<p>One small thing: the key is unique for each customer, and not for the whole table. This way nobody can send a key that isn’t theirs and get someone else’s order.</p>
+<p>There are two more cases you’ll meet. If the same key comes again while the first request is still working, answer with 409, and the app asks again after a moment. If the same key comes with a different cart, refuse it with 422, because a new cart should have a new key. I didn’t choose these numbers, they come from <a class="link" href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener noreferrer">the same draft<span class="sr-only"> (opens in new tab)</span></a> I mentioned before.</p>
+
+<h2 id="and-the-payment-company">And the payment company</h2>
+<p>Are we done? Not yet. Our server can lose an answer too.</p>
+<p>Let’s say it charges Sara’s card, and then it crashes before it saves that. When it comes back, it sees an order that nobody paid for, so it charges her again. And here we are again with $36.</p>
+<p>We already know the solution, we just use it one more time. The server gives every charge its own name, like <code>order-1042-try-1</code>, saves it, and then calls the payment company. With Stripe you send it in the same <code>Idempotency-Key</code> header. There are three things to know from <a class="link" href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">their docs<span class="sr-only"> (opens in new tab)</span></a>:</p>
+<ul>
+<li>The same key gives you the same answer, even if that answer was an error.</li>
+<li>The same key with different details gives you an error.</li>
+<li>After 24 hours they may delete the key, and then it counts as a new one. So don’t just retry the next day, check what happened first.</li>
+</ul>
+<p>That’s for version 1 of their API. If you work with another company, read its docs too, because the rules can be different.</p>
+<p>Now, what if Sara’s card is declined? With the same key you’ll get the same “declined” again, even if she put money on the card. And if she uses another card you’ll get an error, because the details changed. So a new try needs a new name, like <code>order-1042-try-2</code>. The order itself stays the same.</p>
+<p>There’s one more nice thing about these names. If our server stops in the middle, the order stays “started”, and the app keeps getting “still working on it”. Now the server can finish that order safely. The charge already has a name, so it won’t happen twice.</p>
+
+<h2 id="so-the-same-key-or-a-new-one">So, the same key or a new one?</h2>
+<p>This question comes back all the time. Just ask yourself: is it the same order, or a new one? If it’s the same order, it keeps its key.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">What happened?</th><th scope="col">Which key?</th></tr></thead>
+<tbody>
+<tr><td>Sara taps again after an error</td><td>The same one</td></tr>
+<tr><td>She closed the app and opened it again</td><td>The same one, but ask first</td></tr>
+<tr><td>She added a second bag</td><td>A new one, after you ask about the old one</td></tr>
+<tr><td>The price changed, and she agreed</td><td>A new one</td></tr>
+<tr><td>Her card was declined, and she tries another</td><td>Same order, and a new name for the charge</td></tr>
+<tr><td>She buys the same beans next week</td><td>A new one</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<p>Before you release it, be the annoying user for ten minutes:</p>
+<ol>
+<li>Tap “Pay” five times, as fast as you can. You should get one order.</li>
+<li>Let the server do the work, but drop the answer. Then tap again. Still one order, and one charge.</li>
+<li>Close the app while it’s loading, then open it. It should tell you what happened, and not buy anything.</li>
+<li>Send the same request twice at the same moment, from a script. One row in the table.</li>
+<li>Send the same key with a different cart. The server should refuse it.</li>
+</ol>
+<p>For number 2 you don’t need a train. Make a fake server that saves the order and then throws an <code>IOException</code>, and you can put the whole thing in a unit test.</p>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, did Sara pay once or twice? Once, even if she taps all day.</p>
+<p>If you forget everything else, remember this: when there’s no answer, don’t guess. Give the order a name, save it, and ask again with the same name. The app does it, the server does it, and the payment company does it too.</p>
+<p>We left one big question open. What happens if the app closes in the middle of the payment? That’s what <a class="link" href="../when-things-break-halfway/">the next article</a> is about, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me. I’m still learning, and I’ll be happy to fix it. Thanks for reading, and I hope you enjoyed it :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">Idempotent requests<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/error-low-level" target="_blank" rel="noopener noreferrer">low-level errors<span class="sr-only"> (opens in new tab)</span></a></li>
+<li><a class="link" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2" target="_blank" rel="noopener noreferrer">RFC 9110<span class="sr-only"> (opens in new tab)</span></a>, the part about requests that are safe to repeat</li>
+<li><a class="link" href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener noreferrer">The Idempotency-Key header<span class="sr-only"> (opens in new tab)</span></a>, still a draft</li>
+<li><a class="link" href="https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4" target="_blank" rel="noopener noreferrer">RFC 9562<span class="sr-only"> (opens in new tab)</span></a>, how a random UUID is made</li>
+<li>PostgreSQL: <a class="link" href="https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT" target="_blank" rel="noopener noreferrer">INSERT and ON CONFLICT<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>OkHttp: <a class="link" href="https://github.com/square/okhttp/blob/master/okhttp/src/commonJvmAndroid/kotlin/okhttp3/OkHttpClient.kt" target="_blank" rel="noopener noreferrer"><code>retryOnConnectionFailure</code><span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Android: <a class="link" href="https://developer.android.com/topic/libraries/architecture/saving-states" target="_blank" rel="noopener noreferrer">Save UI states<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link pager__link--next" href="../when-things-break-halfway/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">When things break halfway</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-labelledby="series-title">
+<p class="series__title" id="series-title">In this series</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/" aria-current="page">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

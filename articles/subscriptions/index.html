@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscriptions — Moataz Badawy</title>
+<meta name="description" content="How to take a payment every month when the customer isn’t there: one clear yes, dates that don’t drift, and what to do when the bank says no.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/subscriptions/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/subscriptions/">
+<meta property="og:title" content="Subscriptions">
+<meta property="og:description" content="How to take a payment every month when the customer isn’t there: one clear yes, dates that don’t drift, and what to do when the bank says no.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Subscriptions",
+  "description": "How to take a payment every month when the customer isn’t there: one clear yes, dates that don’t drift, and what to do when the bank says no.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/subscriptions/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments, one question at a time",
+    "url": "https://moatazbadawy.github.io/articles/"
+  },
+  "position": 4
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../">Payments, one question at a time</a> · Part 4 of 6</p>
+<h1 class="article__title">Subscriptions</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 9 min read</p>
+</header>
+
+<div class="prose">
+<p>How many things do you pay for every month? Music, films, some storage, and maybe a gym that you stopped going to. The money goes out by itself. You don’t tap anything, and you’re not even there when it happens.</p>
+<p>Sara wants that too. She loved the coffee, so now she wants a new bag every month, for the same $18, and she doesn’t want to think about it.</p>
+<p>If you didn’t read the other articles, you only need to know this: we never have Sara’s card number. The payment company keeps it, and it gives us a ticket called a token. We say “take $18 from this token”, and they do it. But that token works only once, and next month Sara won’t be there to type her card again.</p>
+<p>So here’s today’s question: how do we take her money when she’s not there?</p>
+<p>The code is mostly SQL this time, with a little Kotlin, and if you skip it you’ll still get the idea.</p>
+
+<h2 id="what-did-she-do-last-time">What did she do last time?</h2>
+<p>It looks like the same code with a timer on it. But think about what Sara did when she bought one bag. She typed her card, and told her bank that it’s really her. She tapped “Pay” on a day that she chose. And if something went wrong, she was looking at the screen, so she could try again.</p>
+<p>Next month she’s asleep. So somebody has to do all of this for her.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 332" role="img" aria-label="Sara did three things, and next month we do them for her" font-size="13"><defs><marker id="d4a-job-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Sara did three things, and next month we do them for her</text>
+<text x="24" y="70" fill="var(--color-on-surface-variant)">When she was there</text>
+<text x="400" y="70" fill="var(--color-on-surface-variant)">When she’s asleep</text>
+<rect x="24" y="84" width="304" height="60" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M328 114H400" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d4a-job-arrow)"/>
+<rect x="400" y="84" width="336" height="60" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="40" y="110" font-weight="600" fill="var(--color-on-surface)">She typed her card</text>
+<text x="40" y="129" font-size="11.5" fill="var(--color-on-surface-variant)">and her bank asked if it’s really her</text>
+<text x="416" y="110" font-weight="600" fill="var(--color-on-surface)">The payment company keeps the card</text>
+<text x="416" y="129" font-size="11.5" fill="var(--color-on-surface-variant)">we only have its name, card_12</text>
+<rect x="24" y="166" width="304" height="60" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M328 196H400" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d4a-job-arrow)"/>
+<rect x="400" y="166" width="336" height="60" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="40" y="192" font-weight="600" fill="var(--color-on-surface)">She picked the day</text>
+<text x="40" y="211" font-size="11.5" fill="var(--color-on-surface-variant)">and tapped “Pay” herself</text>
+<text x="416" y="192" font-weight="600" fill="var(--color-on-surface)">Our clock looks every morning</text>
+<text x="416" y="211" font-size="11.5" fill="var(--color-on-surface-variant)">whose coffee is due?</text>
+<rect x="24" y="248" width="304" height="60" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M328 278H400" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d4a-job-arrow)"/>
+<rect x="400" y="248" width="336" height="60" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="40" y="274" font-weight="600" fill="var(--color-on-surface)">She saw it when something failed</text>
+<text x="40" y="293" font-size="11.5" fill="var(--color-on-surface-variant)">and she could try again</text>
+<text x="416" y="274" font-weight="600" fill="var(--color-on-surface)">We tell her</text>
+<text x="416" y="293" font-size="11.5" fill="var(--color-on-surface-variant)">and we try again, or ask for another card</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What Sara did last time, and who does it next month</figcaption>
+</figure>
+<p>Do you have a café where you don’t order anymore? You walk in, and they only ask: “the usual?” You told them once, and they remember it. That’s what we want to build. Sara tells us her usual once, we write it down, and then we do exactly that, every month.</p>
+
+<h2 id="she-says-yes-once">She says yes once</h2>
+<p>Everything after this depends on one yes, so it has to be a clear one. A button that only says “Subscribe” isn’t enough. Tell Sara what she gets, how much it costs, how often, and how she can stop. Something like “One bag every month for $18. Stop whenever you want.” Stripe has <a class="link" href="https://docs.stripe.com/payments/save-and-reuse#compliance" target="_blank" rel="noopener noreferrer">a list<span class="sr-only"> (opens in new tab)</span></a> of what to tell her, and it also says to keep a record of her answer.</p>
+<p>Now her card. Sara is here today, so she pays for the first bag like always, and her bank can ask her if it’s really her. But this time we tell the payment company one more thing: keep this card, because we’ll need it when she’s not here. Stripe calls these payments <a class="link" href="https://docs.stripe.com/payments/mobile/save-during-payment?platform=android&amp;mobile-ui=payment-sheet" target="_blank" rel="noopener noreferrer">off-session<span class="sr-only"> (opens in new tab)</span></a>, and you’ll see this word a lot. They give us a name for the card, something like <code>card_12</code>, and this one works again and again. So it stays on our server, and the app never sees it.</p>
+<p>And the three digits on the back? Nobody can keep them, but that’s fine, because <a class="link" href="https://www.pcisecuritystandards.org/faqs/1280/" target="_blank" rel="noopener noreferrer">the next payments don’t need them<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>So now we can write down her usual. It’s one row:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> subscriptions (
+    id          bigint <span class="hl-k">GENERATED</span> <span class="hl-k">ALWAYS</span> <span class="hl-k">AS</span> <span class="hl-k">IDENTITY</span> <span class="hl-k">PRIMARY</span> <span class="hl-k">KEY</span>,
+    customer_id bigint  <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    cart        jsonb   <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    total_cents integer <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>, <span class="hl-c">-- the price that she said yes to</span>
+    saved_card  text    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>, <span class="hl-c">-- only its name, like 'card_12'</span>
+    first_on    date    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>, <span class="hl-c">-- the day of her first bag</span>
+    next_bag    integer <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">DEFAULT</span> 2, <span class="hl-c">-- she paid for bag 1 herself</span>
+    next_on     date    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    status      text    <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">DEFAULT</span> <span class="hl-s">'active'</span>
+);</code></pre>
+<p>Did you notice that the price is in there? We don’t ask the shop every month how much the coffee costs. Sara said yes to $18, so we take $18. If the price goes up one day, tell her before you take it, because that’s not what she said yes to.</p>
+
+<h2 id="who-counts-the-months">Who counts the months?</h2>
+<p>Maybe not you. Stripe has <a class="link" href="https://docs.stripe.com/billing/subscriptions/overview" target="_blank" rel="noopener noreferrer">subscriptions<span class="sr-only"> (opens in new tab)</span></a> that count the months, take the money, and try again if it fails. If your payment company does it too, great, let it do the work. But some companies only keep the card, and the rest is your job. And it’s good to know what’s inside anyway, because the questions are the same.</p>
+<p>(One thing before we build it. Coffee is a real thing that comes to your door. If you sell something digital in your app, like a premium version, <a class="link" href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener noreferrer">Google Play wants you to use its own billing<span class="sr-only"> (opens in new tab)</span></a>, with a few exceptions.)</p>
+<p>We already have a clock on our server. In the <a class="link" href="../when-things-break-halfway/">second article</a>, it woke up every few minutes and looked for payments that nobody finished. Let’s give it one more question, every morning: whose coffee is due?</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">SELECT</span> * <span class="hl-k">FROM</span> subscriptions
+<span class="hl-k">WHERE</span> status = <span class="hl-s">'active'</span> <span class="hl-k">AND</span> next_on &lt;= current_date;</code></pre>
+<p>Look at the <code>&lt;=</code>. With <code>=</code> it works too, until the first day that the server is down. Then Sara’s date is in the past, nobody looks at it anymore, and she never gets coffee again.</p>
+<p>And if the server was down for a really long time, like two months, don’t send her everything at once. Skip the bags that are gone, and tell her.</p>
+
+<h2 id="the-31st-of-january">The 31st of January</h2>
+<p>Sara’s first bag was on January 31. So when is the second one?</p>
+<p>There’s no February 31, so it’s the 28th. Okay, and the third one? If we add one month to February 28, we get March 28. Then April 28, and then May 28. Sara wanted her coffee at the end of the month, and one short February moved her to the 28th forever.</p>
+<p>So don’t count from the last bag. Count from the first day:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// Bag 1 is the first day, bag 2 is one month after it, and so on.</span>
+<span class="hl-k">fun</span> dateOf(bag: Int, firstOn: LocalDate): LocalDate = firstOn.plusMonths(bag - 1L)</code></pre>
+<p>If the month is too short, <code>plusMonths</code> <a class="link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html#plusMonths%28long%29" target="_blank" rel="noopener noreferrer">gives you its last day<span class="sr-only"> (opens in new tab)</span></a>. And the next month, she’s back on the 31st:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Bag</th><th scope="col">One month after the last bag</th><th scope="col">Counted from the first day</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>January 31</td><td>January 31</td></tr>
+<tr><td>2</td><td>February 28</td><td>February 28</td></tr>
+<tr><td>3</td><td>March 28</td><td>March 31</td></tr>
+<tr><td>4</td><td>April 28</td><td>April 30</td></tr>
+</tbody>
+</table>
+</div>
+<p>Stripe <a class="link" href="https://docs.stripe.com/billing/subscriptions/billing-cycle" target="_blank" rel="noopener noreferrer">counts the same way<span class="sr-only"> (opens in new tab)</span></a>.</p>
+
+<h2 id="one-bag-a-month-and-only-one">One bag a month, and only one</h2>
+<p>Okay, the clock found Sara. Can’t it just take the $18, and then change the date?</p>
+<p>You know what I’m going to ask. What if the server stops between the two? And what if two servers wake up at the same moment, and both of them find Sara?</p>
+<p>The nice thing is that we already solved this. We write it down first, we give it a name, and we save everything together:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">BEGIN</span>;
+
+<span class="hl-k">UPDATE</span> subscriptions
+<span class="hl-k">SET</span> next_bag = 3, next_on = <span class="hl-s">'2027-03-31'</span>
+<span class="hl-k">WHERE</span> id = 12 <span class="hl-k">AND</span> status = <span class="hl-s">'active'</span> <span class="hl-k">AND</span> next_bag = 2;
+
+<span class="hl-c">-- Only if the UPDATE changed a row:</span>
+<span class="hl-k">INSERT</span> <span class="hl-k">INTO</span> orders (customer_id, request_key, cart, total_cents)
+<span class="hl-k">VALUES</span> (42, <span class="hl-s">'sub-12-bag-2'</span>, <span class="hl-s">'{"beans": 1}'</span>, 1800);
+
+<span class="hl-k">INSERT</span> <span class="hl-k">INTO</span> jobs (order_id, job)
+<span class="hl-k">VALUES</span> (1207, <span class="hl-s">'take the money'</span>);
+
+<span class="hl-k">COMMIT</span>;</code></pre>
+<p>The <code>UPDATE</code> moves Sara to bag 3, but only if she’s still waiting for bag 2. If two servers come together, one of them waits for the other, then it sees that bag 2 is gone, and it stops there.</p>
+<p>Then we make the order. In the <a class="link" href="../never-charge-twice/">first article</a>, the phone made a random key for each order. Now there’s no phone, so we make the key ourselves, and this time it’s not random at all. It says exactly what it is: subscription 12, bag 2. If a bug makes us do this twice, we get the same key twice, and the table refuses the second one.</p>
+<p>And the money? It goes in our list of jobs, like packing the beans in the second article. The same small program does it, and the payment gets a name too, like <code>order-1207-try-1</code>. So if something stops in the middle, someone can finish it, and nobody pays twice.</p>
+
+<h2 id="what-if-the-bank-says-no">What if the bank says no?</h2>
+<p>It’s 6 in the morning, and the bank says no. Last time, Sara would see it and try another card. Now she has no idea, so we have to tell her. But what do we tell her? There’s more than one kind of no:</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 400" role="img" aria-label="Three kinds of no, and each one needs its own answer" font-size="13"><defs><marker id="d4b-no-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+<marker id="d4b-yes-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-primary)"/>
+</marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Three kinds of no, and each one needs its own answer</text>
+<rect x="240" y="134" width="504" height="246" rx="8" fill="var(--color-surface-alt)"/>
+<text x="256" y="157" font-size="11.5" fill="var(--color-on-surface-variant)">no, because…</text>
+<g fill="none" stroke="var(--color-outline)" stroke-width="1.25"><path d="M200 143H224"/>
+<path d="M224 143V338"/>
+</g>
+<path d="M224 143V92H452" fill="none" stroke="var(--color-primary)" stroke-width="2" marker-end="url(#d4b-yes-arrow)"/>
+<rect x="24" y="113" width="176" height="60" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="139" font-weight="600" fill="var(--color-on-surface)">The clock asks for</text>
+<text x="40" y="158" font-size="11.5" fill="var(--color-on-surface-variant)">$18 from card_12</text>
+<rect x="452" y="66" width="276" height="52" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="2"/>
+<text x="256" y="83" fill="var(--color-on-surface)">“yes”</text>
+<text x="468" y="88" font-weight="600" fill="var(--color-on-surface)">Pack the beans</text>
+<text x="468" y="107" font-size="11.5" fill="var(--color-on-surface-variant)">bag 2 is on its way</text>
+<path d="M224 194H452" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d4b-no-arrow)"/>
+<rect x="452" y="168" width="276" height="52" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="256" y="185" fill="var(--color-on-surface)">“there’s no money”</text>
+<text x="468" y="190" font-weight="600" fill="var(--color-on-surface)">Tell Sara, and wait a few days</text>
+<text x="468" y="209" font-size="11.5" fill="var(--color-on-surface-variant)">then try again, but not forever</text>
+<path d="M224 266H452" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d4b-no-arrow)"/>
+<rect x="452" y="240" width="276" height="52" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="256" y="257" fill="var(--color-on-surface)">“is it really her?”</text>
+<text x="468" y="262" font-weight="600" fill="var(--color-on-surface)">Send Sara a message</text>
+<text x="468" y="281" font-size="11.5" fill="var(--color-on-surface-variant)">she opens it, and says yes to her bank</text>
+<path d="M224 338H452" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d4b-no-arrow)"/>
+<rect x="452" y="312" width="276" height="52" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="256" y="329" fill="var(--color-on-surface)">“lost or stolen card”</text>
+<text x="468" y="334" font-weight="600" fill="var(--color-on-surface)">Ask her for another card</text>
+<text x="468" y="353" font-size="11.5" fill="var(--color-on-surface-variant)">and don’t try this one again</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What the bank can answer at 6 in the morning, and what we do</figcaption>
+</figure>
+<p>If there’s not enough money today, maybe there will be next week. So wait a few days and try again, with a new name for the new try, like <code>order-1207-try-2</code>. Just don’t do it forever. Stripe <a class="link" href="https://docs.stripe.com/billing/revenue-recovery/smart-retries" target="_blank" rel="noopener noreferrer">tries up to 8 times in two weeks<span class="sr-only"> (opens in new tab)</span></a>, unless you change it.</p>
+<p>And remember the clock from the second article: it closes every order that’s still open after 30 minutes. That’s fine when Sara is paying herself. But here, it has to leave the order alone until the last try.</p>
+<p>Sometimes the bank <a class="link" href="https://docs.stripe.com/payments/save-and-reuse#charge-saved-payment-method" target="_blank" rel="noopener noreferrer">wants to hear from Sara again<span class="sr-only"> (opens in new tab)</span></a>, even if she said yes on the first day. We can’t answer for her, so send her a message that opens the payment.</p>
+<p>And if the card was lost or stolen, don’t try it again. Ask her for another card. But don’t write “this card was stolen” in the message. <a class="link" href="https://docs.stripe.com/declines/codes" target="_blank" rel="noopener noreferrer">Stripe says<span class="sr-only"> (opens in new tab)</span></a> to keep that to yourself, and I can see why. Maybe you’re writing to the thief :)</p>
+<p>An old card isn’t always a problem, by the way. When the bank sends Sara a new one, the payment company can <a class="link" href="https://docs.stripe.com/payments/cards/overview#automatic-card-updates" target="_blank" rel="noopener noreferrer">sometimes update it<span class="sr-only"> (opens in new tab)</span></a> without asking anyone.</p>
+<p>In all of these, don’t pack the beans before the money comes. And if it still doesn’t work after a few tries, don’t delete her subscription. Pause it, so she can come back with another card and continue from the same place.</p>
+<p>And be nice in the message. She was sleeping, so she didn’t do anything wrong. “We couldn’t take the payment for your coffee, and we’ll try again on Thursday. Do you want to use another card?” is enough.</p>
+
+<h2 id="when-she-wants-to-stop">When she wants to stop</h2>
+<p>Put the button where she can see it, next to the date of the next bag and its price. I know, some companies hide it really well. But if Sara can’t find it, she can call her bank and ask for her money back. Then the bank takes it from us, <a class="link" href="https://docs.stripe.com/disputes" target="_blank" rel="noopener noreferrer">and we pay a fee too<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>It also helps to write to her a few days before each payment. Stripe can <a class="link" href="https://docs.stripe.com/billing/revenue-recovery/customer-emails#renewal-reminders" target="_blank" rel="noopener noreferrer">send that email<span class="sr-only"> (opens in new tab)</span></a> for you. This way she can stop before the money goes out, and not after.</p>
+<p>The code for the button is one line:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">UPDATE</span> subscriptions <span class="hl-k">SET</span> status = <span class="hl-s">'stopped'</span> <span class="hl-k">WHERE</span> id = 12 <span class="hl-k">AND</span> customer_id = 42;</code></pre>
+<p>But what if she taps it at 6 in the morning, at the same moment that the clock finds her?</p>
+<p>Go back and look at the clock’s <code>UPDATE</code>. It only works if the status is still <code>active</code>. Both of them want to change the same row, so one of them has to be first. If it’s Sara, the clock finds nothing to do. If it’s the clock, bag 2 is already an order, and it’s the last one.</p>
+<p>Both are fine. Just tell her which one it was: “Done, we won’t take any more money”, or “Done, one last bag is on its way”.</p>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<p>Do you have to wait a month to test this? No. Give the date to your code from outside, so a test can say “today is March 31”. Stripe has <a class="link" href="https://docs.stripe.com/billing/testing" target="_blank" rel="noopener noreferrer">test clocks<span class="sr-only"> (opens in new tab)</span></a> for the same reason. Now be the annoying user again:</p>
+<ol>
+<li>Start on January 31, and go through a whole year. One bag a month, on the right days, and one payment for each.</li>
+<li>Run the clock twice at the same moment. One order.</li>
+<li>Turn the server off for two days. The coffee comes late, but it comes, and only once.</li>
+<li>Pay with <code>4000 0000 0000 0341</code>. It’s <a class="link" href="https://docs.stripe.com/testing" target="_blank" rel="noopener noreferrer">a test card<span class="sr-only"> (opens in new tab)</span></a> that Stripe saves without a problem, and then every payment fails. Sara should get a message, and no beans.</li>
+<li>Do the same with <code>4000 0027 6000 3184</code>. This one asks for Sara every time, so the message should take her to the right place.</li>
+<li>Tap “Stop” at the same moment as the clock. Do it many times, from a script. You should never see a new order after a stop.</li>
+</ol>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, how do we take Sara’s money when she’s not there? She says yes once, and we do exactly that, every month. And when something goes wrong, we tell her.</p>
+<p>If you forget everything else, remember “the usual”. They can make it without asking, because you told them once, and they didn’t change it.</p>
+<p>Now the money is taken, and the coffee left the shop. And Sara opens the app every ten minutes: where’s my coffee? That’s what <a class="link" href="../order-tracking/">the next article</a> is about, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me. I’m still learning, and I’ll be happy to fix it. Thanks for reading, and go check that gym :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/payments/save-and-reuse" target="_blank" rel="noopener noreferrer">Saving a card for later<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/billing/subscriptions/overview" target="_blank" rel="noopener noreferrer">how subscriptions work<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/billing/subscriptions/billing-cycle" target="_blank" rel="noopener noreferrer">billing dates<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/billing/revenue-recovery/smart-retries" target="_blank" rel="noopener noreferrer">trying again after a no<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/declines/codes" target="_blank" rel="noopener noreferrer">what each no means<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/disputes" target="_blank" rel="noopener noreferrer">when a customer asks for the money back<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Google Play: <a class="link" href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener noreferrer">Payments policy<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Java: <a class="link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html#plusMonths%28long%29" target="_blank" rel="noopener noreferrer"><code>LocalDate.plusMonths</code><span class="sr-only"> (opens in new tab)</span></a></li>
+<li>PCI Security Standards Council: <a class="link" href="https://www.pcisecuritystandards.org/faqs/1280/" target="_blank" rel="noopener noreferrer">The three digits, and payments that repeat<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../keys-and-card-data/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Keys and card data</span></a>
+<a class="pager__link pager__link--next" href="../order-tracking/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">Order tracking</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-labelledby="series-title">
+<p class="series__title" id="series-title">In this series</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/" aria-current="page">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

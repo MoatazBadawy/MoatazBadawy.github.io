@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When things break halfway — Moataz Badawy</title>
+<meta name="description" content="A phone dies in the middle of a payment. Who finishes it? Webhooks, a clock on the server, and one place to check what really happened.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/when-things-break-halfway/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/when-things-break-halfway/">
+<meta property="og:title" content="When things break halfway">
+<meta property="og:description" content="A phone dies in the middle of a payment. Who finishes it? Webhooks, a clock on the server, and one place to check what really happened.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "When things break halfway",
+  "description": "A phone dies in the middle of a payment. Who finishes it? Webhooks, a clock on the server, and one place to check what really happened.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/when-things-break-halfway/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments, one question at a time",
+    "url": "https://moatazbadawy.github.io/articles/"
+  },
+  "position": 2
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../">Payments, one question at a time</a> · Part 2 of 6</p>
+<h1 class="article__title">When things break halfway</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 9 min read</p>
+</header>
+
+<div class="prose">
+<p>Has your phone ever died at the worst possible moment? Now imagine that it happens while you’re paying. You just told your bank “yes, it’s me”, and the screen goes black. Did you pay or not? And does anyone know?</p>
+<p>In the <a class="link" href="../never-charge-twice/">last article</a> we gave every order a name: a random key that the app makes and sends with it. If an answer gets lost, the app sends the same key again, and nobody pays twice. If you didn’t read it, that’s all you need for this one. But it only works if the app is still there, and sometimes it isn’t.</p>
+<p>So today we have one question: when something stops in the middle of a payment, who finishes it? It can be the phone that stops, and it can also be our own server, so we’ll talk about both.</p>
+<p>We’ll stay with the same coffee app and the same customer, Sara. The code is Kotlin and a little SQL again, and if you skip it you’ll still get the idea.</p>
+
+<h2 id="saras-battery-dies">Sara’s battery dies</h2>
+<p>Let’s go back to Sara’s order, number 1042: one bag of coffee beans for $18. No train this time. Her battery is at 1%, and she’s sure that it’s enough. I think we’ve all been there :)</p>
+<p>She taps “Pay”. Our server saves the order, and asks the payment company to take the money. But this time her bank wants to be sure that it’s really her, so her phone opens the bank’s app. You’ve probably seen this before. It’s called <a class="link" href="https://docs.stripe.com/payments/3d-secure" target="_blank" rel="noopener noreferrer">3D Secure<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>She says yes, the payment company takes the $18, and her phone turns off.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 520" role="img" aria-label="The $18 is taken, and nobody told us" font-size="13"><defs><marker id="d2a-dies-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="24" y="30" font-size="15" font-weight="600" fill="var(--color-on-surface)">The $18 is taken, and nobody told us</text>
+<g><g><line x1="100" x2="100" y1="88" y2="392" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="24" y="52" width="152" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="100" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara’s phone</text>
+</g>
+<g><g><line x1="286" x2="286" y1="88" y2="416" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="210" y="52" width="152" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="286" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Our server</text>
+</g>
+<g><g><line x1="472" x2="472" y1="88" y2="416" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="396" y="52" width="152" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="472" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+</g>
+<g><g><line x1="658" x2="658" y1="88" y2="416" stroke="var(--color-outline-variant)" stroke-width="1.5"/>
+<rect x="582" y="52" width="152" height="36" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+</g>
+<text x="658" y="75" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara’s bank</text>
+</g>
+<g><path d="M104 126H282" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d2a-dies-arrow)"/>
+<text x="193" y="118" text-anchor="middle" fill="var(--color-on-surface)">Pay $18, key 7f3a</text>
+<g><rect x="203" y="143" width="166" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="203" y="143" width="166" height="26" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.5"/>
+</g>
+<text x="286" y="160" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">order 1042: started</text>
+<path d="M290 196H468" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d2a-dies-arrow)"/>
+<text x="379" y="188" text-anchor="middle" fill="var(--color-on-surface)">Charge $18</text>
+</g>
+<path d="M476 228H654" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d2a-dies-arrow)"/>
+<text x="565" y="220" text-anchor="middle" fill="var(--color-on-surface)">Is it really her?</text>
+<path d="M654 264H104" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d2a-dies-arrow)"/>
+<text x="193" y="256" text-anchor="middle" fill="var(--color-on-surface)">Is it you?</text>
+<path d="M104 300H654" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d2a-dies-arrow)"/>
+<text x="193" y="292" text-anchor="middle" fill="var(--color-on-surface)">Yes, it’s me</text>
+<path d="M654 332H476" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d2a-dies-arrow)"/>
+<text x="565" y="324" text-anchor="middle" fill="var(--color-on-surface)">It’s her</text>
+<g><g><rect x="424" y="349" width="96" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="424" y="349" width="96" height="26" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.5"/>
+</g>
+<text x="472" y="366" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">$18 taken</text>
+</g>
+<g><g><rect x="34" y="379" width="132" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="34" y="379" width="132" height="26" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.5"/>
+</g>
+<text x="100" y="396" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">the battery dies</text>
+</g>
+<rect x="24" y="424" width="710" height="34" rx="8" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="379" y="446" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Now ask each one of them: did Sara pay?</text>
+<g><text x="100" y="488" text-anchor="middle" fill="var(--color-on-surface-variant)">(no answer)</text>
+<g><rect x="238" y="471" width="96" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="238" y="471" width="96" height="26" rx="8" fill="var(--color-error)" fill-opacity="0.12" stroke="var(--color-error)" stroke-width="1.5"/>
+</g>
+<text x="286" y="488" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">not yet</text>
+<rect x="440" y="471" width="64" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="440" y="471" width="64" height="26" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.5"/>
+<text x="472" y="488" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">yes</text>
+<rect x="626" y="471" width="64" height="26" rx="8" fill="var(--color-surface)"/>
+<rect x="626" y="471" width="64" height="26" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.5"/>
+<text x="658" y="488" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">yes</text>
+</g>
+</svg>
+</div>
+<figcaption class="figure__caption">What each one knows when the phone turns off</figcaption>
+</figure>
+<p>Now look at who knows what. The bank knows that she paid, and so does the payment company. Sara thinks so, but she isn’t sure. And us? We’re the ones who should send her the coffee, and we think that she’s still at the bank.</p>
+<p>By the way, it doesn’t have to be the battery. While Sara is in the bank’s app, our app is in the background, and <a class="link" href="https://developer.android.com/guide/components/activities/process-lifecycle" target="_blank" rel="noopener noreferrer">Android can close it<span class="sr-only"> (opens in new tab)</span></a> when it needs the memory. So this can happen with a full battery, and she didn’t do anything wrong.</p>
+
+<h2 id="cant-the-app-just-tell-us">Can’t the app just tell us?</h2>
+<p>I’m sure you thought about this one. Sara comes back from the bank, the app tells the server “she paid”, and the server sends the coffee. You try it on your phone, and it works every time.</p>
+<p>It works because your phone didn’t die. Sara’s did, so her app never came back to tell us anything.</p>
+<p>And there’s something worse. If the server believes the app, it believes anyone who can send the same request. I could open a terminal, send “order 1042 is paid”, and wait for my free coffee. It’s tempting, but no.</p>
+<p>Stripe <a class="link" href="https://docs.stripe.com/payments/payment-intents/verifying-status#webhooks" target="_blank" rel="noopener noreferrer">says it too<span class="sr-only"> (opens in new tab)</span></a>: people can leave right after they pay, so don’t count on their side to start the order.</p>
+
+<h2 id="write-it-down-first">Write it down first</h2>
+<p>Remember the café that writes your name on the cup? There’s another smart thing about it. They write on the cup first, and they make the coffee after that. If the person who’s making it has to leave, someone else picks up the cup and continues. Nobody comes to ask you what you wanted.</p>
+<p>So that’s our rule for today: before you start something that can stop in the middle, write down that you started it. Then whoever comes next can see it, and finish it.</p>
+<p>We already did this in the last article. The app saved the order and its key on the phone before it sent anything, and the server saved order 1042 as <code>started</code> before it asked for any money. So the cup is there, with the name on it. We just need someone to pick it up.</p>
+
+<h2 id="sara-opens-the-app-again">Sara opens the app again</h2>
+<p>Sara gets home, charges her phone, and opens the app. The order she started is still saved on the phone with its key (that’s <code>drafts</code> in the code), so the app knows that something stopped in the middle:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// Runs when the app opens, before Sara sees anything.</span>
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> onAppOpened(): Screen {
+    <span class="hl-k">val</span> draft = drafts.load() ?: <span class="hl-k">return</span> Screen.Shop <span class="hl-c">// nothing was left in the middle</span>
+    <span class="hl-k">val</span> order = <span class="hl-k">try</span> {
+        api.findOrder(draft.key) <span class="hl-c">// we only ask, we don't send the order again</span>
+    } <span class="hl-k">catch</span> (offline: IOException) {
+        <span class="hl-k">return</span> Screen.StillChecking <span class="hl-c">// we don't know, so the key stays</span>
+    }
+    <span class="hl-k">return</span> <span class="hl-k">when</span> (order?.status) {
+        PAID -&gt; Screen.ThankYou(order).also { drafts.clear() }
+        CANCELLED -&gt; Screen.NotPaid.also { drafts.clear() }
+        STARTED -&gt; Screen.StillChecking
+        <span class="hl-k">null</span> -&gt; Screen.YourCart(draft.cart) <span class="hl-c">// the server never got it</span>
+    }
+}</code></pre>
+<p>When the app asks and the order is still <code>started</code>, the server doesn’t just read that from its table. It asks the payment company first, and then it answers. We’ll see that part in a minute.</p>
+<p>The words on the screen matter too. When there’s no answer, it’s easy to write “payment failed”. Then Sara goes and buys her beans somewhere else, and she already paid us. So say what you know, and if you don’t know, say that:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">What the server says</th><th scope="col">What Sara sees</th></tr></thead>
+<tbody>
+<tr><td><code>paid</code></td><td>“Thank you! Your beans are on the way.”</td></tr>
+<tr><td><code>cancelled</code></td><td>“This order was closed, and we didn’t take any money.”</td></tr>
+<tr><td><code>started</code>, or no answer at all</td><td>“We’re still checking. You don’t need to pay again.”</td></tr>
+<tr><td>“I don’t know this order”</td><td>Her cart, with the “Pay” button</td></tr>
+</tbody>
+</table>
+</div>
+<p>If it’s <code>started</code>, maybe she never said yes to the bank, so add a button that takes her back there. It’s the same payment, so it can’t be taken twice. And while this screen is open, ask again every few seconds, so it changes by itself.</p>
+
+<h2 id="and-if-she-doesnt">And if she doesn’t?</h2>
+<p>Okay, but what if Sara doesn’t open the app? Her bank sent her a message, she thinks that everything is fine, and now she’s just waiting for her coffee. So the server needs its own way to find out. It has two.</p>
+<p>The first one is that the payment company calls us. We give it an address on our server, and when something happens to a payment, it sends a message there. This is called a <a class="link" href="https://docs.stripe.com/webhooks" target="_blank" rel="noopener noreferrer">webhook<span class="sr-only"> (opens in new tab)</span></a>. If our server is down, Stripe <a class="link" href="https://docs.stripe.com/webhooks#automatic-retries" target="_blank" rel="noopener noreferrer">keeps trying for up to three days<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>But its docs also tell you to be careful. The same message can come twice, and messages can come in the wrong order. Check the signature too, because anyone can send something to that address. And answer quickly: say “got it” first, and do the work after that.</p>
+<p>The second one is our own clock. Every few minutes, the server looks for orders that are still <code>started</code>, and asks the payment company about each one. It’s boring, I know. But if the webhook breaks one day, or our server says “got it” and then stops, this is what saves you. Just don’t use it alone, because it’s slower, and Stripe limits how often you can ask.</p>
+<p>Now we have three ways to hear the same news: the app, the webhook, and the clock. Do we write the code three times? No, because we don’t take the answer from any of them. They only tell us to look at order 1042 again, and then we ask the payment company ourselves.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 364" role="img" aria-label="Three ways to hear the news, one place to check it" font-size="13"><defs><marker id="d2b-ways-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="24" y="30" font-size="15" font-weight="600" fill="var(--color-on-surface)">Three ways to hear the news, one place to check it</text>
+<g fill="none" stroke="var(--color-outline)" stroke-width="1.25"><path d="M236 92H276V156H314" marker-end="url(#d2b-ways-arrow)"/>
+<path d="M236 172H314" marker-end="url(#d2b-ways-arrow)"/>
+<path d="M236 252H276V188H314" marker-end="url(#d2b-ways-arrow)"/>
+<path d="M384 210V286" marker-end="url(#d2b-ways-arrow)"/>
+<path d="M424 288V212" marker-end="url(#d2b-ways-arrow)"/>
+<path d="M492 172H570" marker-end="url(#d2b-ways-arrow)"/>
+</g>
+<rect x="24" y="66" width="212" height="52" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="130" y="88" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara opens the app</text>
+<text x="130" y="106" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">today, tomorrow, or never</text>
+<rect x="24" y="146" width="212" height="52" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="130" y="168" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">A webhook arrives</text>
+<text x="130" y="186" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">the payment company calls us</text>
+<rect x="24" y="226" width="212" height="52" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="130" y="248" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Our own clock</text>
+<text x="130" y="266" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">every few minutes</text>
+<rect x="316" y="134" width="176" height="76" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="2"/>
+<text x="404" y="168" text-anchor="middle" font-size="15" font-weight="600" fill="var(--color-on-surface)">check(1042)</text>
+<text x="404" y="188" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">look at this order again</text>
+<rect x="316" y="288" width="176" height="52" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="404" y="310" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+<text x="404" y="328" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">the one that really knows</text>
+<text x="376" y="253" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">Did she pay?</text>
+<text x="434" y="253" font-size="11.5" fill="var(--color-on-surface-variant)">Yes</text>
+<rect x="572" y="134" width="164" height="76" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.5"/>
+<text x="654" y="168" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Order 1042</text>
+<text x="654" y="188" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">from started to paid, once</text>
+</svg>
+</div>
+<figcaption class="figure__caption">How the server finds out, with the app or without it</figcaption>
+</figure>
+<p>The code for this is really small:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// The app, the webhook and the clock all end up here.</span>
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> check(orderId: Long) {
+    <span class="hl-k">when</span> (paymentCompany.statusOf(orderId)) {
+        TAKEN -&gt; orders.markPaid(orderId)
+        CANCELLED -&gt; orders.markCancelled(orderId)
+        NOT_YET -&gt; {} <span class="hl-c">// someone will ask again</span>
+    }
+}</code></pre>
+<p>If the message comes twice, we look twice, and the second time nothing changes. If it comes late, we still read what’s true now. And if someone lies to us, we go and check, and we find out.</p>
+<p>Stripe <a class="link" href="https://docs.stripe.com/checkout/fulfillment" target="_blank" rel="noopener noreferrer">describes the same idea<span class="sr-only"> (opens in new tab)</span></a> for its checkout page: one function, called from the webhook and from the page where the customer comes back, and it has to work even if both of them call it at the same moment.</p>
+
+<h2 id="what-if-our-server-stops">What if our server stops?</h2>
+<p>Let’s say that <code>check</code> found the payment, and the order is <code>paid</code>. Now someone has to pack the beans, and send Sara an email. And right there, our server restarts.</p>
+<p>Think about it for a second. The order says <code>paid</code>, so the clock doesn’t look at it anymore. The webhook came and we answered it, so it has no reason to come again. But nobody told the shop. Sara paid for coffee that nobody is going to pack.</p>
+<p>Can we tell the shop first, and save <code>paid</code> after that? Then the server can stop between the two. The next check finds the order still <code>started</code>, tells the shop again, and Sara gets two bags. She’ll be happy, but the shop won’t.</p>
+<p>So let’s use our rule again. When we mark the order as paid, we also write down what’s left to do, and we save both of them together:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> jobs (
+    order_id bigint <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">REFERENCES</span> orders (id),
+    job      text   <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    done_at  timestamptz,
+    <span class="hl-k">PRIMARY</span> <span class="hl-k">KEY</span> (order_id, job)
+);
+
+<span class="hl-k">BEGIN</span>;
+
+<span class="hl-k">UPDATE</span> orders
+<span class="hl-k">SET</span> status = <span class="hl-s">'paid'</span>
+<span class="hl-k">WHERE</span> id = 1042 <span class="hl-k">AND</span> status = <span class="hl-s">'started'</span>;
+
+<span class="hl-c">-- Only if the UPDATE changed a row:</span>
+<span class="hl-k">INSERT</span> <span class="hl-k">INTO</span> jobs (order_id, job)
+<span class="hl-k">VALUES</span> (1042, <span class="hl-s">'pack the beans'</span>),
+       (1042, <span class="hl-s">'email Sara'</span>);
+
+<span class="hl-k">COMMIT</span>;</code></pre>
+<p>Everything between <code>BEGIN</code> and <code>COMMIT</code> is saved together, <a class="link" href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">or not at all<span class="sr-only"> (opens in new tab)</span></a>. So the order is never <code>paid</code> with an empty list.</p>
+<p>Did you notice the second half of the <code>WHERE</code>? It’s small, but we need it. The app and the webhook can come at the same moment, and both of them want to mark the order as paid. The database lets the first one finish, and <a class="link" href="https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED" target="_blank" rel="noopener noreferrer">makes the second one wait<span class="sr-only"> (opens in new tab)</span></a>. Then it looks at the row again, sees that it isn’t <code>started</code> anymore, and changes nothing. So the first one adds the jobs, and the second one has nothing to do.</p>
+<p>Now a small program goes through the list, does every job, and fills in <code>done_at</code>. And what if it stops after it told the shop, and before it wrote that down? It will tell them again. That’s fine, because we already know this trick. The job has a name, “order 1042, pack the beans”, so the shop can see that it already has this one.</p>
+<p>If you want to read more about this list, look for <a class="link" href="https://microservices.io/patterns/data/transactional-outbox.html" target="_blank" rel="noopener noreferrer">transactional outbox<span class="sr-only"> (opens in new tab)</span></a>. The name is scarier than the idea.</p>
+
+<h2 id="how-long-do-we-wait">How long do we wait?</h2>
+<p>Sometimes nothing breaks at all. Sara looks at the bank’s page, thinks about the $18, and changes her mind. But order 1042 stays <code>started</code> forever, and maybe it’s keeping the last bag in the shop.</p>
+<p>So let’s say that we wait 30 minutes, and then we close it. Can’t we just write <code>cancelled</code> in our table? Imagine that Sara says yes one second later. The payment company takes her money, and we already closed the order, so nobody is looking at it anymore.</p>
+<p>That’s why we cancel the payment first, and close the order after that:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// The clock calls this when an order is still open after 30 minutes.</span>
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> giveUp(orderId: Long) {
+    paymentCompany.cancel(orderId) <span class="hl-c">// they say no if she already paid</span>
+    check(orderId) <span class="hl-c">// so we ask what really happened, and save that</span>
+}</code></pre>
+<p>With Stripe, <a class="link" href="https://docs.stripe.com/api/payment_intents/cancel" target="_blank" rel="noopener noreferrer">a cancelled payment can’t take money<span class="sr-only"> (opens in new tab)</span></a> anymore. And if Sara was one second faster than us, the payment company says no, <code>check</code> sees that she paid, and she gets her coffee.</p>
+<p>I can’t promise that every company lets you cancel. If yours doesn’t, the money can come after you closed the order. Don’t leave it there. Give it back, and tell Sara.</p>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<p>You know what comes now. Be the annoying user again:</p>
+<ol>
+<li>Say yes to the bank, and close the app before it comes back. Open it again. It should say thank you.</li>
+<li>Do the same, but don’t open the app. The order should still become <code>paid</code>.</li>
+<li>Send the same webhook five times. One bag, and one email.</li>
+<li>Turn the webhook off. The clock should find the order by itself.</li>
+<li>Stop the server right after it saves <code>paid</code>. When it comes back, the beans should get packed.</li>
+<li>Say yes to the bank at the same moment that the server gives up. Do it many times, from a script. The order and the payment should always agree.</li>
+</ol>
+<p>For number 1 you don’t need a real bank or an empty battery. Stripe has <a class="link" href="https://docs.stripe.com/testing#regulatory-cards" target="_blank" rel="noopener noreferrer">test cards<span class="sr-only"> (opens in new tab)</span></a> that always ask for 3D Secure. And when your app is in the background, <a class="link" href="https://developer.android.com/tools/adb#am" target="_blank" rel="noopener noreferrer"><code>adb shell am kill</code><span class="sr-only"> (opens in new tab)</span></a> with its package name will close it for you.</p>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, did Sara pay? Yes, once. And her coffee is on the way, even if her phone stays off until tomorrow.</p>
+<p>If you forget everything else, remember the cup: write it down before you start. Then it doesn’t matter who stops in the middle, because someone else can finish it.</p>
+<p>There’s one thing we didn’t touch, and that’s Sara’s card. Where does her card number go when she types it, and who’s allowed to see it? That’s what <a class="link" href="../keys-and-card-data/">the next article</a> is about, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me. I’m still learning, and I’ll be happy to fix it. Thanks for reading, and go charge your phone :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/payments/payment-intents/verifying-status" target="_blank" rel="noopener noreferrer">Payment status updates<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/webhooks" target="_blank" rel="noopener noreferrer">webhooks<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/checkout/fulfillment" target="_blank" rel="noopener noreferrer">fulfilling orders<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/api/payment_intents/cancel" target="_blank" rel="noopener noreferrer">cancelling a payment<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/payments/3d-secure" target="_blank" rel="noopener noreferrer">3D Secure<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Android: <a class="link" href="https://developer.android.com/guide/components/activities/process-lifecycle" target="_blank" rel="noopener noreferrer">Processes and app lifecycle<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>PostgreSQL: <a class="link" href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">Transactions<span class="sr-only"> (opens in new tab)</span></a>, and <a class="link" href="https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED" target="_blank" rel="noopener noreferrer">Read Committed<span class="sr-only"> (opens in new tab)</span></a> for two updates at the same moment</li>
+<li>microservices.io: <a class="link" href="https://microservices.io/patterns/data/transactional-outbox.html" target="_blank" rel="noopener noreferrer">Transactional outbox<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../never-charge-twice/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Never charge twice</span></a>
+<a class="pager__link pager__link--next" href="../keys-and-card-data/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">Keys and card data</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-labelledby="series-title">
+<p class="series__title" id="series-title">In this series</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/" aria-current="page">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

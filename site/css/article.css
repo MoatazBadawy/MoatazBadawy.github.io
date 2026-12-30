@@ -1,0 +1,87 @@
+/* Moataz Badawy portfolio · site/css/article.css
+   The writing pages under /articles/. Loaded after main.css, and built on its tokens.
+   The list of articles (.posts) is in main.css, because the home page shows it too. */
+
+/* 1. Tokens that only the articles need */
+:root {
+  --color-error: #B3261E;                                       /* one line in a drawing that doesn't match */
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+  --fs-reading: clamp(1.0625rem, 1.0417rem + 0.0926vw, 1.125rem); /* 17 -> 18 */
+  --measure: 42rem;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-error: #F2B8B5; } }
+:root[data-theme="dark"] { --color-error: #F2B8B5; }
+
+/* 2. Page: the article, with the series beside it on wide screens and after it on small ones */
+.article { padding-block: clamp(2.5rem, 1.5rem + 4.4444vw, 5.5rem) var(--space-section); }
+.article__inner { display: grid; gap: var(--space-16); }
+.article__main { min-width: 0; }
+.article__part { color: var(--color-on-surface-subtle); font-size: var(--fs-sm); }
+.article__title { max-width: 18ch; margin-top: var(--space-4); font-size: var(--fs-2xl); font-weight: 740; line-height: 1.04; letter-spacing: -0.035em; }
+.article__meta { margin-top: var(--space-5); color: var(--color-on-surface-variant); font-size: var(--fs-sm); }
+@media (min-width: 64em) {
+  .article__inner { grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-16); align-items: start; }
+  .article__main { grid-area: 1 / 2; }
+  .series { grid-area: 1 / 1; position: sticky; top: calc(var(--header-h) + var(--space-8)); }
+}
+
+/* 3. Reading text */
+.prose { max-width: var(--measure); margin-top: var(--space-10); font-size: var(--fs-reading); line-height: 1.7; }
+.prose > * + * { margin-top: var(--space-5); }
+.prose > h2 { margin-top: var(--space-16); font-size: var(--fs-xl); letter-spacing: -0.025em; }
+.prose > h3 { margin-top: var(--space-12); font-size: var(--fs-md); letter-spacing: -0.015em; }
+.prose > h2 + *, .prose > h3 + * { margin-top: var(--space-4); }
+.prose ul, .prose ol { display: grid; gap: var(--space-2); padding-left: 1.5rem; }
+.prose li::marker { color: var(--color-on-surface-subtle); font-variant-numeric: tabular-nums; }
+.prose code { padding: 0.1em 0.35em; border-radius: 5px; background: var(--color-surface-alt); font-family: var(--font-mono); font-size: 0.875em; overflow-wrap: anywhere; }
+
+/* 4. Code: scrolls sideways inside its own box; comments step back, keywords take the accent */
+.code {
+  max-width: 100%; padding: var(--space-5); overflow-x: auto; border: var(--hairline); border-radius: var(--radius-md);
+  background: var(--color-surface); line-height: 1.65; tab-size: 4;
+}
+.code code { padding: 0; background: none; font-size: 0.875rem; overflow-wrap: normal; }
+.hl-c { color: var(--color-on-surface-subtle); }
+.hl-k { color: var(--color-primary); }
+.hl-s { color: var(--color-tertiary); }
+
+/* 5. Tables */
+.table-scroll { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--fs-base); line-height: 1.5; }
+.prose th { padding: 0 var(--space-6) var(--space-2) 0; color: var(--color-on-surface-subtle); font-size: var(--fs-sm); font-weight: 600; text-align: left; vertical-align: bottom; }
+.prose td { padding: var(--space-3) var(--space-6) var(--space-3) 0; border-top: var(--hairline); vertical-align: top; }
+.prose th:last-child, .prose td:last-child { padding-right: 0; }
+
+/* 6. Drawings: inline SVG in the page's own colours. Wider than the text where there is room;
+   on a phone they keep a readable size and scroll sideways inside the box. */
+.prose > .figure { margin: var(--space-8) 0; }
+.figure__scroll { overflow-x: auto; border: var(--hairline); border-radius: var(--radius-lg); background: var(--color-surface); }
+.figure svg { display: block; width: 100%; min-width: 42rem; height: auto; font-family: var(--font-sans); }
+.figure__caption { margin-top: var(--space-3); color: var(--color-on-surface-subtle); font-size: var(--fs-sm); }
+/* Code and drawings may be wider than the text, up to the end of the column */
+@media (min-width: 64em) { .prose > .figure, .prose > .code { width: min(50rem, 100vw - 18rem - 2 * var(--gutter)); max-width: none; } }
+
+/* 7. Previous and next, and the series */
+.pager { display: grid; gap: var(--space-4); max-width: var(--measure); margin-top: var(--space-16); padding-top: var(--space-6); border-top: var(--hairline); }
+.pager__link { display: grid; gap: var(--space-1); text-decoration: none; }
+.pager__label { color: var(--color-on-surface-subtle); font-size: var(--fs-sm); }
+.pager__title { font-size: var(--fs-md); font-weight: 650; letter-spacing: -0.015em; }
+.pager__link:hover .pager__title { color: var(--color-primary); text-decoration: underline; }
+@media (min-width: 48em) {
+  .pager { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pager__link--next { grid-column: 2; text-align: right; }
+}
+.series__title { font-size: var(--fs-base); font-weight: 650; letter-spacing: -0.01em; }
+.series__list { display: grid; gap: var(--space-2); margin-top: var(--space-3); color: var(--color-on-surface-variant); font-size: var(--fs-sm); line-height: 1.4; }
+.series__link { text-decoration: none; }
+.series__link:hover { color: var(--color-primary); text-decoration: underline; }
+.series__link[aria-current="page"] { color: var(--color-on-surface); font-weight: 650; }
+
+/* 8. The page that lists them all */
+.writing { display: grid; gap: var(--space-10); }
+.writing__intro { max-width: 46ch; margin-top: var(--space-6); font-size: var(--fs-lg); line-height: 1.45; letter-spacing: -0.01em; }
+
+@media print {
+  .series, .pager { display: none; }
+  .code, .figure { break-inside: avoid; }
+}

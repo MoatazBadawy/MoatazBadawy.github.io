@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The big picture — Moataz Badawy</title>
+<meta name="description" content="Everything behind one “Pay” button on one page: who talks to who, what can go wrong and who catches it, and how to check the money every night.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/the-big-picture/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/the-big-picture/">
+<meta property="og:title" content="The big picture">
+<meta property="og:description" content="Everything behind one “Pay” button on one page: who talks to who, what can go wrong and who catches it, and how to check the money every night.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The big picture",
+  "description": "Everything behind one “Pay” button on one page: who talks to who, what can go wrong and who catches it, and how to check the money every night.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/the-big-picture/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments, one question at a time",
+    "url": "https://moatazbadawy.github.io/articles/"
+  },
+  "position": 6
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../">Payments, one question at a time</a> · Part 6 of 6</p>
+<h1 class="article__title">The big picture</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 5 min read</p>
+</header>
+
+<div class="prose">
+<p>When you buy something in an app, you see one button. You tap “Pay”, and two days later there’s coffee on your table. It looks like one small thing.</p>
+<p>In the last five articles we looked behind that button, one question at a time. Sara’s train went into a tunnel. Her battery died. Her card stayed a secret, her coffee came every month, and then she opened the app ten times to see where it was. Every time, we added one more piece.</p>
+<p>Today I want to put all the pieces on one page, so you can see who talks to who, what happens when something breaks, and how we know that everything is right.</p>
+<p>If this is the first article that you open, that’s fine. It’s a good place to start. Every part has a link to the article that explains it, so go where you want. And there’s almost no code this time.</p>
+
+<h2 id="whos-behind-the-button">Who’s behind the button?</h2>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 532" role="img" aria-label="One button, and everything behind it" font-size="13"><defs><marker id="d6a-map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">One button, and everything behind it</text>
+<text x="24" y="52" font-size="11.5" fill="var(--color-on-surface-variant)">The shaded part is ours. The numbers match the list below.</text>
+<rect x="24" y="176" width="160" height="312" rx="10" fill="var(--color-primary)" fill-opacity="0.1" stroke="var(--color-primary)" stroke-width="1.5"/>
+<rect x="264" y="136" width="232" height="372" rx="10" fill="var(--color-primary)" fill-opacity="0.1" stroke="var(--color-primary)" stroke-width="1.5"/>
+<g fill="none" stroke="var(--color-outline)" stroke-width="1.25"><path d="M104 176V104H576" marker-end="url(#d6a-map-arrow)"/>
+<path d="M184 212H264" marker-end="url(#d6a-map-arrow)"/>
+<path d="M496 152H576" marker-end="url(#d6a-map-arrow)"/>
+<path d="M576 184H496" marker-end="url(#d6a-map-arrow)"/>
+<path d="M496 372H576" marker-end="url(#d6a-map-arrow)"/>
+<path d="M576 452H496" marker-end="url(#d6a-map-arrow)"/>
+<path d="M184 436H264" marker-end="url(#d6a-map-arrow)"/>
+<path d="M264 464H184" stroke-dasharray="4 4" marker-end="url(#d6a-map-arrow)"/>
+<path d="M656 200V232" marker-start="url(#d6a-map-arrow)" marker-end="url(#d6a-map-arrow)"/>
+<path d="M656 400V424" marker-end="url(#d6a-map-arrow)"/>
+<path d="M464 292H480V212H464" marker-end="url(#d6a-map-arrow)"/>
+</g>
+<text x="40" y="204" font-weight="600" fill="var(--color-on-surface)">Sara’s phone</text>
+<text x="40" y="232" font-size="11.5" fill="var(--color-on-surface-variant)">a key for every order,</text>
+<text x="40" y="248" font-size="11.5" fill="var(--color-on-surface-variant)">saved before sending</text>
+<text x="40" y="276" font-size="11.5" fill="var(--color-on-surface-variant)">the publishable key</text>
+<text x="40" y="304" font-size="11.5" fill="var(--color-on-surface-variant)">the last answer, for</text>
+<text x="40" y="320" font-size="11.5" fill="var(--color-on-surface-variant)">when there’s no internet</text>
+<text x="288" y="164" font-weight="600" fill="var(--color-on-surface)">Our server</text>
+<rect x="288" y="184" width="176" height="56" rx="6" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="300" y="208" font-weight="600" fill="var(--color-on-surface)">Orders</text>
+<text x="300" y="226" font-size="11.5" fill="var(--color-on-surface-variant)">a name, a price, a status</text>
+<rect x="288" y="264" width="176" height="56" rx="6" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="300" y="288" font-weight="600" fill="var(--color-on-surface)">The clock</text>
+<text x="300" y="306" font-size="11.5" fill="var(--color-on-surface-variant)">who did we forget?</text>
+<rect x="288" y="344" width="176" height="56" rx="6" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="300" y="368" font-weight="600" fill="var(--color-on-surface)">The list of jobs</text>
+<text x="300" y="386" font-size="11.5" fill="var(--color-on-surface-variant)">pack, email, call Sara</text>
+<rect x="288" y="424" width="176" height="56" rx="6" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="300" y="448" font-weight="600" fill="var(--color-on-surface)">The board</text>
+<text x="300" y="466" font-size="11.5" fill="var(--color-on-surface-variant)">every step, with its time</text>
+<text x="288" y="497" font-size="11.5" fill="var(--color-on-surface-variant)">and the secret key</text>
+<rect x="576" y="88" width="160" height="112" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="592" y="124" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+<text x="592" y="144" font-size="11.5" fill="var(--color-on-surface-variant)">has the card, and</text>
+<text x="592" y="160" font-size="11.5" fill="var(--color-on-surface-variant)">knows who paid</text>
+<rect x="576" y="232" width="160" height="56" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="592" y="256" font-weight="600" fill="var(--color-on-surface)">Sara’s bank</text>
+<text x="592" y="274" font-size="11.5" fill="var(--color-on-surface-variant)">is it really her?</text>
+<rect x="576" y="344" width="160" height="56" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="592" y="368" font-weight="600" fill="var(--color-on-surface)">The shop</text>
+<text x="592" y="386" font-size="11.5" fill="var(--color-on-surface-variant)">packs the beans</text>
+<rect x="576" y="424" width="160" height="56" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="592" y="448" font-weight="600" fill="var(--color-on-surface)">Delivery company</text>
+<text x="592" y="466" font-size="11.5" fill="var(--color-on-surface-variant)">brings them to her door</text>
+<circle cx="340" cy="104" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="340" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">1</text>
+<circle cx="222" cy="212" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="222" y="216" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">2</text>
+<circle cx="534" cy="152" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="534" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">3</text>
+<circle cx="538" cy="184" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="538" y="188" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">4</text>
+<circle cx="534" cy="372" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="534" y="376" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">5</text>
+<circle cx="538" cy="452" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="538" y="456" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">6</text>
+<circle cx="222" cy="436" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="222" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">7</text>
+<circle cx="480" cy="252" r="10" fill="var(--color-surface)" stroke="var(--color-on-surface)" stroke-width="1.25"/>
+<text x="480" y="256" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--color-on-surface)">8</text>
+</svg>
+</div>
+<figcaption class="figure__caption">Everyone who has a part in one bag of coffee</figcaption>
+</figure>
+<p>The shaded part is ours: the app and the server. Everyone else is another company. We can’t make them faster, we can’t fix them when they break, and we can’t stop them from sending us the same thing twice. So a big part of our job is to be ready for that.</p>
+<p>Now follow the numbers. This is one bag of coffee, from the tap to Sara’s door:</p>
+<ol>
+<li>Sara types her card, and the number goes straight to the payment company. They give us a ticket for it, and we never see the number. That’s <a class="link" href="../keys-and-card-data/">Keys and card data</a>.</li>
+<li>The app sends the order to our server, with the ticket and a random key. It saved that key on the phone first, so if Sara taps again, it’s still the same order. That’s <a class="link" href="../never-charge-twice/">Never charge twice</a>.</li>
+<li>The server writes the order down, and then it asks for the $18. Sara’s bank may want to know if it’s really her.</li>
+<li>The news comes back: she paid. The app can tell us, the payment company can call us, or our own clock can find out. All of them end in the same place, and the order becomes <code>paid</code> once. That’s <a class="link" href="../when-things-break-halfway/">When things break halfway</a>.</li>
+<li>The jobs go in a list, and the shop packs the beans.</li>
+<li>The delivery company tells us where the bag is, and we write it on the board.</li>
+<li>Sara looks at the board, and sometimes we call her to look. That’s <a class="link" href="../order-tracking/">Order tracking</a>.</li>
+<li>Next month our clock starts a new order, and everything goes on from number 3 while Sara is asleep. That’s <a class="link" href="../subscriptions/">Subscriptions</a>.</li>
+</ol>
+
+<h2 id="what-can-go-wrong-and-who-catches-it">What can go wrong, and who catches it?</h2>
+<p>In the drawing, everything works. In real life, this is the part that I’d print and put on the wall:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">What goes wrong</th><th scope="col">Who catches it</th></tr></thead>
+<tbody>
+<tr><td>Sara taps twice, or the phone sends the order again</td><td><a class="link" href="../never-charge-twice/">The key</a> that the app saved first</td></tr>
+<tr><td>Two requests come at the same moment</td><td>The database. It takes the first one, and refuses the second</td></tr>
+<tr><td>Her phone dies while she’s at the bank</td><td><a class="link" href="../when-things-break-halfway/">The webhook</a>, and our clock if the webhook doesn’t come</td></tr>
+<tr><td>Our server stops right after she paid</td><td>The list of jobs. Someone continues from there</td></tr>
+<tr><td>Someone steals our database</td><td>There’s <a class="link" href="../keys-and-card-data/">no card number</a> in it</td></tr>
+<tr><td>Someone opens our app and looks for keys</td><td>They find the publishable one, and it isn’t a secret</td></tr>
+<tr><td>The bank says no at 6 in the morning</td><td><a class="link" href="../subscriptions/">We tell Sara</a>, and we try again in a few days</td></tr>
+<tr><td>“On its way” comes after “delivered”</td><td><a class="link" href="../order-tracking/">The board</a>. It never goes back</td></tr>
+<tr><td>Nobody says anything for two days</td><td>Our clock, and a person in the shop</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="the-same-four-ideas">The same four ideas</h2>
+<p>Did you notice that we did the same things again and again?</p>
+<p>We gave everything a name: the order, every payment, even next month’s bag. So we can always ask “did this already happen?”, and get an answer.</p>
+<p>We wrote it down before we did it. When something stops in the middle, the next one reads what was written, and continues.</p>
+<p>We didn’t believe the messenger. The app, the webhook and the notification can all be late, or wrong, or missing. So they only tell us to look, and then we ask the one who really knows.</p>
+<p>And we didn’t take what we don’t need. There’s no card number on our server, and there’s no secret key in the app.</p>
+<p>None of this is only for coffee. If you build something that sends messages, or uploads photos, or books a table, you’ll meet the same problems, and you can use the same ideas.</p>
+
+<h2 id="count-the-drawer">Count the drawer</h2>
+<p>There’s one question that we never asked: how do we know that all of this works?</p>
+<p>In the café, someone opens the drawer at the end of the day and counts the money. Then they compare it with the receipts. Everyone makes mistakes, and it’s much easier to find one tonight than next month.</p>
+<p>We can do the same. We have a list of orders that say <code>paid</code>, and the payment company has a list of payments. Every night, we put them next to each other:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// The name of each payment, and how many cents it was. An empty answer is a good day.</span>
+<span class="hl-k">fun</span> countTheDrawer(ours: Map&lt;String, Int&gt;, theirs: Map&lt;String, Int&gt;): Set&lt;String&gt; =
+    (ours.keys + theirs.keys).filter { ours[it] != theirs[it] }.toSet()</code></pre>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 288" role="img" aria-label="Two lists, and one line that doesn’t match" font-size="13"><text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Two lists, and one line that doesn’t match</text>
+<text x="24" y="74" fill="var(--color-on-surface-variant)">Our orders that say “paid”</text>
+<text x="424" y="74" fill="var(--color-on-surface-variant)">The payment company’s list</text>
+<rect x="24" y="92" width="312" height="40" rx="6" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="424" y="92" width="312" height="40" rx="6" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="116" fill="var(--color-on-surface)">order-1207-try-1</text>
+<text x="320" y="116" text-anchor="end" fill="var(--color-on-surface)">$18</text>
+<text x="380" y="117" text-anchor="middle" font-size="15" fill="var(--color-on-surface-variant)">=</text>
+<text x="440" y="116" fill="var(--color-on-surface)">order-1207-try-1</text>
+<text x="720" y="116" text-anchor="end" fill="var(--color-on-surface)">$18</text>
+<rect x="24" y="144" width="312" height="40" rx="6" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="424" y="144" width="312" height="40" rx="6" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="168" fill="var(--color-on-surface)">order-1208-try-1</text>
+<text x="320" y="168" text-anchor="end" fill="var(--color-on-surface)">$36</text>
+<text x="380" y="169" text-anchor="middle" font-size="15" fill="var(--color-on-surface-variant)">=</text>
+<text x="440" y="168" fill="var(--color-on-surface)">order-1208-try-1</text>
+<text x="720" y="168" text-anchor="end" fill="var(--color-on-surface)">$36</text>
+<rect x="24" y="196" width="312" height="40" rx="6" fill="none" stroke="var(--color-error)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="424" y="196" width="312" height="40" rx="6" fill="var(--color-error)" fill-opacity="0.08" stroke="var(--color-error)" stroke-width="1.5"/>
+<text x="40" y="220" fill="var(--color-on-surface-variant)">nothing here</text>
+<text x="380" y="221" text-anchor="middle" font-size="15" font-weight="600" fill="var(--color-error)">≠</text>
+<text x="440" y="220" font-weight="600" fill="var(--color-on-surface)">order-1209-try-1</text>
+<text x="720" y="220" text-anchor="end" font-weight="600" fill="var(--color-on-surface)">$18</text>
+<text x="424" y="262" font-size="11.5" fill="var(--color-on-surface-variant)">Someone paid us, and we don’t know it</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What we have, next to what they have</figcaption>
+</figure>
+<p>This only works because every payment has a name, and both sides know it. So send the name with the payment. Stripe has <a class="link" href="https://docs.stripe.com/metadata" target="_blank" rel="noopener noreferrer">a place for it<span class="sr-only"> (opens in new tab)</span></a>, and it comes back in <a class="link" href="https://docs.stripe.com/reports/balance" target="_blank" rel="noopener noreferrer">their report<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>If a name is only on their list, someone paid us and we don’t know it. If it’s only on our list, we sent coffee for free. And if the numbers are different, look at the price. Most nights you’ll find nothing, and that’s a nice thing to read before you sleep.</p>
+<p>Just count yesterday, and not today. At midnight some payments are still on their way, and you don’t want to wake up for nothing.</p>
+
+<h2 id="if-you-start-tomorrow">If you start tomorrow</h2>
+<p>You don’t need all of this on the first day. I’d build it in this order:</p>
+<ol>
+<li>The order with its key, and a table that refuses the second one. It’s small, and it’s much harder to add after people paid twice.</li>
+<li>The payment, with the payment company’s own form and its webhook.</li>
+<li>The clock, and the list of jobs.</li>
+<li>The drawer, before the first real customer.</li>
+<li>The board, and the calls.</li>
+<li>Subscriptions, when people start to ask for them.</li>
+</ol>
+<p>And before each step, look at what your payment company already does for you. The best code is the code that someone else has to fix at night :)</p>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So that’s everything behind one button. And when it works, Sara doesn’t see any of it. She taps, and she gets her coffee. I think that’s the best part.</p>
+<p>There’s a lot that we didn’t talk about, like refunds, taxes, other currencies, and people who try to cheat. I’m still learning these, and maybe I’ll write about them one day, inshallah.</p>
+<p>If you found a mistake in any of the articles, or you know a better way, please tell me, and I’ll be happy to fix it. Thanks for reading all of this. And if you build a coffee app one day, I want the first bag.</p>
+
+<h3 id="all-the-articles">All the articles</h3>
+<ol>
+<li><a class="link" href="../never-charge-twice/">Never charge twice</a>: Sara taps “Pay” two times</li>
+<li><a class="link" href="../when-things-break-halfway/">When things break halfway</a>: her phone dies in the middle</li>
+<li><a class="link" href="../keys-and-card-data/">Keys and card data</a>: where her card number goes</li>
+<li><a class="link" href="../subscriptions/">Subscriptions</a>: a bag every month, while she’s asleep</li>
+<li><a class="link" href="../order-tracking/">Order tracking</a>: where’s my coffee?</li>
+</ol>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../order-tracking/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Order tracking</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-labelledby="series-title">
+<p class="series__title" id="series-title">In this series</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/" aria-current="page">The big picture</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

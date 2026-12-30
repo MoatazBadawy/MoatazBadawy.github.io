@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order tracking — Moataz Badawy</title>
+<meta name="description" content="Where’s my coffee? An order that never goes back a step, an app that asks only while it’s open, and notifications that only say “look”.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/order-tracking/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/order-tracking/">
+<meta property="og:title" content="Order tracking">
+<meta property="og:description" content="Where’s my coffee? An order that never goes back a step, an app that asks only while it’s open, and notifications that only say “look”.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Order tracking",
+  "description": "Where’s my coffee? An order that never goes back a step, an app that asks only while it’s open, and notifications that only say “look”.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/order-tracking/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments, one question at a time",
+    "url": "https://moatazbadawy.github.io/articles/"
+  },
+  "position": 5
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../">Payments, one question at a time</a> · Part 5 of 6</p>
+<h1 class="article__title">Order tracking</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 7 min read</p>
+</header>
+
+<div class="prose">
+<p>Have you ever ordered something, and then opened the app ten times on the same day? You know that nothing changed since the last time, and you still look. I think we all do it.</p>
+<p>That’s what Sara is doing now. Her payment went through, order 1207 is <code>paid</code>, and her coffee is somewhere between our shop and her door. If you didn’t read the other articles, that’s all you need to know. They were about her money. This one is about her coffee.</p>
+<p>So today’s question is the one that every shop hears all day: where’s my coffee?</p>
+<p>The code is Kotlin again, with a little SQL, and if you skip it you’ll still get the idea.</p>
+
+<h2 id="the-board-on-the-wall">The board on the wall</h2>
+<p>You know those cafés with a board on the wall that shows your number? It says “preparing”, and after a few minutes it says “ready”. And when it’s ready, someone also calls your number.</p>
+<p>Now imagine that you have your headphones on, and you don’t hear the call. That’s okay, because the board is still right, and you can look at it any time. But what if there’s no board? Then you have to listen all the time, and if you miss the call, your coffee gets cold.</p>
+<p>So the café uses both, and each one has its own job. The board tells the truth. The call only tells you to look at it.</p>
+<p>That’s all we need for Sara. Our board is her order on the server, and our call is a notification on her phone.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 344" role="img" aria-label="Everyone writes on one board, and Sara reads it there" font-size="13"><defs><marker id="d5a-board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+<marker id="d5a-look-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-primary)"/>
+</marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Everyone writes on one board, and Sara reads it there</text>
+<rect x="24" y="84" width="184" height="56" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M208 112H280" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d5a-board-arrow)"/>
+<text x="40" y="108" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+<text x="40" y="127" font-size="11.5" fill="var(--color-on-surface-variant)">she paid</text>
+<rect x="24" y="168" width="184" height="56" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M208 196H280" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d5a-board-arrow)"/>
+<text x="40" y="192" font-weight="600" fill="var(--color-on-surface)">The shop</text>
+<text x="40" y="211" font-size="11.5" fill="var(--color-on-surface-variant)">the bag is packed</text>
+<rect x="24" y="252" width="184" height="56" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M208 280H280" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d5a-board-arrow)"/>
+<text x="40" y="276" font-weight="600" fill="var(--color-on-surface)">Delivery company</text>
+<text x="40" y="295" font-size="11.5" fill="var(--color-on-surface-variant)">the driver has it</text>
+<rect x="280" y="72" width="216" height="248" rx="12" fill="var(--color-primary)" fill-opacity="0.08" stroke="var(--color-primary)" stroke-width="2"/>
+<text x="300" y="104" font-size="15" font-weight="600" fill="var(--color-on-surface)">Order 1207</text>
+<text x="300" y="123" font-size="11.5" fill="var(--color-on-surface-variant)">the board, on our server</text>
+<line x1="296" x2="480" y1="140" y2="140" stroke="var(--color-outline-variant)"/>
+<circle cx="304" cy="168" r="5" fill="var(--color-primary)"/>
+<text x="322" y="172" fill="var(--color-on-surface)">paid</text>
+<text x="476" y="172" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">Sunday, 6:00</text>
+<circle cx="304" cy="206" r="5" fill="var(--color-primary)"/>
+<text x="322" y="210" fill="var(--color-on-surface)">packed</text>
+<text x="476" y="210" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">Sunday, 9:10</text>
+<circle cx="304" cy="244" r="5" fill="var(--color-primary)"/>
+<text x="322" y="248" font-weight="600" fill="var(--color-on-surface)">on its way</text>
+<text x="476" y="248" text-anchor="end" font-size="11.5" fill="var(--color-on-surface-variant)">Monday, 2:05</text>
+<circle cx="304" cy="282" r="4.5" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="322" y="286" fill="var(--color-on-surface-variant)">delivered</text>
+<rect x="576" y="164" width="160" height="64" rx="8" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="656" y="200" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara’s phone</text>
+<path d="M576 182H496" fill="none" stroke="var(--color-primary)" stroke-width="2" marker-end="url(#d5a-look-arrow)"/>
+<path d="M496 210H576" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#d5a-board-arrow)"/>
+<text x="656" y="132" text-anchor="middle" fill="var(--color-on-surface)">she looks</text>
+<text x="656" y="150" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">every minute, while it’s open</text>
+<text x="656" y="252" text-anchor="middle" fill="var(--color-on-surface)">the call</text>
+<text x="656" y="270" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">it only says “look”</text>
+</svg>
+</div>
+<figcaption class="figure__caption">Who writes on the board, and how Sara hears about it</figcaption>
+</figure>
+
+<h2 id="what-goes-on-the-board">What goes on the board?</h2>
+<p>Our coffee needs four steps: paid, packed, on its way, and delivered.</p>
+<p>But the delivery company doesn’t use our words. It has its own, and it has a lot of them. EasyPost, for example, <a class="link" href="https://docs.easypost.com/docs/trackers" target="_blank" rel="noopener noreferrer">has 28<span class="sr-only"> (opens in new tab)</span></a>, like <code>departed_origin_facility</code> and <code>arrived_at_facility</code>. Sara doesn’t know what a facility is, and she doesn’t want to know. She wants her coffee.</p>
+<p>So we translate their words in one place:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">enum</span> <span class="hl-k">class</span> Step { PAID, PACKED, ON_ITS_WAY, DELIVERED }
+
+<span class="hl-c">// Their words go in, and our words come out.</span>
+<span class="hl-k">fun</span> translate(theirs: String): Step? = <span class="hl-k">when</span> (theirs) {
+    <span class="hl-s">"departed_origin_facility"</span>, <span class="hl-s">"arrived_at_facility"</span>, <span class="hl-s">"out_for_delivery"</span> -&gt; Step.ON_ITS_WAY
+    <span class="hl-s">"delivered"</span> -&gt; Step.DELIVERED
+    <span class="hl-k">else</span> -&gt; <span class="hl-k">null</span> <span class="hl-c">// not a word that Sara needs, so the board stays as it is</span>
+}</code></pre>
+<p>Look at the <code>else</code>. One day they’ll send a word that we never saw before. If our code crashes there, Sara’s order stops moving because of one word. So leave the board as it is, write the new word in the log, and look at it in the morning.</p>
+<p>Then we save each step with its time. We could keep one field and change it from “packed” to “on its way”, but Sara will ask when that happened, and we won’t know. So every step gets its own row:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">CREATE</span> <span class="hl-k">TABLE</span> order_steps (
+    order_id    bigint      <span class="hl-k">NOT</span> <span class="hl-k">NULL</span> <span class="hl-k">REFERENCES</span> orders (id),
+    step        text        <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    happened_at timestamptz <span class="hl-k">NOT</span> <span class="hl-k">NULL</span>,
+    <span class="hl-k">PRIMARY</span> <span class="hl-k">KEY</span> (order_id, step)
+);
+
+<span class="hl-k">INSERT</span> <span class="hl-k">INTO</span> order_steps (order_id, step, happened_at)
+<span class="hl-k">VALUES</span> (1207, <span class="hl-s">'ON_ITS_WAY'</span>, <span class="hl-s">'2027-03-01 14:05+00'</span>)
+<span class="hl-k">ON</span> <span class="hl-k">CONFLICT</span> (order_id, step) <span class="hl-k">DO</span> <span class="hl-k">NOTHING</span>;</code></pre>
+<p>If you read the <a class="link" href="../never-charge-twice/">first article</a>, you know this trick. The same news can come twice, and there’s still one row.</p>
+
+<h2 id="what-if-the-news-comes-late">What if the news comes late?</h2>
+<p>The driver gives Sara her coffee at 4:30 and taps “delivered”. We hear about it one minute later. But “on its way”, from 2 o’clock, was stuck in a phone without internet, and it only reaches us at 4:40.</p>
+<p>If the board shows the last thing that we heard, it goes from “delivered” back to “on its way”. Sara is drinking her coffee, and our app says that it’s coming.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 332" role="img" aria-label="The news came in the wrong order, and the board didn’t go back" font-size="13"><defs><marker id="d5b-time-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">The news came in the wrong order, and the board didn’t go back</text>
+<g fill="none" stroke="var(--color-outline)" stroke-width="1.25"><path d="M168 108H736" marker-end="url(#d5b-time-arrow)"/>
+<path d="M168 196H736" marker-end="url(#d5b-time-arrow)"/>
+</g>
+<path d="M240 108L652 196" fill="none" stroke="var(--color-outline)" stroke-width="1.25" stroke-dasharray="4 4"/>
+<circle cx="240" cy="108" r="6" fill="var(--color-outline)"/>
+<circle cx="652" cy="196" r="6" fill="var(--color-outline)"/>
+<path d="M440 108L520 196" fill="none" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M520 196V256" fill="none" stroke="var(--color-primary)" stroke-width="1.5"/>
+<circle cx="440" cy="108" r="6" fill="var(--color-primary)"/>
+<circle cx="520" cy="196" r="6" fill="var(--color-primary)"/>
+<text x="24" y="112" font-weight="600" fill="var(--color-on-surface)">What happened</text>
+<text x="24" y="200" font-weight="600" fill="var(--color-on-surface)">What we heard</text>
+<text x="24" y="278" font-weight="600" fill="var(--color-on-surface)">The board</text>
+<text x="240" y="76" text-anchor="middle" fill="var(--color-on-surface)">on its way</text>
+<text x="240" y="93" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">2:05</text>
+<text x="440" y="76" text-anchor="middle" fill="var(--color-on-surface)">delivered</text>
+<text x="440" y="93" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">4:30</text>
+<text x="534" y="216" fill="var(--color-on-surface)">delivered</text>
+<text x="534" y="232" font-size="11.5" fill="var(--color-on-surface-variant)">4:31</text>
+<text x="666" y="216" fill="var(--color-on-surface)">on its way</text>
+<text x="666" y="232" font-size="11.5" fill="var(--color-on-surface-variant)">4:40</text>
+<rect x="168" y="256" width="352" height="36" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="520" y="256" width="216" height="36" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="2"/>
+<text x="344" y="278" text-anchor="middle" fill="var(--color-on-surface)">packed</text>
+<text x="628" y="278" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">delivered, and it stays</text>
+<text x="168" y="314" font-size="11.5" fill="var(--color-on-surface-variant)">Time goes from left to right, not to scale</text>
+</svg>
+</div>
+<figcaption class="figure__caption">“On its way” reaches us after “delivered”</figcaption>
+</figure>
+<p>This isn’t a strange case. Stripe <a class="link" href="https://docs.stripe.com/webhooks#event-ordering" target="_blank" rel="noopener noreferrer">says the same<span class="sr-only"> (opens in new tab)</span></a> about its own messages: they can come in the wrong order. So the board gets one rule. It never goes back:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// The furthest step, and not the last one that we heard.</span>
+<span class="hl-k">fun</span> board(steps: Set&lt;Step&gt;): Step = steps.max()</code></pre>
+<p>Kotlin <a class="link" href="https://kotlinlang.org/docs/enum-classes.html" target="_blank" rel="noopener noreferrer">compares enums<span class="sr-only"> (opens in new tab)</span></a> by the order that you wrote them in, so “delivered” always wins over “on its way”. And the late news isn’t lost. It gets its own row, with the time when it really happened, so Sara still sees everything in the right order.</p>
+
+<h2 id="how-does-the-app-look-at-it">How does the app look at it?</h2>
+<p>Sara opens her order, and the app asks our server. That’s easy. But what if she leaves it open and waits? Then the app should ask again from time to time:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// Asks now, and then every minute, until the coffee is there.</span>
+<span class="hl-k">fun</span> watch(orderId: Long): Flow&lt;Order&gt; = flow {
+    <span class="hl-k">while</span> (<span class="hl-k">true</span>) {
+        <span class="hl-k">val</span> order = <span class="hl-k">try</span> {
+            api.findOrder(orderId)
+        } <span class="hl-k">catch</span> (offline: IOException) {
+            <span class="hl-k">null</span> <span class="hl-c">// no internet, so the screen keeps what it has</span>
+        }
+        <span class="hl-k">if</span> (order != <span class="hl-k">null</span>) emit(order)
+        <span class="hl-k">if</span> (order?.step == Step.DELIVERED) <span class="hl-k">return</span>@flow
+        delay(1.minutes)
+    }
+}</code></pre>
+<p>Why every minute? Because a bag of coffee changes four times in two days, so even that is a lot. If 10,000 people leave the app open, and we ask every second, that’s 10,000 requests every second, and almost all of them hear “nothing new”. Every minute, it’s about 170.</p>
+<p>And when Sara goes to another app, stop asking. In Compose, <a class="link" href="https://developer.android.com/develop/ui/compose/state#use-other-types-of-state-in-jetpack-compose" target="_blank" rel="noopener noreferrer"><code>collectAsStateWithLifecycle</code><span class="sr-only"> (opens in new tab)</span></a> does this for you. When she comes back, the app asks right away.</p>
+<p>Can’t we keep a line open between the app and the server, like a chat does? We can, and I’d do it for a taxi that moves on a map. For a bag of coffee, it’s a lot of work for four messages.</p>
+<p>And if there’s no internet, don’t show her an empty page with an error. Save the last answer on the phone, show it, and say how old it is: “On its way. Last checked at 2:15.” This way it works even in a tunnel.</p>
+
+<h2 id="and-the-call">And the call?</h2>
+<p>Now Sara closes the app and goes to work. When something changes, our server sends a notification to her phone: “Your coffee is on its way.”</p>
+<p>It’s tempting to use only this, and to forget about the board. But remember the headphones. Since Android 13, notifications are <a class="link" href="https://developer.android.com/develop/ui/compose/notifications/notification-permission" target="_blank" rel="noopener noreferrer">off until Sara says yes<span class="sr-only"> (opens in new tab)</span></a>. And if her phone is off, Firebase <a class="link" href="https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan" target="_blank" rel="noopener noreferrer">keeps the message for up to four weeks<span class="sr-only"> (opens in new tab)</span></a>. Imagine that she comes back from a long trip, turns on her phone, and it says that her coffee is on its way. She drank it before the trip.</p>
+<p>So don’t build anything on it. The notification only says “look”. When she taps it, the app opens her order and asks the server, like it always does. And give the message a short life, because nobody needs “on its way” two days later.</p>
+<p>And don’t call her for everything. “On its way” and “delivered” are worth it, and “packed” isn’t. If you call her too much, she’ll turn it off, and then she’ll miss the one that she was waiting for.</p>
+<p>One nice thing: Android 16 has <a class="link" href="https://developer.android.com/develop/ui/compose/notifications/progress-centric" target="_blank" rel="noopener noreferrer">a notification with a progress bar<span class="sr-only"> (opens in new tab)</span></a>, made for things like deliveries. It can even stay at the top of the phone, but Google says to keep that for <a class="link" href="https://developer.android.com/develop/ui/views/notifications/live-update" target="_blank" rel="noopener noreferrer">something that’s happening right now<span class="sr-only"> (opens in new tab)</span></a>, like food that’s on its way to you. Our coffee needs two days, so it can wait until the driver is close.</p>
+<p>And where do we send it from? You already know. It’s one more job in the list from the <a class="link" href="../when-things-break-halfway/">second article</a>, so if our server stops, someone still calls Sara.</p>
+
+<h2 id="what-if-nobody-says-anything">What if nobody says anything?</h2>
+<p>This is the one that I’d worry about, because nothing breaks. The board says “on its way” since Monday, and today is Thursday. There’s no error and no crash. It’s just quiet.</p>
+<p>So our clock gets one last question, every morning: which orders didn’t move for two days? It tells someone in the shop, and that person calls the delivery company. And we write to Sara before she writes to us: “Your coffee is late. We’re asking them where it is, and we’ll tell you tomorrow.”</p>
+<p>And not every order ends with “delivered”. Maybe the address was wrong, or the bag got lost. Then the shop sends a new bag, or gives her the money back. Whatever you choose, don’t leave her on “on its way” forever.</p>
+
+<h2 id="now-try-to-break-it">Now try to break it</h2>
+<p>For the last time, be the annoying user. And be an annoying delivery company too:</p>
+<ol>
+<li>Send “delivered” first, and then “on its way”. The board should stay on “delivered”, and both times should be right.</li>
+<li>Send the same news five times. One row, and one notification.</li>
+<li>Send a word that doesn’t exist, like <code>lost_in_space</code>. Nothing changes, and nothing crashes.</li>
+<li>Open the order, and turn on airplane mode. The last step should still be there, with its time.</li>
+<li>Leave the order open, and go to another app. The requests should stop.</li>
+<li>Turn notifications off. Sara should still find everything in the app.</li>
+<li>Send no news for two days. Someone in the shop should hear about it.</li>
+</ol>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, where’s Sara’s coffee? In her cup.</p>
+<p>If you forget everything else, remember the board and the call. The board tells the truth, and the call only says “look”.</p>
+<p>And that was our last question. We followed one bag of coffee from the first tap to Sara’s door. She paid once, even when her train was in a tunnel. Her phone died in the middle, and someone else finished the order. We never saw her card. And the next month, it all happened again while she was asleep.</p>
+<p>Next time, I want to put all of this in <a class="link" href="../the-big-picture/">one picture</a>, so you can see how the pieces fit together, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me. I’m still learning, and I’ll be happy to fix it. Thanks for reading, and enjoy your coffee :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Android: <a class="link" href="https://developer.android.com/develop/ui/compose/notifications/notification-permission" target="_blank" rel="noopener noreferrer">Asking to send notifications<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://developer.android.com/develop/ui/compose/notifications/progress-centric" target="_blank" rel="noopener noreferrer">progress notifications<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://developer.android.com/develop/ui/views/notifications/live-update" target="_blank" rel="noopener noreferrer">when to use a live update<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://developer.android.com/develop/ui/compose/state" target="_blank" rel="noopener noreferrer">state in Compose<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Firebase: <a class="link" href="https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan" target="_blank" rel="noopener noreferrer">How long a message lives<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Kotlin: <a class="link" href="https://kotlinlang.org/docs/enum-classes.html" target="_blank" rel="noopener noreferrer">Enum classes<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>EasyPost: <a class="link" href="https://docs.easypost.com/docs/trackers" target="_blank" rel="noopener noreferrer">Trackers<span class="sr-only"> (opens in new tab)</span></a>, if you want to see all 28 words</li>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/webhooks#event-ordering" target="_blank" rel="noopener noreferrer">Messages in the wrong order<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../subscriptions/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">Subscriptions</span></a>
+<a class="pager__link pager__link--next" href="../the-big-picture/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">The big picture</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-labelledby="series-title">
+<p class="series__title" id="series-title">In this series</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/" aria-current="page">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

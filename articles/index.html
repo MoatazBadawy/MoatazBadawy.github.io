@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments, one question at a time — Moataz Badawy</title>
+<meta name="description" content="Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../site/css/main.css">
+<link rel="stylesheet" href="../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../site/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/">
+<meta property="og:title" content="Payments, one question at a time">
+<meta property="og:description" content="Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWorkSeries",
+  "name": "Payments, one question at a time",
+  "description": "Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.",
+  "url": "https://moatazbadawy.github.io/articles/",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "hasPart": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Never charge twice",
+      "position": 1,
+      "url": "https://moatazbadawy.github.io/articles/never-charge-twice/"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "When things break halfway",
+      "position": 2,
+      "url": "https://moatazbadawy.github.io/articles/when-things-break-halfway/"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Keys and card data",
+      "position": 3,
+      "url": "https://moatazbadawy.github.io/articles/keys-and-card-data/"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Subscriptions",
+      "position": 4,
+      "url": "https://moatazbadawy.github.io/articles/subscriptions/"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Order tracking",
+      "position": 5,
+      "url": "https://moatazbadawy.github.io/articles/order-tracking/"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "The big picture",
+      "position": 6,
+      "url": "https://moatazbadawy.github.io/articles/the-big-picture/"
+    }
+  ]
+}
+</script>
+<script defer src="../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../#about">About</a></li>
+        <li><a class="site-nav__link" href="../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="article" aria-labelledby="series-name">
+<div class="container writing">
+<header class="article__head">
+<p class="article__part">Writing</p>
+<h1 class="article__title" id="series-name">Payments, one question at a time</h1>
+<p class="writing__intro">Six short articles about what happens after you tap “Pay”. They all follow the same bag of coffee, from the first tap to the door, and each one answers one question.</p>
+</header>
+<ol class="posts">
+  <li class="post">
+    <h2 class="post__title"><a class="post__link" href="never-charge-twice/">Never charge twice</a></h2>
+    <p class="post__question">Sara taps “Pay” two times. How do we take her money once?</p>
+    <p class="post__time">8 min</p>
+  </li>
+  <li class="post">
+    <h2 class="post__title"><a class="post__link" href="when-things-break-halfway/">When things break halfway</a></h2>
+    <p class="post__question">Her phone dies in the middle of the payment. Who finishes it?</p>
+    <p class="post__time">9 min</p>
+  </li>
+  <li class="post">
+    <h2 class="post__title"><a class="post__link" href="keys-and-card-data/">Keys and card data</a></h2>
+    <p class="post__question">Where does her card number go, and who’s allowed to see it?</p>
+    <p class="post__time">9 min</p>
+  </li>
+  <li class="post">
+    <h2 class="post__title"><a class="post__link" href="subscriptions/">Subscriptions</a></h2>
+    <p class="post__question">How do we take her money every month, when she’s asleep?</p>
+    <p class="post__time">9 min</p>
+  </li>
+  <li class="post">
+    <h2 class="post__title"><a class="post__link" href="order-tracking/">Order tracking</a></h2>
+    <p class="post__question">The money is taken. So where’s my coffee?</p>
+    <p class="post__time">7 min</p>
+  </li>
+  <li class="post">
+    <h2 class="post__title"><a class="post__link" href="the-big-picture/">The big picture</a></h2>
+    <p class="post__question">How do all the pieces fit together, and how do we know that it works?</p>
+    <p class="post__time">5 min</p>
+  </li>
+</ol>
+</div>
+</section>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>

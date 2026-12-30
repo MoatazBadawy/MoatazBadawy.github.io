@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keys and card data — Moataz Badawy</title>
+<meta name="description" content="Where a card number goes when you type it into an app, and who can see it: tokens, two kinds of keys, and the places where a card leaks by accident.">
+<script>
+  /* Same as in index.html: switches on the JS-only UI, and applies a saved theme before the first paint. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    window.addEventListener('load', function () {
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../site/css/main.css">
+<link rel="stylesheet" href="../../site/css/article.css">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://moatazbadawy.github.io/articles/keys-and-card-data/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../site/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site/manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moataz Badawy">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://moatazbadawy.github.io/articles/keys-and-card-data/">
+<meta property="og:title" content="Keys and card data">
+<meta property="og:description" content="Where a card number goes when you type it into an app, and who can see it: tokens, two kinds of keys, and the places where a card leaks by accident.">
+<meta property="og:image" content="https://moatazbadawy.github.io/site/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moataz Badawy, Android Engineer in Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Keys and card data",
+  "description": "Where a card number goes when you type it into an app, and who can see it: tokens, two kinds of keys, and the places where a card leaks by accident.",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Moataz Badawy",
+    "url": "https://moatazbadawy.github.io/"
+  },
+  "mainEntityOfPage": "https://moatazbadawy.github.io/articles/keys-and-card-data/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Payments, one question at a time",
+    "url": "https://moatazbadawy.github.io/articles/"
+  },
+  "position": 3
+}
+</script>
+<script defer src="../../site/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../../" aria-label="Moataz Badawy, home page">
+      <span class="brand__mark" aria-hidden="true">MB</span>
+      <span class="brand__name">Moataz Badawy</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#about">About</a></li>
+        <li><a class="site-nav__link" href="../../#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="../../#apps">Apps</a></li>
+        <li><a class="site-nav__link" href="../../#open-source">Open source</a></li>
+        <li><a class="site-nav__link" href="../../#writing" aria-current="true">Writing</a></li>
+        <li><a class="site-nav__link" href="../../#reading">Reading</a></li>
+        <li><a class="site-nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--icon theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon theme-toggle__moon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon theme-toggle__sun" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn--icon nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="article">
+<div class="container article__inner">
+<div class="article__main">
+<header class="article__head">
+<p class="article__part"><a class="link" href="../">Payments, one question at a time</a> · Part 3 of 6</p>
+<h1 class="article__title">Keys and card data</h1>
+<p class="article__meta">Moataz Badawy · <time datetime="2026-12-30">Dec 30, 2026</time> · 9 min read</p>
+</header>
+
+<div class="prose">
+<p>Think about the last time you typed your card number into an app. You tapped “Pay”, you got what you wanted, and you didn’t think about it again. But that number went somewhere. Where is it now? And who can read it?</p>
+<p>In the last two articles, Sara bought a bag of coffee beans from our little coffee app. She can’t pay twice for it, and if her phone dies in the middle, she still gets her coffee. If you didn’t read them, that’s all you need to know. But there’s something I skipped every time. I kept saying “the payment company takes the $18”, and I never said how they got her card.</p>
+<p>So that’s our question for today: where does Sara’s card number go, and who’s allowed to see it?</p>
+<p>“Card data” sounds scary, and it is, if you’re the one who has to keep it. The good news is that we don’t have to. The code is Kotlin again, with a few commands that you can run on your own app, and if you skip them you’ll still get the idea.</p>
+
+<h2 id="why-dont-we-just-keep-it">Why don’t we just keep it?</h2>
+<p>Let’s try the easy way first. Sara types her card number, and our app sends it to our server with the order. It’s one more field in the request, and it will work the first time you try it.</p>
+<p>Now the number is in our database. It’s also in the backups, and maybe in the logs. Everyone who can open the database can read it: you, me, and the new colleague who started on Sunday. And if someone breaks in one day, they can read it too.</p>
+<p>But we use HTTPS, right? We do, and it protects the number on its way to us. After it arrives, it’s our problem.</p>
+<p>Okay, what if we encrypt it? Then there’s a key that opens it, and we have to hide that key somewhere. So we still have a secret to keep.</p>
+<p>And there are rules for this. They’re called PCI DSS, and they’re for <a class="link" href="https://www.pcisecuritystandards.org/standards/pci-dss/" target="_blank" rel="noopener noreferrer">everyone who stores, processes or sends card data<span class="sr-only"> (opens in new tab)</span></a>. Stripe says that if you handle the card numbers yourself, you might need <a class="link" href="https://docs.stripe.com/security/guide#use-low-risk-integrations" target="_blank" rel="noopener noreferrer">more than 300 security controls<span class="sr-only"> (opens in new tab)</span></a>. And the three digits on the back of the card? You <a class="link" href="https://www.pcisecuritystandards.org/faqs/1280/" target="_blank" rel="noopener noreferrer">can’t keep them at all<span class="sr-only"> (opens in new tab)</span></a> after the payment is approved. Encrypting them doesn’t help, and it doesn’t matter if Sara says that it’s okay.</p>
+<p>That’s a lot of work for a coffee shop. So I don’t want this number. If we never have it, nobody can steal it from us.</p>
+
+<h2 id="leave-it-at-the-door">Leave it at the door</h2>
+<p>Okay, but how do we take money from a card that we’ve never seen?</p>
+<p>You know how some shops ask you to leave your bag at the door? They keep the bag, and they give you a small ticket with a number on it, like 91. When you come back, the number tells them which bag is yours. But nobody can look at it and know what’s inside the bag.</p>
+<p>We can do the same thing with Sara’s card. When she taps “Pay”, her phone sends the card number straight to the payment company, and not to us. They keep it, and they give back something like <code>tok_91</code>. That’s what our app sends to our server, together with the order.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 332" role="img" aria-label="Her number goes to the payment company, and we only get a ticket" font-size="13"><defs><marker id="d3a-card-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-primary)"/>
+</marker>
+<marker id="d3a-plain-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">Her number goes to the payment company, and we only get a ticket</text>
+<text x="24" y="52" font-size="11.5" fill="var(--color-on-surface-variant)">The shaded boxes had the card number</text>
+<g fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M484 96H652V244" marker-end="url(#d3a-card-arrow)"/>
+</g>
+<g fill="none" stroke="var(--color-outline)" stroke-width="1.25"><path d="M596 244V122H484" marker-end="url(#d3a-plain-arrow)"/>
+<path d="M276 108H136V244" marker-end="url(#d3a-plain-arrow)"/>
+<path d="M240 276H520" marker-end="url(#d3a-plain-arrow)"/>
+</g>
+<rect x="276" y="76" width="208" height="64" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="380" y="104" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Sara’s phone</text>
+<text x="380" y="123" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">has it for a moment</text>
+<rect x="32" y="244" width="208" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="136" y="272" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Our server</text>
+<text x="136" y="291" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">never sees it</text>
+<rect x="520" y="244" width="208" height="64" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="1.25"/>
+<text x="624" y="272" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+<text x="624" y="291" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">keeps it, and gives a ticket</text>
+<text x="496" y="86" font-weight="600" fill="var(--color-on-surface)">1. 4242 4242 4242 4242</text>
+<text x="500" y="141" fill="var(--color-on-surface)">2. tok_91</text>
+<text x="268" y="98" text-anchor="end" fill="var(--color-on-surface)">3. the order, with tok_91</text>
+<text x="380" y="266" text-anchor="middle" fill="var(--color-on-surface)">4. take $18 from tok_91</text>
+</svg>
+</div>
+<figcaption class="figure__caption">Where Sara’s card number goes, and what we get</figcaption>
+</figure>
+<p>This ticket is called a token. In the app, it’s one more line before we send the order:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// In the app. `paymentCompany` talks to their server, and `api` talks to ours.</span>
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> pay(draft: Draft, card: Card): Order {
+    <span class="hl-k">val</span> token = paymentCompany.keepCard(card) <span class="hl-c">// they get the number, and we get "tok_91"</span>
+    <span class="hl-k">return</span> api.placeOrder(draft.key, draft.cart, token) <span class="hl-c">// no card here</span>
+}</code></pre>
+<p><code>Draft</code> is the order that Sara started. It has a random key, so if she taps twice, we still know that it’s one order.</p>
+<p>Later, when our server wants the money, it says “take $18 from <code>tok_91</code>”. The payment company knows which card that is. We don’t, and we don’t need to. With Stripe, <a class="link" href="https://docs.stripe.com/api/tokens" target="_blank" rel="noopener noreferrer">a token works only once<span class="sr-only"> (opens in new tab)</span></a>. Remember this one, because it will bother us at the end.</p>
+<p>If you open Stripe’s docs today, you’ll find <a class="link" href="https://docs.stripe.com/payments/accept-a-payment?payment-ui=mobile&amp;platform=android" target="_blank" rel="noopener noreferrer">a newer way<span class="sr-only"> (opens in new tab)</span></a> to do this. Our server starts the payment, and the app finishes it. The steps are different, but our server still never sees the card.</p>
+
+<h2 id="so-who-sees-the-number">So who sees the number?</h2>
+<p>Let’s follow it. Sara types it, so her phone has it. The payment company gets it, and talks to the banks. And that’s it. It never came to our server, so it can’t be in our database or in our backups, and the new colleague can relax.</p>
+<p>But look at the code again. There’s a <code>card</code> in it. So for a moment the number is inside our own app, and our code can do something silly with it. Can we do better?</p>
+<p>Usually, yes. Stripe has a ready form for Android, called PaymentSheet. You open it, Sara types her card there, and our code only hears how it went: it worked, it failed, or she changed her mind. If your payment company has something like this, start with it, and write your own form only if you really have to.</p>
+<p>And with <a class="link" href="https://developers.google.com/pay/api/android/overview" target="_blank" rel="noopener noreferrer">Google Pay<span class="sr-only"> (opens in new tab)</span></a> she doesn’t type anything. Our app gets the card already encrypted, and passes it on without opening it.</p>
+<p>The rules from before don’t disappear, by the way. But when the number doesn’t pass through your server, <a class="link" href="https://docs.stripe.com/security/guide#use-low-risk-integrations" target="_blank" rel="noopener noreferrer">the list gets shorter<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>What about showing Sara which card she used? That’s fine. The type of the card, the last four digits and the expiry date <a class="link" href="https://docs.stripe.com/security/guide#out-of-scope-card-data" target="_blank" rel="noopener noreferrer">are safe to keep<span class="sr-only"> (opens in new tab)</span></a>, so we can still write “Visa, ends with 4242” on her order.</p>
+
+<h2 id="what-if-someone-steals-the-token">What if someone steals the token?</h2>
+<p>Let’s go back to the shop. If I find your number 91 on the floor, I can go to the door and take your bag. So can someone find <code>tok_91</code>, and take Sara’s money?</p>
+<p>They can’t, because the payment company also asks: who are you? And we answer with a key. It’s only a long piece of text that we get when we open an account with them. It has nothing to do with the random key of the order, this one only says who we are. And we get two of them.</p>
+<p>Think about a mailbox in the street. Anyone can put a letter in it, but only one person has the key that opens it. Our two keys work like that.</p>
+<figure class="figure">
+<div class="figure__scroll" tabindex="0" role="region" aria-label="Diagram">
+<svg viewBox="0 0 760 384" role="img" aria-label="With only tok_91, nobody can take Sara’s money" font-size="13"><defs><marker id="d3b-main-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-primary)"/>
+</marker>
+<marker id="d3b-slot-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-outline)"/>
+</marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="600" fill="var(--color-on-surface)">With only tok_91, nobody can take Sara’s money</text>
+<rect x="568" y="64" width="168" height="296" rx="18" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<rect x="563" y="98" width="10" height="28" rx="3" fill="var(--color-outline)"/>
+<rect x="563" y="180" width="10" height="164" rx="3" fill="var(--color-surface)" stroke="var(--color-outline)" stroke-width="1.25"/>
+<circle cx="568" cy="262" r="2.5" fill="var(--color-outline)"/>
+<text x="586" y="116" font-size="11.5" fill="var(--color-on-surface-variant)">the slot</text>
+<text x="652" y="162" text-anchor="middle" font-weight="600" fill="var(--color-on-surface)">Payment company</text>
+<text x="652" y="180" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">the mailbox</text>
+<text x="586" y="266" font-size="11.5" fill="var(--color-on-surface-variant)">the door, with a lock</text>
+<rect x="24" y="80" width="232" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="108" font-weight="600" fill="var(--color-on-surface)">Sara’s phone</text>
+<text x="40" y="127" font-size="11.5" fill="var(--color-on-surface-variant)">has the publishable key, pk_…</text>
+<path d="M256 112H561" fill="none" stroke="var(--color-outline)" stroke-width="1.25" marker-end="url(#d3b-slot-arrow)"/>
+<text x="408" y="102" text-anchor="middle" fill="var(--color-on-surface)">puts a new card in</text>
+<text x="408" y="132" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">and gets a token back</text>
+<rect x="24" y="180" width="232" height="64" rx="8" fill="var(--color-primary)" fill-opacity="0.12" stroke="var(--color-primary)" stroke-width="2"/>
+<text x="40" y="208" font-weight="600" fill="var(--color-on-surface)">Our server</text>
+<text x="40" y="227" font-size="11.5" fill="var(--color-on-surface-variant)">has the secret key, sk_…</text>
+<path d="M256 212H561" fill="none" stroke="var(--color-primary)" stroke-width="2" marker-end="url(#d3b-main-arrow)"/>
+<text x="408" y="202" text-anchor="middle" fill="var(--color-on-surface)">takes $18 from tok_91</text>
+<text x="408" y="232" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">can also give it back, or read the payments</text>
+<rect x="24" y="280" width="232" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--color-outline)" stroke-width="1.25"/>
+<text x="40" y="308" font-weight="600" fill="var(--color-on-surface)">Someone who found tok_91</text>
+<text x="40" y="327" font-size="11.5" fill="var(--color-on-surface-variant)">has no secret key</text>
+<path d="M256 312H524" fill="none" stroke="var(--color-outline)" stroke-width="1.25"/>
+<path d="M526 305L540 319M540 305L526 319" fill="none" stroke="var(--color-error)" stroke-width="2.5"/>
+<text x="396" y="302" text-anchor="middle" fill="var(--color-on-surface)">take $18 from tok_91?</text>
+<text x="396" y="332" text-anchor="middle" font-size="11.5" fill="var(--color-on-surface-variant)">no, who are you?</text>
+</svg>
+</div>
+<figcaption class="figure__caption">What each key can do, and what a found token can’t</figcaption>
+</figure>
+<p>The first one is called the publishable key, and it’s like the slot in the mailbox. It’s inside the app. It can put in a new card and get a token back, and it can’t do much more than that. So anyone can see it, <a class="link" href="https://docs.stripe.com/keys#publishable-keys" target="_blank" rel="noopener noreferrer">and that’s okay<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>The second one is the secret key, and it opens the mailbox. It can take money, give it back, and read what our customers paid. It lives on our server, in the settings and not in the code, and it never leaves it:</p>
+<pre class="code" tabindex="0"><code><span class="hl-c">// On our server.</span>
+<span class="hl-k">val</span> secretKey = System.getenv(<span class="hl-s">"PAYMENT_SECRET_KEY"</span>) ?: error(<span class="hl-s">"I can't start without the key"</span>)
+<span class="hl-k">val</span> paymentCompany = PaymentCompany(secretKey)
+
+<span class="hl-k">suspend</span> <span class="hl-k">fun</span> takeMoney(order: Order, token: String) {
+    paymentCompany.charge(
+        name = <span class="hl-s">"order-${order.id}-try-1"</span>, <span class="hl-c">// the name from the first article</span>
+        token = token,
+        cents = order.totalCents, <span class="hl-c">// our price, the app didn't send one</span>
+    )
+}</code></pre>
+<p>So the person who found <code>tok_91</code> can’t take any money with it. Without our secret key, it’s just text. That’s how Stripe does it. Some companies let the publishable key do more, so check what yours can do, and keep tokens out of your logs too.</p>
+<p>Did you notice the price? The app only says which beans Sara wants, and our server looks up how much they cost. If the app sends the price, someone will change it and buy a bag for one cent.</p>
+<p>One more thing about the slot. Some people buy stolen card numbers, and they need to know which ones still work. So they take a publishable key, like the one in our app, and <a class="link" href="https://docs.stripe.com/disputes/prevention/card-testing" target="_blank" rel="noopener noreferrer">they try the cards one after the other<span class="sr-only"> (opens in new tab)</span></a>. The key isn’t a secret, but don’t let one person try a hundred cards.</p>
+
+<h2 id="cant-i-hide-the-secret-key-in-the-app">Can’t I hide the secret key in the app?</h2>
+<p>Maybe you don’t have a server yet, and you just want to sell some coffee. What if you put the secret key in the app, and hide it really well?</p>
+<p>Let’s be the thief for a minute. An APK is only a zip file, so we can open it and look for anything that starts like a secret key:</p>
+<pre class="code" tabindex="0"><code>unzip -p coffee.apk | grep -aoE <span class="hl-s">'sk_(test|live)_[A-Za-z0-9]+'</span></code></pre>
+<p>That’s all. We don’t need the code, and we don’t need any special tools. If there’s a key in there, it’s on our screen now.</p>
+<p>But what about R8? It changes the names of your classes, and it doesn’t touch the text inside them. Okay, and if we cut the key into small pieces? The app has to put them back together before it can use the key, and it does that on a phone that’s in the thief’s hand. It takes them a bit longer, that’s all.</p>
+<p>What if the app asks our server for the key when it opens? Same problem. If the app can read it, the person who’s holding the phone can read it too.</p>
+<p>So the secret key needs a server. It can be a really small one, with one job: get the token, and ask for the money.</p>
+
+<h2 id="the-places-we-forget">The places we forget</h2>
+<p>So the number never comes to our server, and the secret key isn’t in the app. Are we done? Almost. The card number can still escape from the app itself, and nobody does it on purpose.</p>
+<p>Look at this:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">data</span> <span class="hl-k">class</span> Card(<span class="hl-k">val</span> number: String, <span class="hl-k">val</span> expiry: String, <span class="hl-k">val</span> cvc: String)
+
+<span class="hl-c">// Someone was looking for a bug at 2 a.m., and forgot this line:</span>
+Log.d(<span class="hl-s">"Checkout"</span>, <span class="hl-s">"Paying with $card"</span>)
+
+<span class="hl-c">// Paying with Card(number=4242424242424242, expiry=12/29, cvc=123)</span></code></pre>
+<p>Kotlin makes a <code>toString()</code> for every data class, and it prints everything. Now Sara’s card is in the phone’s log, and the three digits are there too. Some crash tools also send lines from the log when the app crashes, so maybe it’s already on someone else’s server.</p>
+<p><a class="link" href="https://kotlinlang.org/docs/data-classes.html#private-properties" target="_blank" rel="noopener noreferrer">Kotlin’s docs<span class="sr-only"> (opens in new tab)</span></a> tell you what to do with a class like this. Write your own <code>toString()</code>:</p>
+<pre class="code" tabindex="0"><code><span class="hl-k">data</span> <span class="hl-k">class</span> Card(<span class="hl-k">val</span> number: String, <span class="hl-k">val</span> expiry: String, <span class="hl-k">val</span> cvc: String) {
+    <span class="hl-k">override</span> <span class="hl-k">fun</span> toString() = <span class="hl-s">"Card(ends with ${number.takeLast(4)})"</span>
+}</code></pre>
+<p>And while we’re here, let’s check three more places:</p>
+<ul>
+<li>The network log. OkHttp can print everything that you send, and <a class="link" href="https://github.com/square/okhttp/blob/master/okhttp-logging-interceptor/README.md" target="_blank" rel="noopener noreferrer">its docs<span class="sr-only"> (opens in new tab)</span></a> tell you to be careful with it. Don’t leave it on in the app that people download.</li>
+<li>Screenshots. <a class="link" href="https://developer.android.com/security/fraud-prevention/activities" target="_blank" rel="noopener noreferrer"><code>FLAG_SECURE</code><span class="sr-only"> (opens in new tab)</span></a> stops them on the card screen, and it also hides that screen in the list of recent apps.</li>
+<li>Saved state. <code>rememberSaveable</code> and <code>SavedStateHandle</code> are great for an address, because their job is to <a class="link" href="https://developer.android.com/develop/ui/compose/state-saving" target="_blank" rel="noopener noreferrer">bring things back<span class="sr-only"> (opens in new tab)</span></a> after Android closes your app. We don’t want the card number to come back, so keep it in memory only.</li>
+</ul>
+<p>If you use the payment company’s form, the card is never in your code, so you can forget about most of this.</p>
+
+<h2 id="what-if-the-key-gets-out">What if the key gets out?</h2>
+<p>It happens. Someone is tired, the key is in a file, and the file goes to GitHub with everything else.</p>
+<p>What would you do first? I think many of us would delete the file and push again. But the key is still in the history, and <a class="link" href="https://docs.stripe.com/keys-best-practices#protect-secret-api-keys" target="_blank" rel="noopener noreferrer">some people search for these keys all day<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>So start with the key. Make a new one, give it to the server, and turn the old one off. Stripe says to do it right away, <a class="link" href="https://docs.stripe.com/keys-best-practices#handling-compromised-keys" target="_blank" rel="noopener noreferrer">even if you’re not sure that anyone saw it<span class="sr-only"> (opens in new tab)</span></a>. After that, look at the requests that used the old key, and make sure that all of them were yours. The history can wait. <a class="link" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener noreferrer">GitHub says<span class="sr-only"> (opens in new tab)</span></a> that once the key is off, you usually don’t need to clean it.</p>
+<p>This is one more reason to keep the key on the server. Changing it there takes a few minutes. If it was in the app, we’d have to release a new version, and wait for everyone to update.</p>
+
+<h2 id="now-go-and-look">Now go and look</h2>
+<p>Last time you were the annoying user. Today you’re the thief, and the app is yours, so nobody will call the police:</p>
+<ol>
+<li>Open the <a class="link" href="https://developer.android.com/studio/debug/network-profiler" target="_blank" rel="noopener noreferrer">Network Inspector<span class="sr-only"> (opens in new tab)</span></a> in Android Studio, and pay with a <a class="link" href="https://docs.stripe.com/testing" target="_blank" rel="noopener noreferrer">test card<span class="sr-only"> (opens in new tab)</span></a>. The card number should go to one address, and it shouldn’t be yours.</li>
+<li>Look for the same card in the log: <code>adb logcat -d | grep -E '4242 ?4242'</code>. You should find nothing.</li>
+<li>Run the command from before on your own APK. Nothing again.</li>
+<li>Look for old keys in your project. <code>git log --all --oneline -S sk_live_</code> shows you every commit that added one or removed one.</li>
+<li>Take a screenshot of the card screen. Android should say no.</li>
+</ol>
+
+<h2 id="thats-it">That’s it</h2>
+<p>So, where did Sara’s card number go? From her phone to the payment company, and we never saw it.</p>
+<p>If you forget everything else, remember the bag at the door. Let someone else keep it, and only take the ticket.</p>
+<p>Now we have a new problem. Sara loved the coffee, and she wants a bag every month. But the token works only once, we can’t keep the three digits, and next month she won’t be there to type anything. So how do we take the money? That’s what <a class="link" href="../subscriptions/">the next article</a> is about, inshallah.</p>
+<p>If you found a mistake, or you know a better way, please tell me. I’m still learning, and I’ll be happy to fix it. Thanks for reading, and please don’t send me your keys :)</p>
+
+<h3 id="if-you-want-to-read-more">If you want to read more</h3>
+<ul>
+<li>Stripe: <a class="link" href="https://docs.stripe.com/keys" target="_blank" rel="noopener noreferrer">API keys<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/keys-best-practices" target="_blank" rel="noopener noreferrer">keeping secret keys safe<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/security/guide" target="_blank" rel="noopener noreferrer">the security guide<span class="sr-only"> (opens in new tab)</span></a>, <a class="link" href="https://docs.stripe.com/api/tokens" target="_blank" rel="noopener noreferrer">tokens<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://docs.stripe.com/disputes/prevention/card-testing" target="_blank" rel="noopener noreferrer">card testing<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>PCI Security Standards Council: <a class="link" href="https://www.pcisecuritystandards.org/standards/pci-dss/" target="_blank" rel="noopener noreferrer">PCI DSS<span class="sr-only"> (opens in new tab)</span></a>, and <a class="link" href="https://www.pcisecuritystandards.org/faqs/1280/" target="_blank" rel="noopener noreferrer">why you can’t keep the three digits<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Android: <a class="link" href="https://developer.android.com/security/fraud-prevention/activities" target="_blank" rel="noopener noreferrer">Secure sensitive activities<span class="sr-only"> (opens in new tab)</span></a> and <a class="link" href="https://developer.android.com/privacy-and-security/risks/log-info-disclosure" target="_blank" rel="noopener noreferrer">what not to put in the log<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>Kotlin: <a class="link" href="https://kotlinlang.org/docs/data-classes.html" target="_blank" rel="noopener noreferrer">Data classes<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>OkHttp: <a class="link" href="https://github.com/square/okhttp/blob/master/okhttp-logging-interceptor/README.md" target="_blank" rel="noopener noreferrer">Logging interceptor<span class="sr-only"> (opens in new tab)</span></a></li>
+<li>GitHub: <a class="link" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener noreferrer">Removing sensitive data from a repository<span class="sr-only"> (opens in new tab)</span></a></li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Previous and next article">
+<a class="pager__link" href="../when-things-break-halfway/" rel="prev"><span class="pager__label">Previous</span> <span class="pager__title">When things break halfway</span></a>
+<a class="pager__link pager__link--next" href="../subscriptions/" rel="next"><span class="pager__label">Next</span> <span class="pager__title">Subscriptions</span></a>
+</nav>
+</div>
+
+<nav class="series" aria-labelledby="series-title">
+<p class="series__title" id="series-title">In this series</p>
+<ol class="series__list">
+<li><a class="series__link" href="../never-charge-twice/">Never charge twice</a></li>
+<li><a class="series__link" href="../when-things-break-halfway/">When things break halfway</a></li>
+<li><a class="series__link" href="../keys-and-card-data/" aria-current="page">Keys and card data</a></li>
+<li><a class="series__link" href="../subscriptions/">Subscriptions</a></li>
+<li><a class="series__link" href="../order-tracking/">Order tracking</a></li>
+<li><a class="series__link" href="../the-big-picture/">The big picture</a></li>
+</ol>
+</nav>
+</div>
+</article>
+</main>
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <p>© <span id="year">2026</span> Moataz Badawy</p>
+  </div>
+</footer>
+</body>
+</html>
